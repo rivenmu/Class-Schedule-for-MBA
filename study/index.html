@@ -295,6 +295,8 @@ button{font-family:inherit;cursor:pointer}
 .online-chip i{width:8px;height:8px;border-radius:50%;background:var(--success);box-shadow:0 0 0 3px rgba(11,124,124,.16);flex:none}
 .online-chip.offline i{background:var(--text3);box-shadow:none}
 .acct-chip{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px 0 4px;border:1px solid var(--border);border-radius:var(--r-full);background:var(--surface);color:var(--text);text-decoration:none;box-shadow:var(--sh1);transition:.12s}
+.acct-chip{white-space:nowrap}
+@media(max-width:520px){ .acct-nav .acct-back{display:none} }
 .acct-chip:hover{border-color:var(--primary);background:#F8FAFF}
 .acct-avatar{width:32px;height:32px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none;position:relative}
 .acct-chip.guest .acct-avatar{background:var(--primary-c);color:var(--primary)}
@@ -1534,7 +1536,7 @@ function renderHome(){
      <div class="nav acct-nav">
        <span class="online-chip ${S.online===0?"offline":""}" id="onlineChip" title="最近 5 分钟打开过练习页的人数"><i></i><span id="onlineCount">${S.online==null?"在线":`${S.online} 人在线`}</span></span>
        <a class="acct-chip guest" href="/" title="返回学习区首页">学习区</a>
-       <a class="acct-chip guest" href="/schedule" title="回课表">课表</a>
+       <a class="acct-chip guest acct-back" href="/schedule" title="回课表">课表</a>
        <span class="acct-wrap">${cloudChipHtml()}</span>
      </div>
    </div>
