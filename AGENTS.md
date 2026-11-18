@@ -30,7 +30,7 @@
 
 | # | 例外 | 例子 |
 |---|---|---|
-| 1 | `.md` 文档 | `AGENTS.md`、`README.md`、`HANDOVER.md` |
+| 1 | `.md` 文档 | `AGENTS.md`、`README.md`、`docs/deploy.md` |
 | 2 | 生态约定俗称的固定文件名 | `Dockerfile`、`Dockerfile.dev`、`Makefile`、`CMakeLists.txt`、`LICENSE`、`Procfile`、`Gemfile`、`Cargo.toml`、`package.json`、`package-lock.json`、`tsconfig*.json`、`requirements.txt`、`docker-compose.yml`、`nginx.conf`、`pytest.ini` |
 | 3 | 点文件与工具配置 | `.gitignore`、`.gitattributes`、`.editorconfig`、`.env*`、`.eslintrc*`、`.prettierrc*`、`.npmrc`、`.DS_Store` |
 | 4 | 代码源文件：跟随语言 / 框架约定，且必须与引用路径一致 | React 组件 PascalCase（`EChart.tsx`）、camelCase 工具（`chartTheme.ts`）、Vue 单文件（`App.vue`）、既有交付物（`MBA-Schedule.html`）。**已存在的代码文件永不因本规则改名** |
