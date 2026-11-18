@@ -46,12 +46,12 @@
 - `/accounting_study`：MBA 会计三表练习，单文件 `study/index.html`，公开可看，进度默认只存浏览器；旧 `/study/` 301 过来。
 - 云同步：课表与学习页共用 `localStorage` 的 `mba-id-token` / `mba-refresh-token`（新标签页、关浏览器都保持登录）；续期用公开的 `/api/auth/config` 取 issuer/clientId，再调 Logto `/token`，401 时先续期重试一次；不自己做 OIDC 跳转。
 - 登录会话：课表页 scope 含 `offline_access`，回调校验 `state`；打开页面若无令牌但本机登录过，`prompt=none` 静默登回；登出结束 Logto 会话，避免被静默登回。Logto 应用须开 `alwaysIssueRefreshToken`。
-- API（`api/`，Express）：先验 Logto ID Token，再校验 `organizations` 含 UCAS（`LOGTO_ORG_ID`），否则 403；`schemes`、`study` 都走同一道校验。
+- API（`api/`，Express）：先验 Logto ID Token，再校验 `organizations` 含 UCAS（`LOGTO_ORG_ID`），否则 403；`schemes`、`study` 都走同一道校验。JWKS 用 Logto 的 `<issuer>/jwks`（`jwks_uri`），不要拼 `/.well-known/jwks.json`（Logto 是 404，会导致所有带 token 的接口 401）。
 - 数据库：`mba` 库，`db/001-schemes.sql`、`db/002-study.sql`，复用 `iqair_db` 实例。
 - 手册：源文件在 `../会计期末考试资料/开卷考试极速快查手册.html`，用 `scripts/publish_handbook.sh` 原子发布。
 
 ## 部署
-- 站点结构：`/` 学习区首页（`home/index.html`）→ `/schedule` 课表、`/accounting_study` 会计练习；旧 `/study/` 301。
+- 站点结构：`/` 学习区首页（`home/index.html`）→ `/schedule` 课表、`/accounting_study` 会计练习；旧 `/study/` 301。三层均有返回入口：课表/会计页回 `/`，学习区首页回 `https://home.rivenmu.cn:20001/`；会计页登录走 `/schedule?login=1&from=/accounting_study`，登录后回会计页。
 - 全部走 `docker-compose.yml`（web nginx `7899` + mba-api 内网），Mac 推 `origin`（GitHub）与 `server`（服务器裸仓），服务器 `bash deploy.sh` 注入 Logto 真值并重建。
 - 真值在服务器 `~/.mba-deploy.env`（600，不进 git）；Lucky 把 `mba.rivenmu.cn` 指向 `10.0.0.2:7899`。
 - 回滚：Lucky 指回 `7900` 静态站（文件保留一周）。
