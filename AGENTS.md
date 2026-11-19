@@ -9,7 +9,7 @@
 `v0.9.0` — 展示于 `MBA-Schedule.html` 标题徽章与页脚，代码内 `const VERSION = "v0.9.0"`，`README` 标题区同步。
 
 ## 发版规则（强制）
-- 每次更新自动升 **小版本**：`v0.9.0` → `v0.8.15` … 以此类推，无需询问。
+- 每次更新自动升 **小版本**：`v0.9.0` → `v0.9.1` … 以此类推，无需询问。
 - 较重大的 bug 修复或功能更新：可升 **次版本**：`v0.8.x` → `v0.9.0`。
 - **禁止**自行升至 `1.0.0`，需用户明确通知后方可升级。
 - 版本号需同步更新三处：`MBA-Schedule.html` 内 `VERSION` 常量与标题/页脚徽标、`README`、`AGENTS.md`/`CLAUDE.md` 本段。
@@ -51,7 +51,9 @@
 - 手册：源文件在 `../会计期末考试资料/开卷考试极速快查手册.html`，用 `scripts/publish_handbook.sh` 原子发布。
 
 ## 部署
-- 站点结构：`/` 学习区首页（`home/index.html`）→ `/schedule` 课表、`/accounting_study` 会计练习；旧 `/study/` 301。三层均有返回入口：课表/会计页回 `/`，学习区首页回 `https://home.rivenmu.cn:20001/`；会计页登录走 `/schedule?login=1&from=/accounting_study`，登录后回会计页。
+- 站点结构：`/` 学习区首页（`home/index.html`）→ `/schedule` 课表、`/accounting_study` 会计练习；旧 `/study/` 301。三页共用冷白+亮蓝 token、自托管字体与 logo，规范见 `docs/design-system.md`。
+- 卡槽：游客本机（localStorage，最多 3 个），登录后云卡槽（`schemes`，最多 3 个）；所有用户先选卡槽，自动保存；登录后选云卡槽并自动云同步。
+- 在线：`/api/study/online` 合并课表+会计页，15 分钟窗口；课表与会计页都显示「学习区 N 人在线」。
 - 全部走 `docker-compose.yml`（web nginx `7899` + mba-api 内网），Mac 推 `origin`（GitHub）与 `server`（服务器裸仓），服务器 `bash deploy.sh` 注入 Logto 真值并重建。
 - 真值在服务器 `~/.mba-deploy.env`（600，不进 git）；Lucky 把 `mba.rivenmu.cn` 指向 `10.0.0.2:7899`。
 - 回滚：Lucky 指回 `7900` 静态站（文件保留一周）。

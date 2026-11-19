@@ -52,7 +52,8 @@ cd tests && npm install && npx playwright install chromium && npx playwright tes
 Class-Schedule-for-MBA/
 ├── README.md                       # 本文件
 ├── .gitignore                      # 已忽略所有 *.pdf 原表及 .playwright-mcp/
-├── MBA-Schedule.html               # 七班合一主版本 v0.9.0 毛玻璃质感（单文件，直接双击可用）
+├── MBA-Schedule.html               # 七班合一主版本 v0.9.0 冷白视觉（单文件，直接双击可用）
+├── assets/                         # 自托管字体、logo、favicon 源
 ├── home/index.html                 # 学习区首页（课表 + 会计两个入口）
 ├── study/index.html                # 会计三表练习（部署为 /accounting_study）
 ├── handbook/                       # 开卷手册发布落点（git 忽略正文）
