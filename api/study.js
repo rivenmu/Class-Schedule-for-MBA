@@ -4,7 +4,7 @@
 const { Router } = require('express');
 
 const MAX_STUDY_BYTES = 100_000;
-const ONLINE_WINDOW_MINUTES = 5;
+const ONLINE_WINDOW_MINUTES = 15;
 
 function studyKey(req) {
   return req.userName || req.userSub;
@@ -54,10 +54,13 @@ function makePresenceRouter(pool) {
 
   r.get('/', ah(async (req, res) => {
     const id = String(req.query.id || '').slice(0, 64);
-    if (id) {
+    const uid = String(req.query.uid || '').slice(0, 64);
+    // 合并统计：登录用户用 u:<sub>，同一账号跨课表/会计页只算一人；游客用 a:<随机ID>。
+    const visitor = uid ? ('u:' + uid) : (id ? ('a:' + id) : '');
+    if (visitor) {
       await pool.query(
         `INSERT INTO study_presence(visitor_id, last_seen) VALUES ($1, now())
-         ON CONFLICT (visitor_id) DO UPDATE SET last_seen=now()`, [id]);
+         ON CONFLICT (visitor_id) DO UPDATE SET last_seen=now()`, [visitor]);
     }
     // 低频清理, 避免表无限增长。
     if (Math.random() < 0.02) {

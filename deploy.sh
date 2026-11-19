@@ -27,8 +27,10 @@ mkdir -p web/accounting_study
 cp study/index.html web/accounting_study/index.html
 rm -rf web/study
 
-# 站点图标: 门户健康探针会拉 /favicon.svg
+# 站点图标与自托管字体（nginx 直接服务）
 cp favicon.svg web/favicon.svg
+rm -rf web/assets
+cp -R assets web/assets
 
 # compose 真值: 同步 ~/.mba-deploy.env 到仓库根 .env (git 忽略, compose 插值用)
 {

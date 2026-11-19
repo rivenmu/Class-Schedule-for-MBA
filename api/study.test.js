@@ -95,12 +95,22 @@ test('progress: 超 100KB -> 413', async () => {
 
 test('online: 公开可调, 返回窗口内人数', async () => {
   const pool = fakePool();
-  pool.presence.set('v1', new Date().toISOString());
+  pool.presence.set('a:v1', new Date().toISOString());
   await withServer(appWithOnline(pool), async (base) => {
     const r = await fetch(`${base}/api/study/online?id=v2`);
     assert.equal(r.status, 200);
     const j = await r.json();
-    assert.equal(j.window_minutes, 5);
+    assert.equal(j.window_minutes, 15);
     assert.equal(j.online, 2);
+  });
+});
+
+test('online: 同一登录用户跨页面只算一人', async () => {
+  const pool = fakePool();
+  await withServer(appWithOnline(pool), async (base) => {
+    await fetch(`${base}/api/study/online?id=a1&uid=u1`);
+    await fetch(`${base}/api/study/online?id=a2&uid=u1`);
+    const j = await (await fetch(`${base}/api/study/online?id=a3`)).json();
+    assert.equal(j.online, 2); // u:u1 + a:a3，两个 a1/a2 被 uid 去重
   });
 });

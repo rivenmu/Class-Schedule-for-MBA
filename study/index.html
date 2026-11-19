@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="icon" href="data:,">
-<title>三表分拣台 · 会计期末冲刺</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231A5FD0'/%3E%3Crect x='7' y='8' width='18' height='3.4' rx='1.7' fill='%23fff'/%3E%3Crect x='7' y='14.3' width='13' height='3.4' rx='1.7' fill='%23fff' opacity='.82'/%3E%3Crect x='7' y='20.6' width='9' height='3.4' rx='1.7' fill='%23FFB020'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts.css">
+<title>会计练习 · MBA 学习区</title>
 <style>
 :root{
   --bg:#F7F8FA; --surface:#FFFFFF; --surface2:#F3F4F7; --surface3:#EBEDF2;
@@ -22,6 +22,7 @@
   --sys:"Inter","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
   --num:"Inter",ui-monospace,"SF Mono",Menlo,sans-serif;
   --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",serif;
+  --display:var(--serif); --accent:#FFB020;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -34,6 +35,8 @@ button{font-family:inherit;cursor:pointer}
 .numbar .hud{width:100%;max-width:760px;margin:0 auto 16px}
 .wrap>.numcard{max-width:760px;padding:32px}
 
+.site-foot{max-width:1200px;margin:34px auto 0;padding:18px 32px 0;border-top:1px solid var(--border);color:var(--text3);font-size:12px;text-align:center}
+.site-foot a{color:var(--primary);text-decoration:none}
 /* ---------- top bar ---------- */
 .top{display:flex;align-items:center;gap:20px;height:64px;position:sticky;top:0;z-index:40;
   background:rgba(255,255,255,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);margin-bottom:24px;
@@ -1316,15 +1319,23 @@ function visitorId(){
     return v;
   }catch(e){return "anon-"+Math.random().toString(16).slice(2)}
 }
+function visitorUid(){
+  try{
+    const t=localStorage.getItem("mba-id-token")||sessionStorage.getItem("mba-id-token");
+    if(!t)return "";
+    const p=JSON.parse(atob(t.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")));
+    return p.sub||"";
+  }catch(e){return ""}
+}
 let _onlineTimer=null;
 async function heartbeatOnline(){
   try{
-    const res=await fetch('/api/study/online?id='+encodeURIComponent(visitorId()),{headers:{Accept:'application/json'}});
+    const res=await fetch('/api/study/online?id='+encodeURIComponent(visitorId())+'&uid='+encodeURIComponent(visitorUid()),{headers:{Accept:'application/json'}});
     if(!res.ok)throw new Error('HTTP '+res.status);
     const j=await res.json();
     S.online=j.online||0;
     const n=document.getElementById('onlineCount');
-    if(n)n.textContent=`${S.online} 人在线`;
+    if(n)n.textContent=`学习区 ${S.online} 人在线`;
     const chip=document.getElementById('onlineChip');
     if(chip)chip.classList.toggle('offline',!(S.online>0));
   }catch(e){
@@ -1367,7 +1378,7 @@ const $=s=>document.querySelector(s);
 const rnd=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
 const fmt=n=>(n>0?"+":"")+n.toFixed(2);
 const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const LOGO=`<svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#1A5FD0"/><rect x="7" y="8" width="18" height="3.4" rx="1.7" fill="#fff"/><rect x="7" y="14.3" width="13" height="3.4" rx="1.7" fill="#fff" opacity=".82"/><rect x="7" y="20.6" width="9" height="3.4" rx="1.7" fill="#FFB020"/></svg>`;
+const LOGO=`<img class="logo" src="/assets/logo.svg" alt="">`;
 
 function rank(xp){return xp>=800?"财务总监":xp>=500?"总账会计":xp>=250?"会计主管":xp>=100?"主办会计":"见习会计"}
 function relTime(t){if(!t)return"上次";const d=Date.now()-t;if(d<6e4)return"刚刚";if(d<36e5)return Math.floor(d/6e4)+" 分钟前";if(d<864e5)return Math.floor(d/36e5)+" 小时前";if(d<7*864e5)return Math.floor(d/864e5)+" 天前";return new Date(t).toLocaleDateString("zh-CN")}
@@ -1606,7 +1617,8 @@ function renderHome(){
        <li><b>补助未执行挂递延收益</b><span>当期利润为 0</span></li>
        <li><b>期末现金 = 货币资金</b><span>交卷前对一次，能救一半的分</span></li>
      </ol>
-   </div>`;
+   </div>
+   <footer class="site-foot">RIVEN · MBA 学习区 · 会计练习 · v0.9.0 · <a href="/">学习区首页</a></footer>`;
   const keyActivate=el=>el.onkeydown=e=>{
     if(e.key==="Enter"||e.key===" "){e.preventDefault();el.click()}
   };

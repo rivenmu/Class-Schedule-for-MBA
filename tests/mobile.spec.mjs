@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { startServer, APP_URL } from './scripts/lib.mjs';
+import { startServer, APP_URL, seedLocalSlot } from './scripts/lib.mjs';
 
 let SERVER = null;
 
@@ -14,7 +14,7 @@ function appUrl() {
 }
 
 async function waitReady(page) {
-  await page.addInitScript(() => { try { sessionStorage.setItem('mba-disclaimer-seen','1'); } catch (e) {} });
+  await seedLocalSlot(page);
   await ensureServer();
   await page.goto(appUrl(), { waitUntil: 'networkidle' });
   await page.waitForTimeout(400);
@@ -87,6 +87,7 @@ test.describe('industry-standard mobile adaptation', () => {
     await page.locator('#filterRow .filter-btn[data-filter="ele"]').click();
     await page.waitForTimeout(150);
     const cb = page.locator('#checkBody .sel-item input[type="checkbox"]').first();
+    await cb.evaluate((el) => el.scrollIntoView({ block: 'center' }));
     await cb.check({ force: true });
     await page.waitForTimeout(150);
     const meta = await page.locator('#courseListMeta').textContent();
@@ -373,10 +374,10 @@ test.describe('class switcher', () => {
     expect(errs, errs.join('\n')).toEqual([]);
   });
 
-  test('version v0.8.14 displayed and 5-category filter present', async ({ page }) => {
+  test('version v0.9.0 displayed and 5-category filter present', async ({ page }) => {
     await waitReady(page);
     const badge = await page.locator('.brand .badge').textContent();
-    expect(badge.trim()).toBe('v0.8.14');
+    expect(badge.trim()).toBe('v0.9.0');
     const filterTexts = await page.locator('#filterRow .filter-btn').allTextContents();
     expect(filterTexts.join(' ')).toContain('专业');
     expect(filterTexts.join(' ')).toContain('暑期选修');

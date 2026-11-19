@@ -1,11 +1,10 @@
-// v0.8.0 未登录 Cookie: 一年暂存恢复勾选; 坏 Cookie 降级不白屏; 写 Cookie 一年过期.
-// 课程 id 不硬编码: 先读第一个秋季选修 id, 再种 Cookie 重进断言。
+// 游客本机卡槽：首次必须建槽；自动保存；旧 Cookie 草稿迁移。
 import { test, expect } from '@playwright/test';
-import { startServer, APP_URL } from './scripts/lib.mjs';
+import { startServer, APP_URL, seedLocalSlot } from './scripts/lib.mjs';
 
 let SERVER = null;
 async function appUrl() { if (!SERVER) SERVER = await startServer(0); return APP_URL(SERVER); }
-async function gotoFresh(page) {
+async function gotoNoSlot(page) {
   await page.addInitScript(() => { try { sessionStorage.setItem('mba-disclaimer-seen', '1'); } catch (e) {} });
   await page.goto(await appUrl(), { waitUntil: 'networkidle' });
   await page.waitForTimeout(400);
@@ -17,41 +16,51 @@ async function firstFallElective(page) {
     return c ? c.id : null;
   });
 }
-function draftCookie(cid) {
-  return encodeURIComponent(JSON.stringify({ v: 1, classId: 'quanji', sem: 'fall2026', sel: {}, ele: { fall2026: [cid], spring2025: [] } }));
-}
 
-test.describe('guest draft cookie', () => {
-  test('draft restores checkbox after reload', async ({ page, context }) => {
-    await gotoFresh(page);
+test.describe('guest local slots', () => {
+  test('first visit asks for a slot before editing', async ({ page }) => {
+    await gotoNoSlot(page);
+    await expect(page.locator('#modalContent')).toContainText('先选一个本机卡槽');
+    await page.locator('#gNew').click();
+    await page.waitForTimeout(400);
+    await expect(page.locator('#schemeBody')).toContainText('我的课表');
+    const st = await page.evaluate(() => JSON.parse(localStorage.getItem('mba-local-slots')));
+    expect(st.slots.length).toBe(1);
+  });
+
+  test('toggle auto-saves into active local slot', async ({ page }) => {
+    await seedLocalSlot(page);
+    await page.goto(await appUrl(), { waitUntil: 'networkidle' });
+    await page.waitForTimeout(400);
     const cid = await firstFallElective(page);
-    expect(cid).toBeTruthy();
-    await context.addCookies([{ name: 'mba_draft', value: draftCookie(cid), url: await appUrl() }]);
-    await gotoFresh(page);
-    await expect(page.locator('#toast.show')).toContainText('恢复');
+    await page.locator(`#checkBody input[data-cid="${cid}"]`).click();
+    await page.waitForTimeout(900);
+    const st = await page.evaluate(() => JSON.parse(localStorage.getItem('mba-local-slots')));
+    expect(st.slots[0].data.electiveSel.fall2026[cid]).toBe(true);
+  });
+
+  test('legacy cookie draft migrates into a local slot', async ({ page, context }) => {
+    const probe = await context.newPage();
+    await seedLocalSlot(probe);
+    await probe.goto(await appUrl(), { waitUntil: 'networkidle' });
+    const cid = await firstFallElective(probe);
+    await probe.close();
+    await context.addCookies([{ name: 'mba_draft', value: encodeURIComponent(JSON.stringify({ v: 1, classId: 'quanji', sem: 'fall2026', sel: {}, ele: { fall2026: [cid], spring2025: [] } })), url: await appUrl() }]);
+    await page.addInitScript(() => { try { localStorage.removeItem('mba-local-slots'); } catch (e) {} });
+    await page.goto(await appUrl(), { waitUntil: 'networkidle' });
+    await page.waitForTimeout(500);
+    await expect(page.locator('#schemeBody')).toContainText('本机暂存');
     await expect(page.locator(`#checkBody input[data-cid="${cid}"]`)).toBeChecked();
   });
 
-  test('corrupt cookie degrades without blank page', async ({ page, context }) => {
-    await gotoFresh(page);
-    await context.addCookies([{ name: 'mba_draft', value: '%%broken%%', url: await appUrl() }]);
+  test('corrupt local store degrades without blank page', async ({ page }) => {
+    await page.addInitScript(() => {
+      try { sessionStorage.setItem('mba-disclaimer-seen', '1'); localStorage.setItem('mba-local-slots', '%%broken%%'); } catch (e) {}
+    });
     const errs = [];
     page.on('pageerror', (e) => errs.push(String(e)));
-    await gotoFresh(page);
-    await expect(page.locator('#toast.show')).toContainText('损坏');
+    await page.goto(await appUrl(), { waitUntil: 'networkidle' });
     await expect(page.locator('#calGrid')).not.toBeEmpty();
     expect(errs).toEqual([]);
-  });
-
-  test('toggle writes cookie with one-year expiry', async ({ page, context }) => {
-    await gotoFresh(page);
-    const cid = await firstFallElective(page);
-    await page.locator(`#checkBody input[data-cid="${cid}"]`).click();
-    await page.waitForTimeout(900); // 防抖 500ms + 余量
-    const cookies = await context.cookies();
-    const d = cookies.find((c) => c.name === 'mba_draft');
-    expect(d).toBeTruthy();
-    expect(d.expires).toBeGreaterThan(Date.now() / 1000 + 3600 * 24 * 300);
-    expect(decodeURIComponent(d.value)).toContain(cid);
   });
 });
