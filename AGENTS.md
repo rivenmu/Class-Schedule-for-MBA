@@ -54,7 +54,7 @@
 - 开发/测试在 **`10.0.0.4`**（`ubuntu-dev`），生产仍在 `10.0.0.2`；两边同代码、独立容器与库。
   - 课表：`http://10.0.0.4:7899/MBA-Schedule.html`；学习区首页 `http://10.0.0.4:7899/`；接口健康 `http://10.0.0.4:7899/api/health`。
   - 容器：`dev-mba-web`（nginx，对外 7899）、`dev-mba-api`（Express，内网 3000，不发布端口）。
-  - 库：`dev-iqair-db` 实例的 `mba` 库，用户 `mba_user`（与生产同一个库名，不同实例）。
+  - 库：`dev-iqair-db` 实例的 `mba` 库，用户 `mba_user`（与生产同一个库名，不同实例）。dev 库是**空结构、没有业务数据**；表来自 `db/001-schemes.sql` + `db/002-study.sql`（已于 2026-11-23 应用），**以后加表要手动重跑这两个文件**，没有自动迁移。
 - **远端操作**：`ssh rivenmu@10.0.0.4`；四个协作账号没有 root（只能 `sudo devctl`），重建 dev 栈由 rivenmu 执行。
 - **源码位置**：`/srv/local/dev/src/mba_class/mba_site`（Mac 推送，每 3 秒；同目录下 `web/` 是渲染产物，不是源码）。
 - **静态页要手动渲染**：源码里的占位符不能直接对外，改完源码必须跑一次
