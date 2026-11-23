@@ -50,6 +50,21 @@
 - 数据库：`mba` 库，`db/001-schemes.sql`、`db/002-study.sql`，复用 `iqair_db` 实例。
 - 手册：源文件在 `../会计期末考试资料/开卷考试极速快查手册.html`，用 `scripts/publish_handbook.sh` 原子发布。
 
+## 开发环境（ubuntu-dev · 2026-11-23）
+- 开发/测试在 **`10.0.0.4`**（`ubuntu-dev`），生产仍在 `10.0.0.2`；两边同代码、独立容器与库。
+  - 课表：`http://10.0.0.4:7899/MBA-Schedule.html`；学习区首页 `http://10.0.0.4:7899/`；接口健康 `http://10.0.0.4:7899/api/health`。
+  - 容器：`dev-mba-web`（nginx，对外 7899）、`dev-mba-api`（Express，内网 3000，不发布端口）。
+  - 库：`dev-iqair-db` 实例的 `mba` 库，用户 `mba_user`（与生产同一个库名，不同实例）。
+- **源码位置**：`/srv/local/dev/src/mba_class/mba_site`（Mac 推送，每 3 秒；同目录下 `web/` 是渲染产物，不是源码）。
+- **静态页要手动渲染**：源码里的占位符不能直接对外，改完源码必须跑一次
+  `bash /srv/local/dev/mba/render.sh`（把 `LOGTO_ISSUER`、`CLIENT_ID` 注入到 `/srv/local/dev/mba/web`）。
+  生产对应的是 `deploy.sh`，**dev 不要跑 `deploy.sh`**（它会 `git pull` 并改写服务器 `.env`）。
+- **dev 的 nginx 配置是单独的**：`/srv/local/dev/mba/nginx.conf`，用 `resolver 127.0.0.11` + 变量 `proxy_pass`，这样 api 容器重建换 IP 后不会 502。生产的 `nginx.conf` 仍是静态解析，两者不要互相覆盖。
+- **Logto**：应用 `k6js5d0fjavi80ivthb8y`，`redirectUri = 当前 origin + "/MBA-Schedule.html"`（不是 `/callback`）。dev 已登记 `http://10.0.0.4:7899/MBA-Schedule.html` 与 `/`，登出回调也已补。
+- **局域网 http 不是安全上下文**：`crypto.subtle` 为 `undefined`，页面内置纯 JS `sha256js()` 兜底算 PKCE；改登录逻辑时不要退回到只用 `crypto.subtle`，否则用 `http://10.0.0.4:7899` 打开会弹「登录需要 https 访问」。
+- 同步状态看 `http://10.0.0.4:8083/` 页脚「最后同步」；红了先查 Mac 上 `~/bin/dev-push-loop.sh`。
+- 跨系统拓扑以 [`../../platform/docs/开发环境_ubuntu-dev.md`](../../platform/docs/开发环境_ubuntu-dev.md) 为权威。
+
 ## 部署
 - 站点结构：`/` 学习区首页（`home/index.html`）→ `/schedule` 课表、`/accounting_study` 会计练习；旧 `/study/` 301。三页共用冷白+亮蓝 token、自托管字体与 logo，规范见 `docs/design-system.md`。
 - 卡槽：游客本机（localStorage，最多 3 个），登录后云卡槽（`schemes`，最多 3 个）；所有用户先选卡槽，自动保存；登录后选云卡槽并自动云同步。
