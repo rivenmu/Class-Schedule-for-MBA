@@ -27,6 +27,10 @@ mkdir -p web/accounting_study
 cp study/index.html web/accounting_study/index.html
 rm -rf web/study
 
+# 自然辩证法交互式 PPT: /dialectics
+mkdir -p web/dialectics
+cp dialectics/index.html web/dialectics/index.html
+
 # 站点图标与自托管字体（nginx 直接服务）
 cp favicon.svg web/favicon.svg
 rm -rf web/assets
