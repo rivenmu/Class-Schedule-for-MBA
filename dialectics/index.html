@@ -615,15 +615,10 @@ body.laser-mode .deck-stage{cursor:none}
 .s06-bench::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(to right,rgba(160,200,255,.045) 1px,transparent 1px),linear-gradient(to bottom,rgba(160,200,255,.045) 1px,transparent 1px);background-size:72px 72px}
 .s06-panel{position:absolute;inset:0;padding:24px 32px 0;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
 .s06-panel.on{opacity:1;visibility:visible}
-.s06-copy{position:absolute;left:30px;top:18px;width:468px;z-index:3}
+.s06-copy{position:absolute;left:30px;top:18px;width:566px;z-index:3}
 .s06-copy .kicker{color:var(--acc);font-size:15px;font-weight:700}
 .s06-copy .body{margin-top:6px;font-size:18px;font-weight:500;line-height:1.48;color:#E8F1FF}
-.s06-ref-cards{position:absolute;left:30px;top:164px;width:468px;display:flex;flex-direction:column;gap:12px;z-index:3}
-.s06-ref-cards.s06-ref-4{top:112px;gap:8px}
-.s06-ref-cards.s06-ref-4 .s06-ref{padding:11px 16px;cursor:pointer}
-.s06-ref-cards.s06-ref-4 .s06-ref .rk{font-size:15px;font-weight:700;letter-spacing:.03em}
-.s06-ref-cards.s06-ref-4 .s06-ref .rt{margin-top:4px;font-size:17px;font-weight:500;line-height:1.42}
-.s06-ref-cards.s06-ref-4 .s06-ref:hover{border-color:rgba(242,213,155,.55)}
+.s06-ref-cards{position:absolute;left:30px;top:164px;width:566px;display:flex;flex-direction:column;gap:12px;z-index:3}
 .s06-ref{
   padding:15px 18px;border-radius:6px;border:1px solid rgba(160,200,255,.22);
   background:rgba(8,14,32,.84);transition:border-color .35s,background .35s,box-shadow .35s;
@@ -635,6 +630,19 @@ body.laser-mode .deck-stage{cursor:none}
 .s06-ref.on .rt{color:#FFFFFF;font-weight:600}
 .s06-ref.danger.on{border-color:rgba(244,63,94,.72);background:rgba(244,63,94,.14)}
 .s06-ref.danger.on .rk{color:#FFA3B5}
+/* page 05 · 量变→质变 timeline cards */
+.s06-tl{position:absolute;left:30px;top:112px;width:566px;display:flex;flex-direction:column;gap:10px;z-index:3}
+.s06-tl .s06-ref{display:flex;flex-direction:column;min-height:106px;padding:12px 18px 13px;cursor:pointer}
+.s06-tl .s06-ref .rk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:14px}
+.s06-tl .s06-ref .yr{font-family:var(--mono);font-size:16px;font-weight:700;letter-spacing:.04em;color:#8AA0C0;transition:color .3s}
+.s06-tl .s06-ref .nm{font-size:18px;font-weight:700;letter-spacing:.01em;color:#DCE8FA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s06-tl .s06-ref .tg{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.12em;color:#9FB4D2;border:1px solid rgba(160,200,255,.3);border-radius:3px;padding:3px 10px;white-space:nowrap;transition:.3s}
+.s06-tl .s06-ref .rt{margin-top:8px;font-size:17px;font-weight:500;line-height:1.5;color:#C9D8EE}
+.s06-tl .s06-ref.on .nm{color:#FFFFFF}
+.s06-tl .s06-ref.on .yr{color:#F5DC9F}
+.s06-tl .s06-ref.on .tg{color:#0B1226;background:#F5DC9F;border-color:#F5DC9F}
+.s06-tl .s06-ref.on .rt{color:#FFFFFF;font-weight:600}
+.s06-tl .s06-ref:hover{border-color:rgba(242,213,155,.55)}
 .s06-net{position:absolute;left:514px;top:20px;width:596px;height:420px;z-index:2}
 .s06-chart{position:absolute;right:34px;top:26px;width:552px;height:340px;z-index:2}
 .s06-chart svg{width:100%;height:100%;overflow:visible}
@@ -1318,24 +1326,24 @@ body.mirror .deck-stage{pointer-events:none}
     <div class="s06-panel on" data-panel="1">
       <div class="s06-copy">
         <span class="kicker">量变产生质变 · 大模型演进史</span>
-        <p class="body">参数、数据和算力的持续堆积，跨越关键节点后彻底改写了 AI 的能力形态。</p>
+        <p class="body">参数、数据和算力的持续堆积，<br>跨越关键节点后彻底改写了 AI 的能力形态。</p>
       </div>
-      <div class="s06-ref-cards s06-ref-4" id="s06Ref1">
+      <div class="s06-tl" id="s06Ref1">
         <div class="s06-ref on" data-r="0">
-          <div class="rk"><span>2017 · 谷歌 Transformer 架构</span><span>量变起点</span></div>
-          <p class="rt">自注意力机制发布，为大规模并行训练与参数堆积打下底座。</p>
+          <div class="rk"><span class="yr">2017</span><span class="nm">Transformer 架构</span><span class="tg">量变起点</span></div>
+          <p class="rt">自注意力机制诞生，确立大模型底层范式与并行算力基础。</p>
         </div>
         <div class="s06-ref" data-r="1">
-          <div class="rk"><span>2022 · ChatGPT 破圈突破</span><span>临界质变</span></div>
-          <p class="rt">参数与算力跨过临界点，对话与逻辑推理能力骤然跃迁。</p>
+          <div class="rk"><span class="yr">2022</span><span class="nm">GPT-3.5 系列</span><span class="tg">临界质变</span></div>
+          <p class="rt">RLHF 强化学习突破对话与指令理解，引爆通用 AI 破圈浪潮。</p>
         </div>
         <div class="s06-ref" data-r="2">
-          <div class="rk"><span>2025 · DeepSeek 开源突围</span><span>算力平权</span></div>
-          <p class="rt">推理架构与开源效率大幅跃升，把顶尖推理拉低到普惠成本。</p>
+          <div class="rk"><span class="yr">2025</span><span class="nm">DeepSeek-R1</span><span class="tg">算力平权</span></div>
+          <p class="rt">纯强化学习激活顶尖推理链，开源击穿前沿推理算力成本。</p>
         </div>
         <div class="s06-ref" data-r="3">
-          <div class="rk"><span>近半年 · 大模型与 Agent 爆发</span><span>自主行动</span></div>
-          <p class="rt">从陪聊工具进化为能写代码、调工具、跑流程的自主智能体。</p>
+          <div class="rk"><span class="yr">2026</span><span class="nm">AI Agent 爆发</span><span class="tg">自主行动</span></div>
+          <p class="rt">从被动对话转向自主规划，<br>具备代码工程、工具调用与长链路执行能力。</p>
         </div>
       </div>
       <canvas class="s06-net" aria-hidden="true"></canvas>
@@ -1352,7 +1360,7 @@ body.mirror .deck-stage{pointer-events:none}
         </svg>
       </div>
       <div class="s06-stages">
-        <span class="on" data-stage="0">2017 · Transformer</span><span data-stage="1">2022 · ChatGPT</span><span data-stage="2">2025 · DeepSeek</span><span data-stage="3">近半年 · Agent 爆发</span>
+        <span class="on" data-stage="0">2017 · Transformer</span><span data-stage="1">2022 · GPT-3.5</span><span data-stage="2">2025 · DeepSeek-R1</span><span data-stage="3">2026 · Agent 爆发</span>
       </div>
       <div class="s06-ctl">
         <div style="position:relative;flex:1">
@@ -1861,7 +1869,7 @@ const NOTES_SHORT = [
   '<b>三个真实新闻怪象</b>：越省时越忙 / 越精准越模糊 / 越聪明越焦虑。<br>点卡联动三环星盘（1/2/3）。',
   '<b>游戏 #1 图灵盲测</b>：10 秒读 A/B，键盘 A/B 计票。<br>R1 情书真人=<b>B</b>（沈从文）；R2 离职信真人=<b>A</b>。',
   '<b>集体大脑 · 一般智力</b>：1858 马克思预言 → 2026 大模型现实。<br>点击激活：粒子飞跃，倍率跳至 10x。',
-  '<b>自然辩证法两条规律</b>：Tab 1 量变产生质变（2017→近半年时间线）；<br>Tab 2 对立统一（Temperature 0.0/1.5/0.7）。',
+  '<b>自然辩证法两条规律</b>：Tab 1 量变产生质变（2017→2026 时间线）；<br>Tab 2 对立统一（Temperature 0.0/1.5/0.7）。',
   '<b>游戏 #2 黑箱找茬</b>：认识论前置（过程比猜对更重要）；<br>15 秒猜规律，放大镜露权重，热力图揭秘白雪。',
   '<b>科学与哲学 · 敢质疑常识</b>：柯达/诺基亚 vs 爱因斯坦反常识发问。<br>切换三模式，鼠标压弯深蓝图纸网格。',
   '<b>游戏 #3 道德驾驶舱</b>：三关全班口头投票，观察三条红线。<br>第三关结束自动生成全班三维雷达。',
@@ -1877,7 +1885,7 @@ const NOTES_LONG = [
   '【00:55–02:20】为什么 AI 越强，反倒越需要自然辩证法？先看三个真实新闻和职场怪象：\n1. 越省时越忙碌：互联网大厂引入 AI 编程与办公助手后产出翻倍，但调研显示平均工时未减，KPI 反而水涨船高。\n2. 越精准越模糊：美国资深律师用 ChatGPT 写诉状，AI 自信编造 6 个假判例，连专业人士都没识破，被法官重罚。\n3. 越聪明越焦虑：好莱坞编剧大罢工、国内缩减初级设计与文案岗位——工具越强，人的位置越模糊。\n\n这三个现象分别指向技术的本质、认知的边界，以及人在技术面前的选择。',
   '【02:20–04:05】游戏 #1 图灵盲测：每轮 10 秒读完 A/B 举手猜真人，键盘 A/B 实时计票，再点“激光揭晓真相”。\n\n注意答案：\n- Round 1（情书）真人 = B（沈从文致张兆和真实原文）；A 为 AI 精仿（擅长堆路灯、外套氛围感，但机器不会变老）。\n- Round 2（离职告别信）真人 = A（真实管理者克制口吻、牵挂刚上手的新人）；B 为 AI 抒情套话。\n\n阶段结论：AI 能写出极具氛围感的文字，但唯有碳基生命会真正变老、会为具体的人和事担责。',
   '【04:05–05:35】AI 为什么这么像人？马克思 1858 年《机器论片断》就点破了底牌——“一般智力（General Intellect）”，翻译成大白话就是全人类的“集体大脑”。\n\n蒸汽机替代体力；未来全人类几千年攒下的知识、语言和经验会被打包进自动机器里直接创造财富。（点击激活一般智力，粒子跨越中缝飞入右侧，倍率跳至 10x）今天 3 人 AI 团队能干出过去 30 人部门的产值。但若公共知识被少数大平台私有化，反而会变成新的收费门槛。',
-  '【05:35–07:35】自然辩证法的两条规律在大模型中的展现：\n\nTab 1 量变产生质变（拖滑块走过真实时间线）：2017 年 Transformer 奠基；堆了五年算力与数据，2022 年 ChatGPT 跨过临界点发生质变；2025 年 DeepSeek 开源突围拉低算力门槛；近半年大模型与 Agent 集中爆发，进化为能写代码、调工具的自主智能体。\n\nTab 2 对立统一（Temperature 旋钮）：0.0 严谨死板像冷血审计报告 → 1.5 幻觉放飞像画大饼 → 0.7 动态平衡。',
+  '【05:35–07:35】自然辩证法的两条规律在大模型中的展现：\n\nTab 1 量变产生质变（拖滑块走过真实时间线）：2017 年 Transformer 奠基；堆了五年算力与数据，2022 年 GPT-3.5 跨过临界点发生质变；2025 年 DeepSeek-R1 用纯强化学习拉低推理算力成本；2026 年 AI Agent 集中爆发，进化为能写代码、调工具的自主智能体。\n\nTab 2 对立统一（Temperature 旋钮）：0.0 严谨死板像冷血审计报告 → 1.5 幻觉放飞像画大饼 → 0.7 动态平衡。',
   '【07:35–09:20】自然辩证法认识论强调：相关性不等于因果理解，“过程”往往比“猜对答案”更重要（知其然更要知其所以然）。AlphaFold 获诺奖、风控毫秒拦坏账，可出错时答不出“为什么”。\n\n游戏 #2 黑箱找茬：按 15 秒倒计时让全班猜“狼 vs 哈士奇 98.7%”靠什么分；悬停样本用 X 光放大镜露浮点权重；最后点热力图揭秘——高权重全在背景白雪！没有因果推导过程的高分，经不起真实世界的突发变化。',
   '【09:20–10:50】科学与哲学的关系：真正的大突破，往往始于“敢质疑常识”。\n\n柯达把胶卷做到极致、诺基亚把按键手机做到摔不坏，都是在旧规则里刷 99 分。科学史上也是如此——孟建伟老师在《构造相对论的哲学思辨》里剖析过，爱因斯坦颠覆牛顿不是算得更快，而是敢问反常识的话：“时间真的是全世界一样快吗？”（切到“质疑前提改写规则”，鼠标压弯网格）\n\nAI 擅长拟合历史数据把旧赛道跑通，而哲学思维让我们敢质疑前提、开辟新赛道。',
   '【10:50–12:45】游戏 #3 MBA 道德驾驶舱：全班口头投票连闯三关（敲键监控、裁 15% 老员工、自动驾驶极端避险），观察顶部短期利润、组织信任、人的自由度三条红线变化。\n\n哲学思辨：当效率成为唯一指标，工具究竟是在解放人，还是在重新奴役人？三关结束自动生成全班三维雷达：技术从不是价值中立的。',
