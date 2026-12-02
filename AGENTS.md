@@ -3,13 +3,13 @@
 > opencode / codex / Muse 等 agent 启动时默认读取本文件。
 
 ## 项目
-26级MBA 学习站 —— 单文件课表 `MBA-Schedule.html`（七班合一、双学期、日历+选课+冲突+进度+打印）+ 会计练习页 `study/`（部署为 `/accounting_study`）+ 开卷手册 + 选课云方案 API。线上 `https://mba.rivenmu.cn:20001` 是学习区首页，课表在 `/schedule`。
+26级MBA 学习站 —— 单文件课表 `MBA-Schedule.html`（七班合一、双学期、非集班三学期、日历+选课+冲突+进度+打印）+ 同窗进度 `countdown/`（部署为 `/countdown`）+ 会计练习页 `study/`（部署为 `/accounting_study`）+ 开卷手册 + 选课云方案 API。线上 `https://mba.rivenmu.cn:20001` 是学习区首页，课表在 `/schedule`。
 
 ## 当前版本
-`v0.9.1` — 展示于 `MBA-Schedule.html` 标题徽章与页脚，代码内 `const VERSION = "v0.9.1"`，`README` 标题区同步。
+`v0.9.2` — 展示于 `MBA-Schedule.html` 标题徽章与页脚，代码内 `const VERSION = "v0.9.2"`，`README` 标题区同步。
 
 ## 发版规则（强制）
-- 每次更新自动升 **小版本**：`v0.9.0` → `v0.9.1` … 以此类推，无需询问。
+- 每次更新自动升 **小版本**：`v0.9.1` → `v0.9.2` … 以此类推，无需询问。
 - 较重大的 bug 修复或功能更新：可升 **次版本**：`v0.8.x` → `v0.9.0`。
 - **禁止**自行升至 `1.0.0`，需用户明确通知后方可升级。
 - 版本号需同步更新三处：`MBA-Schedule.html` 内 `VERSION` 常量与标题/页脚徽标、`README`、`AGENTS.md`/`CLAUDE.md` 本段。
@@ -67,7 +67,7 @@
 - 跨系统拓扑以 [`../../platform/docs/开发环境_ubuntu-dev.md`](../../platform/docs/开发环境_ubuntu-dev.md) 为权威。
 
 ## 部署
-- 站点结构：`/` 学习区首页（`home/index.html`）→ `/schedule` 课表、`/accounting_study` 会计练习；旧 `/study/` 301。三页共用冷白+亮蓝 token、自托管字体与 logo，规范见 `docs/design-system.md`。
+- 站点结构：`/` 学习区首页（`home/index.html`）→ `/schedule` 课表、`/accounting_study` 会计练习、`/countdown` 同窗进度；旧 `/study/` 301。各页共用冷白+亮蓝 token、自托管字体与 logo，规范见 `docs/design-system.md`。
 - 卡槽：游客本机（localStorage，最多 3 个），登录后云卡槽（`schemes`，最多 3 个）；所有用户先选卡槽，自动保存；登录后选云卡槽并自动云同步。
 - 在线：`/api/study/online` 合并课表+会计页，15 分钟窗口；课表与会计页都显示「学习区 N 人在线」。
 - 全部走 `docker-compose.yml`（web nginx `7899` + mba-api 内网），Mac 推 `origin`（GitHub）与 `server`（服务器裸仓），服务器 `bash deploy.sh` 注入 Logto 真值并重建。
@@ -75,7 +75,7 @@
 - 回滚：Lucky 指回 `7900` 静态站（文件保留一周）。
 
 ## 约定
-- 单文件交付，直接双击可用；测试 `cd tests && npx playwright test` 保持 `102` 项通过。
+- 单文件交付，直接双击可用；测试 `cd tests && npx playwright test` 保持 `126` 项通过。
 - 原始 PDF 已加入 `.gitignore`，不提交。
 - **不过度防御性编程**：只处理真会发生的失败（浏览器能力缺失、登录态过期、接口 401/403、存储写满）；不为「理论上可能」加兜底分支、静默重试、只调用一次的封装与预留参数。说不出「谁在什么情况下会触发」就不写；错误要暴露。
 - **复核要做，测试不凑数**：现有测试保持全绿（见上条）；新测试只加在改错会静默出错的地方（登录态续期、卡槽同步、冲突与打印分页），不给纯展示标记补断言。改完自己真打开三页看。

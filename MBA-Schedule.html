@@ -71,6 +71,13 @@ header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.82);backdr
 .sem-switch .tab{border:none;background:transparent;color:var(--ink-2);padding:7px 14px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:600;transition:all .18s;white-space:nowrap}
 .sem-switch .tab:hover{color:var(--ink)}
 .sem-switch .tab.active{background:var(--indigo);color:#fff;box-shadow:0 4px 12px rgba(47,74,122,.24)}
+.sem-switch .tab[hidden]{display:none}
+/* 三学期在窄屏用短标签，避免撑破头部 */
+.sem-switch .tab .sem-short{display:none}
+@media(max-width:480px){
+  .sem-switch .tab .sem-long{display:none}
+  .sem-switch .tab .sem-short{display:inline}
+}
 .class-switch{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.66);border:1px solid var(--line);border-radius:999px;padding:3px 8px 3px 12px;box-shadow:0 4px 14px rgba(30,40,70,.05)}
 .class-switch .tab{border:none;background:transparent;color:var(--ink-2);padding:7px 14px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:600;transition:all .18s;white-space:nowrap}
 .class-switch .tab:hover{color:var(--ink)}
@@ -550,7 +557,7 @@ button:focus-visible{outline-offset:1px}
 <div class="header-inner">
 <a class="brand" href="/" title="返回 MBA 学习区首页">
 <h1 id="brandTitle">26级MBA课程预选表—全集班</h1>
-<span class="badge">v0.9.1</span>
+<span class="badge">v0.9.2</span>
 </a>
 <span class="online-chip" id="onlineChip" title="最近 15 分钟打开过 MBA 学习区的人数"><i></i><span class="oc-pre">学习区 </span><span id="onlineCount">在线</span></span>
 <div class="header-tools">
@@ -567,8 +574,9 @@ button:focus-visible{outline-offset:1px}
 </select>
 </div>
 <div class="sem-switch" role="tablist" aria-label="学期">
-<button type="button" class="tab active" data-sem="fall2026" role="tab" aria-selected="true">2026 秋季学期</button>
-<button type="button" class="tab" data-sem="spring2025" role="tab" aria-selected="false" title="根据公开信息预测">2027 春夏学期（预测）</button>
+<button type="button" class="tab active" data-sem="fall2026" role="tab" aria-selected="true"><span class="sem-long">2026 秋季学期</span><span class="sem-short">2026 秋</span></button>
+<button type="button" class="tab" data-sem="spring2025" role="tab" aria-selected="false" title="根据公开信息预测"><span class="sem-long">2027 春夏学期（预测）</span><span class="sem-short">2027 春夏</span></button>
+<button type="button" class="tab" data-sem="fall2027" role="tab" aria-selected="false" title="非集班第三学期 · 据 25 级课表推算" hidden><span class="sem-long">2027 秋季学期（预测）</span><span class="sem-short">2027 秋</span></button>
 </div>
 <div class="header-actions">
 <button type="button" class="ht-btn ht-export" id="exportBtn" title="导出为 PDF">⤓ 导出 PDF</button>
@@ -648,7 +656,7 @@ button:focus-visible{outline-offset:1px}
 </div>
 </main>
 
-<footer style="max-width:1600px;margin:0 auto;padding:14px 20px 18px;text-align:center;font-size:11px;color:var(--ink-3);border-top:1px solid var(--line);background:rgba(255,255,255,.82);backdrop-filter:blur(10px)">创作者：<b style="color:var(--ink-2);font-weight:700">Riven-26全集班</b> · <span id="footerTitle">26级MBA课程预选表—全集班</span> · <span style="font-family:JetBrains Mono,monospace;font-size:10px;color:var(--ink-3);border:1px solid var(--line);padding:2px 6px;border-radius:999px;background:var(--surface)">v0.9.1</span></footer>
+<footer style="max-width:1600px;margin:0 auto;padding:14px 20px 18px;text-align:center;font-size:11px;color:var(--ink-3);border-top:1px solid var(--line);background:rgba(255,255,255,.82);backdrop-filter:blur(10px)">创作者：<b style="color:var(--ink-2);font-weight:700">Riven-26全集班</b> · <span id="footerTitle">26级MBA课程预选表—全集班</span> · <span style="font-family:JetBrains Mono,monospace;font-size:10px;color:var(--ink-3);border:1px solid var(--line);padding:2px 6px;border-radius:999px;background:var(--surface)">v0.9.2</span></footer>
 <div class="mobile-toggle" id="mobileToggle" role="button" tabindex="0">
 <span>选课面板</span>
 <span class="arrow" id="mobileArrow">▴</span>
@@ -697,7 +705,7 @@ button:focus-visible{outline-offset:1px}
         </div>
         <div class="fv-step">
           <i>2</i>
-          <div><h4>进度实时在左上角</h4><p>顶部 <b>选课进度展示区</b> 实时显示 <b>本学期选课比例</b>、已选/应修学分（含必修），以及两学期汇总与目标学分。</p></div>
+          <div><h4>进度实时在左上角</h4><p>顶部 <b>选课进度展示区</b> 实时显示 <b>本学期选课比例</b>、已选/应修学分（含必修），以及各学期汇总与目标学分。</p></div>
         </div>
         <div class="fv-step">
           <i>3</i>
@@ -713,7 +721,7 @@ button:focus-visible{outline-offset:1px}
 </div>
 
 <script id="app">
-const VERSION = "v0.9.1";
+const VERSION = "v0.9.2";
 // ========== DATA ==========
 const CLASSES = {
   quanji: {
@@ -1094,6 +1102,59 @@ const CLASSES = {
       "2026-06-19":"端午节","2026-06-20":"端午节","2026-06-21":"端午节"
     },
     rangeStart: {y:2026,m:2}, rangeEnd: {y:2026,m:7}
+  },  // 26 级非集班第三学期：25 级 2026-2027 秋课表 +364 天推算，非官方课表
+  fall2027: {
+    name: "2027-2028 秋季学期（第三学期 · 据 25 级课表推算）",
+    courses: [
+      {id:"tf01",code:"M5001Z-P",name:"企业经营模拟",type:"man",credits:"2/32",teacher:"彭赓",room:"S106",note:"需自备笔记本电脑",
+       sessions:[{dates:["2027-09-09","2027-09-11","2027-10-14","2027-10-16","2027-11-11","2027-11-13","2027-12-02","2027-12-04"],ts:"08:30",te:"12:00"}]},
+      {id:"tf02",code:"M1010Z-P",name:"市场营销",type:"core",credits:"2/32",teacher:"张莎",room:"S102",
+       sessions:[{dates:["2027-09-09","2027-09-11","2027-10-14","2027-10-16","2027-11-11","2027-11-13","2027-12-02","2027-12-04"],ts:"13:30",te:"17:00"}]},
+      {id:"tf03",code:"M1009Z-P",name:"运营管理",type:"core",credits:"2/32",teacher:"朱晓燕",room:"S104",
+       sessions:[{dates:["2027-09-10","2027-09-12","2027-10-15","2027-10-17","2027-11-12","2027-11-14","2027-12-03","2027-12-05"],ts:"08:30",te:"12:00"}]},
+      {id:"tf04",code:"M1011Z-P",name:"公司理财",type:"core",credits:"2/32",teacher:"张矢的",room:"S301",
+       sessions:[{dates:["2027-09-10","2027-09-12","2027-10-15","2027-10-17","2027-11-12","2027-11-14","2027-12-03","2027-12-05"],ts:"13:30",te:"17:00"}]},
+      {id:"te01",code:"M3023Z",name:"天使投资",type:"ele",credits:"1/16",teacher:"龙文",room:"S106",note:"线上同步，北京线上<=1次",conflict:"A",
+       sessions:[{weekly:{dow:2,start:"2027-09-07",end:"2027-10-12",except:["2027-10-05"]},ts:"19:20",te:"21:50"}]},
+      {id:"te02",code:"M3054Z",name:"国际企业管理",type:"ele",credits:"1/16",teacher:"吕萍",room:"S102",note:"线上同步，北京线上<=1次",conflict:"A",
+       sessions:[{weekly:{dow:2,start:"2027-09-07",end:"2027-10-12",except:["2027-10-05"]},ts:"19:20",te:"21:50"}]},
+      {id:"te03",code:"M3058Z",name:"企业并购与重组实务",type:"ele",credits:"2/32",teacher:"栾大龙",room:"S102",note:"线上同步，北京线上<=3次",conflict:"B",
+       sessions:[{weekly:{dow:2,start:"2027-10-26",end:"2028-01-04",except:[]},ts:"19:20",te:"21:50"}]},
+      {id:"te04",code:"M3088Z",name:"计量经济学",type:"ele",credits:"2/32",teacher:"许健",room:"S106",note:"线上同步，北京线上<=3次",conflict:"B",
+       sessions:[{weekly:{dow:2,start:"2027-10-26",end:"2028-01-04",except:[]},ts:"19:20",te:"21:50"}]},
+      {id:"te05",code:"M3061Z",name:"人力资源管理",type:"ele",credits:"2/32",teacher:"张银昆",room:"S106",note:"线上同步，北京线上<=3次",conflict:"C",
+       sessions:[{weekly:{dow:3,start:"2027-09-08",end:"2027-12-01",except:["2027-09-29","2027-10-06"]},ts:"19:20",te:"21:50"}]},
+      {id:"te06",code:"M3059Z",name:"风险与私募股权投资",type:"ele",credits:"2/32",teacher:"张矢的",room:"S102",note:"限选40人",conflict:"C",
+       sessions:[{weekly:{dow:3,start:"2027-09-08",end:"2027-12-01",except:["2027-09-29","2027-10-06"]},ts:"19:20",te:"21:50"}]},
+      {id:"te07",code:"M3029Z",name:"企业知识产权管理",type:"ele",credits:"1/16",teacher:"战飞扬",room:"S106",note:"线上同步，北京线上<=1次",conflict:"D",
+       sessions:[{weekly:{dow:3,start:"2027-12-15",end:"2028-01-12",except:[]},ts:"19:20",te:"21:50"}]},
+      {id:"te08",code:"M3012Z",name:"时间序列分析",type:"ele",credits:"1/16",teacher:"胡毅",room:"S104",note:"线上同步，北京线上<=1次",conflict:"D",
+       sessions:[{weekly:{dow:3,start:"2027-12-15",end:"2028-01-12",except:[]},ts:"19:20",te:"21:50"}]},
+      {id:"te09",code:"M3055Z",name:"项目管理",type:"ele",credits:"2/32",teacher:"张玲玲",room:"S102",note:"线上同步，北京线上<=3次",conflict:"E",
+       sessions:[{weekly:{dow:4,start:"2027-09-09",end:"2027-12-02",except:["2027-09-23","2027-09-30"]},ts:"19:20",te:"21:50"}]},
+      {id:"te10",code:"M3039Z",name:"人工智能程序设计(Python)",type:"ele",credits:"2/32",teacher:"顾立平",room:"S106",note:"线上同步，北京线上<=3次",conflict:"E",
+       sessions:[{weekly:{dow:4,start:"2027-09-09",end:"2027-12-02",except:["2027-09-23","2027-09-30"]},ts:"19:20",te:"21:50"}]},
+      {id:"te11",code:"M3042Z",name:"数据挖掘与商务智能",type:"ele",credits:"1/16",teacher:"牛凌峰",room:"S106",note:"线上同步，北京线上<=1次",conflict:"F",
+       sessions:[{weekly:{dow:4,start:"2027-12-09",end:"2028-01-13",except:["2027-12-30"]},ts:"19:20",te:"21:50"}]},
+      {id:"te12",code:"M3063Z",name:"公司合规管理",type:"ele",credits:"1/16",teacher:"赵云珂",room:"S102",note:"民营企业实控人全周期合规风控",conflict:"F",
+       sessions:[{weekly:{dow:4,start:"2027-12-09",end:"2028-01-13",except:["2027-12-30"]},ts:"19:20",te:"21:50"}]},
+      {id:"te13",code:"M3043Z",name:"领域大数据系列讲座",type:"ele",credits:"2/32",teacher:"待定",room:"S101",note:"周五晚，具体以通知为准",
+       sessions:[]}
+    ],
+    conflicts: [
+      {id:"A",label:"周二晚 9/7-10/12",courses:["te01","te02"]},
+      {id:"B",label:"周二晚 10/26-1/4",courses:["te03","te04"]},
+      {id:"C",label:"周三晚 9/8-12/1",courses:["te05","te06"]},
+      {id:"D",label:"周三晚 12/15-1/12",courses:["te07","te08"]},
+      {id:"E",label:"周四晚 9/9-12/2",courses:["te09","te10"]},
+      {id:"F",label:"周四晚 12/9-1/13",courses:["te11","te12"]}
+    ],
+    holidays: {
+      "2027-09-15":"中秋节",
+      "2027-10-01":"国庆节","2027-10-02":"国庆节","2027-10-03":"国庆节","2027-10-04":"国庆节","2027-10-05":"国庆节","2027-10-06":"国庆节","2027-10-07":"国庆节",
+      "2028-01-01":"元旦","2028-01-02":"元旦","2028-01-03":"元旦"
+    },
+    rangeStart: {y:2027,m:8}, rangeEnd: {y:2028,m:0}
   }
   }
   },
@@ -1145,7 +1206,7 @@ var state = {
   month: 8,
   selections: {},
   filter: "all",
-  electiveSel: {fall2026:{},spring2025:{}},
+  electiveSel: {},
   TARGET_CREDITS: 17
 };
 
@@ -1415,7 +1476,7 @@ function renderCatBar(label,val,target,color){
 }
 
 function renderSelectedPanel(){
-  var sem=state.sem, otherSem=sem==="fall2026"?"spring2025":"fall2026";
+  var sem=state.sem;
   var TOT_ALL=45;
   function calc(sk){
     var d=SEMESTERS[sk], core=0, req=0, man=0, reqMan=0, eleSel=0, sumSel=0, pro=0, indepEle=0, indepSum=0, cmaxEle={}, cmaxSum={};
@@ -1464,19 +1525,23 @@ function renderSelectedPanel(){
     var eleMax=indepEle+gmaxEle, sumMax=indepSum+gmaxSum;
     return {core:core,req:req,man:man,reqMan:reqMan,pro:pro,eleSel:eleSel,sumSel:sumSel,total:total,selected:core+reqMan+pro+eleSel+sumSel,eleMax:eleMax,sumMax:sumMax};
   }
-  var cur=calc(sem), oth=calc(otherSem);
-  var allSel=cur.selected+oth.selected;
+  var keys=semKeys(), bySem={}, allSel=0;
+  keys.forEach(function(k){ bySem[k]=calc(k); allSel+=bySem[k].selected; });
+  var cur=bySem[sem];
   var pctF=function(a,b){return Math.min(100,Math.round(a/b*100));};
-  var curPct=pctF(cur.selected,cur.total), allPct=pctF(allSel,TOT_ALL), othPct=pctF(oth.selected,oth.total);
+  var curPct=pctF(cur.selected,cur.total), allPct=pctF(allSel,TOT_ALL);
+  var semCells=keys.map(function(k){
+    var st=bySem[k];
+    return '<div class="ws-d"><strong>'+semLabel(k)+'</strong><div>'+st.selected+'/'+st.total+' · '+pctF(st.selected,st.total)+'%</div></div>';
+  }).join("");
 
   var progressHtml='<div class="ws-progress">'
     +'<div class="ws-block">'
-    +'<div class="ws-title">总选课进度 · 两学期目标 '+TOT_ALL+' 学分</div>'
+    +'<div class="ws-title">总选课进度 · '+semCountLabel(keys.length)+'目标 '+TOT_ALL+' 学分</div>'
     +'<div class="ws-main"><span class="ws-num">'+allSel+' <small>/ '+TOT_ALL+' 学分</small></span><span class="ws-pct" style="'+(allSel>TOT_ALL?'background:var(--vermillion);color:#fff;border-color:var(--vermillion)':'')+'">'+allPct+'%</span></div>'
     +'<div class="ws-bar"><div class="ws-fill" style="width:'+allPct+'%;background:'+(allSel>TOT_ALL?'var(--vermillion)':'var(--ink)')+'"></div></div>'
-    +'<div class="ws-dual">'
-    +'<div class="ws-d"><strong>秋季</strong><div>'+cur.selected+' / '+cur.total+' · '+curPct+'%</div></div>'
-    +'<div class="ws-d"><strong>春夏</strong><div>'+oth.selected+' / '+oth.total+' · '+othPct+'%</div></div>'
+    +'<div class="ws-dual" style="grid-template-columns:repeat('+keys.length+',minmax(0,1fr))">'
+    +semCells
     +'</div>'
     +'</div>'
     +'<div class="ws-block">'
@@ -2059,7 +2124,25 @@ function isElectiveType(t){return t==="ele"||t==="sum";}
 function isProType(t){return t==="pro";}
 function isFixedType(t){return t==="core"||t==="req"||t==="man"||t==="pro";}
 function parseCredits(str){var n=parseInt(str);return isNaN(n)?0:n;}
-function semLabel(s){return s==="fall2026"?"秋季":"春夏";}
+function semLabel(s){return SEM_SHORT[s]||s;}
+var SEM_SHORT={fall2026:"秋季",spring2025:"春夏",fall2027:"第三学期"};
+function semKeys(){return Object.keys(SEMESTERS);}
+function semCountLabel(n){return n===2?"两学期":(n===3?"三学期":n+"学期");}
+// 只有非集班有第三学期：按当前班的 semesters 显示/隐藏第三个 tab
+function syncSemTabVisibility(){
+  var tabs=document.querySelectorAll(".sem-switch .tab");
+  for(var i=0;i<tabs.length;i++){
+    var on=!!SEMESTERS[tabs[i].getAttribute("data-sem")];
+    tabs[i].hidden=!on;
+  }
+}
+function syncSemTabs(){
+  document.querySelectorAll(".sem-switch .tab").forEach(function(t){
+    var on=t.getAttribute("data-sem")===state.sem;
+    t.classList.toggle("active", on);
+    t.setAttribute("aria-selected", on ? "true" : "false");
+  });
+}
 var typeNamesFull={core:"核心",req:"必修",ele:"选修",man:"必修",sum:"暑期选修",pro:"专业"};
 var typeShortColors={core:"#2F4A7A",req:"#1B6B4A",ele:"#1B6B4A",man:"#B7791F",sum:"#6B4B7A"};
 
@@ -2103,10 +2186,15 @@ function syncConflictToElective(gid,cid){
 }
 
 function initElectiveDefaults(){
+  state.electiveSel={};
+  ensureElectiveKeys();
+}
+// 回放旧卡槽 / 旧本地 HTML 时补齐新学期的勾选状态，避免 undefined
+function ensureElectiveKeys(){
   Object.keys(SEMESTERS).forEach(function(semKey){
-    state.electiveSel[semKey]={};
+    if(!state.electiveSel[semKey]) state.electiveSel[semKey]={};
     SEMESTERS[semKey].courses.forEach(function(c){
-      state.electiveSel[semKey][c.id]=false;
+      if(!(c.id in state.electiveSel[semKey])) state.electiveSel[semKey][c.id]=false;
     });
   });
 }
@@ -2128,10 +2216,8 @@ function switchClass(newClassId) {
   var sel = document.getElementById("classSelect");
   if(sel) sel.value = newClassId;
   // Update semester switcher UI
-  document.querySelectorAll(".sem-switch .tab").forEach(function(t) {
-    t.classList.toggle("active", t.getAttribute("data-sem") === state.sem);
-    t.setAttribute("aria-selected", t.getAttribute("data-sem") === state.sem ? "true" : "false");
-  });
+  syncSemTabVisibility();
+  syncSemTabs();
   // Update titles
   var className = CLASSES[newClassId].name;
   var bt = document.getElementById("brandTitle");
@@ -2240,19 +2326,18 @@ if (window.__SAVED_STATE) {
     var sel0 = document.getElementById("classSelect");
     if(sel0) sel0.value = s.classId;
   }
-  state.sem = s.sem;
+  state.sem = (s.sem && SEMESTERS[s.sem]) ? s.sem : "fall2026";
   state.year = s.year;
   state.month = s.month;
   state.selections = s.selections || {};
-  state.electiveSel = s.electiveSel || {fall2026:{},spring2025:{}};
+  state.electiveSel = s.electiveSel || {};
   state.filter = s.filter || "all";
-  if (s.sem === "spring2025") {
-    var tabs = document.querySelectorAll(".tab");
-    if (tabs.length >= 2) { tabs[0].classList.remove("active"); tabs[1].classList.add("active"); }
-  }
+  ensureElectiveKeys();
 } else {
   initElectiveDefaults();
 }
+syncSemTabVisibility();
+syncSemTabs();
 renderAll();
 
 // ===== 首访声明：仅本次会话未确认时展示，关闭后本会话不再出现 =====
@@ -2509,14 +2594,15 @@ function collectState(){
     selections: state.selections, electiveSel: state.electiveSel, filter: state.filter };
 }
 function sanitize(){
-  ["fall2026", "spring2025"].forEach(function(sk){
+  ensureElectiveKeys();
+  semKeys().forEach(function(sk){
     var sem = SEMESTERS[sk]; if(!sem) return;
     var ok = {}; sem.courses.forEach(function(c){ ok[c.id] = 1; });
     var o = state.electiveSel[sk] || {};
     Object.keys(o).forEach(function(id){ if(!ok[id]) delete o[id]; });
   });
   var all = {};
-  ["fall2026", "spring2025"].forEach(function(sk){ var sem = SEMESTERS[sk]; if(sem) sem.courses.forEach(function(c){ all[c.id] = 1; }); });
+  semKeys().forEach(function(sk){ var sem = SEMESTERS[sk]; if(sem) sem.courses.forEach(function(c){ all[c.id] = 1; }); });
   Object.keys(state.selections).forEach(function(g){ if(!all[state.selections[g]]) delete state.selections[g]; });
 }
 function syncTabs(){
@@ -2533,13 +2619,13 @@ function applyStateData(s){
     document.getElementById("footerTitle").textContent = "26级MBA课程预选表—" + cn;
     document.getElementById("classSelect").value = s.classId;
   }
-  if(s.sem === "fall2026" || s.sem === "spring2025") state.sem = s.sem;
+  if(s.sem && SEMESTERS[s.sem]) state.sem = s.sem;
   if(s.year) state.year = s.year;
   if(s.month !== undefined) state.month = s.month;
   state.selections = s.selections || {};
-  state.electiveSel = s.electiveSel || { fall2026: {}, spring2025: {} };
+  state.electiveSel = s.electiveSel || {};
   state.filter = s.filter || "all";
-  sanitize(); syncTabs(); renderAll();
+  sanitize(); syncSemTabVisibility(); syncTabs(); renderAll();
 }
 
 // ---------- 卡槽：游客本机 / 登录云端 ----------
@@ -2553,12 +2639,13 @@ function readDraft(){
 }
 function draftHas(d){
   return d && d !== "bad" && (Object.keys(d.sel || {}).length
-    || ((d.ele || {}).fall2026 || []).length || ((d.ele || {}).spring2025 || []).length);
+    || Object.keys(d.ele || {}).some(function(sk){ return (d.ele[sk] || []).length; }));
 }
 function writeDraft(){
   try{
-    var ele = { fall2026: [], spring2025: [] };
-    ["fall2026", "spring2025"].forEach(function(sk){
+    var ele = {};
+    semKeys().forEach(function(sk){
+      ele[sk] = [];
       var o = state.electiveSel[sk] || {};
       Object.keys(o).forEach(function(id){ if(o[id]) ele[sk].push(id); });
     });
@@ -2585,9 +2672,13 @@ function ensureLocalSlot(){
   if(!st.slots.length){
     var d = readDraft();
     if(draftHas(d)){
+      var eleSel = {};
+      Object.keys(d.ele || {}).forEach(function(sk){
+        eleSel[sk] = (d.ele[sk] || []).reduce(function(o,id){ o[id]=1; return o; }, {});
+      });
       st.slots.push({ id:"L"+Date.now(), name:"本机暂存", updatedAt:Date.now(), data:{
         classId: d.classId || "quanji", sem: d.sem || "fall2026", year: 2026, month: 8,
-        selections: d.sel || {}, electiveSel: { fall2026: ((d.ele||{}).fall2026||[]).reduce(function(o,id){o[id]=1;return o;},{}), spring2025: ((d.ele||{}).spring2025||[]).reduce(function(o,id){o[id]=1;return o;},{}) }, filter:"all"
+        selections: d.sel || {}, electiveSel: eleSel, filter:"all"
       }});
       st.activeId = st.slots[0].id; writeLocalStore(st);
     }

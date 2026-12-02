@@ -1,4 +1,4 @@
-# MBA 学习区设计系统（v0.9.1）
+# MBA 学习区设计系统（v0.9.2）
 
 三页（学习区首页 `/`、课表 `/schedule`、会计练习 `/accounting_study`）共用一套 token。改视觉先改这里，再同步三页；`scripts/check_tokens.py` 会校验核心 token 一致。
 

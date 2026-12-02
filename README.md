@@ -1,4 +1,4 @@
-# 📅 MBA 课程预选表 · 可视化日历 `v0.9.1`
+# 📅 MBA 课程预选表 · 可视化日历 `v0.9.2`
 
 > 个人业余整理 · 仅供直观了解选课冲突与学分测算参考 · 见页内免责声明
 
@@ -6,7 +6,7 @@
 
 点击下方链接下载 HTML 到本地，浏览器双击即可打开使用（单文件、无需安装、可离线运行）：
 
-- **七班合一 · 2026 秋季 / 2027 春夏**（含全集班 / 综合班 / 非全日制集中班 / 人工智能与应用班 / 数字化转型与数字化创业班 / 脱产班 / 金融班 一键切换）：[MBA-Schedule.html](https://raw.githubusercontent.com/rivenmu/Class-Schedule-for-MBA/master/MBA-Schedule.html) `v0.9.1`
+- **七班合一 · 2026 秋季 / 2027 春夏 / 非集班 2027 秋**（含全集班 / 综合班 / 非全日制集中班 / 人工智能与应用班 / 数字化转型与数字化创业班 / 脱产班 / 金融班 一键切换）：[MBA-Schedule.html](https://raw.githubusercontent.com/rivenmu/Class-Schedule-for-MBA/master/MBA-Schedule.html) `v0.9.2`
 
 > 💡 如果浏览器直接显示源码，请右键 →「另存为」下载后再打开。
 
@@ -20,11 +20,11 @@
 
 ## 功能简介
 
-- 📅 双学期可视化日历（2026 秋季 · 2027 春夏预测）
+- 📅 多学期可视化日历（2026 秋季 · 2027 春夏预测 · 非集班 2027 秋季第三学期）
 - 🔀 **七班切换**：表中间顶部位置选择班级，顶部下拉切换 全集班 / 综合班 / 非全日制集中班 / 人工智能与应用班 / 数字化转型与数字化创业班 / 脱产班 / 金融班，晚间选修课共享，白天课程按各班实际课表展示
-- 🧭 **使用指引**：中间选班级，右上切学期，左侧选课——表中间顶部选班级，左侧课程勾选区按类型筛选勾选，右上角一键切换 2026 秋季 / 2027 春夏（预测）
+- 🧭 **使用指引**：中间选班级，右上切学期，左侧选课——表中间顶部选班级，左侧课程勾选区按类型筛选勾选，右上角一键切换 2026 秋季 / 2027 春夏（预测）；非集班多一个 2027 秋季（第三学期，据 25 级课表 +364 天推算）
 - ✅ 课程勾选 + 5 类筛选（核心/必修/选修/暑期选修/专业，必修已合并原必选）+ 冲突组分组（A-F / G-J；脱产/金融等周六下午 K 组）
-- 📊 选课进度展示区：本学期选课比例、两学期学分汇总
+- 📊 选课进度展示区：本学期选课比例、各学期学分汇总（非集班三学期）
 - 💾 一键「保存选课下载 html」固化为本地文件，随时回看
 - 📄 导出 PDF 便于打印共享
 
@@ -53,7 +53,7 @@ cd tests && npm install && npx playwright install chromium && npx playwright tes
 Class-Schedule-for-MBA/
 ├── README.md                       # 本文件
 ├── .gitignore                      # 已忽略所有 *.pdf 原表及 .playwright-mcp/
-├── MBA-Schedule.html               # 七班合一主版本 v0.9.1 冷白视觉（单文件，直接双击可用）
+├── MBA-Schedule.html               # 七班合一主版本 v0.9.2 冷白视觉（单文件，直接双击可用）
 ├── assets/                         # 自托管字体、logo、favicon 源
 ├── home/index.html                 # 学习区首页（课表 + 会计 + 辩证法 + 同窗进度）
 ├── countdown/index.html            # 同窗进度（课业进度、见面次数、重逢与毕业倒计时）
@@ -62,7 +62,7 @@ Class-Schedule-for-MBA/
 ├── scripts/publish_handbook.sh     # 手册原子发布
 ├── api/                            # Express API：云方案 + 学习进度 + 在线人数
 ├── db/                             # 001-schemes.sql / 002-study.sql
-├── tests/                          # 端到端测试（Playwright，102 项）
+├── tests/                          # 端到端测试（Playwright）
 │   ├── mobile.spec.mjs
 │   ├── playwright.config.mjs
 │   └── scripts/lib.mjs

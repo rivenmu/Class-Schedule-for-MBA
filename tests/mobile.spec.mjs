@@ -288,6 +288,26 @@ test.describe('class switcher', () => {
     expect(kCount).toBeGreaterThan(0);
   });
 
+  test('非集班 third semester tab appears only for feiji', async ({ page }) => {
+    await waitReady(page);
+    const third = page.locator('.sem-switch .tab[data-sem="fall2027"]');
+    await expect(third).toBeHidden();
+
+    await selectClass(page, 'feiji');
+    await expect(third).toBeVisible();
+    await third.click();
+    await page.waitForTimeout(350);
+    expect(await page.locator('.sem-switch .tab.active').getAttribute('data-sem')).toBe('fall2027');
+    const chips = (await page.locator('#calGrid .cc').allTextContents()).join(' ');
+    expect(chips).toContain('企业经营模拟');
+    await expect(page.locator('#progressBody')).toContainText('三学期');
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow).toBeLessThanOrEqual(1);
+
+    await selectClass(page, 'quanji');
+    await expect(third).toBeHidden();
+  });
+
   test('class switch resets semester to fall2026', async ({ page }) => {
     await waitReady(page);
     // Switch to spring2025 first
@@ -374,10 +394,10 @@ test.describe('class switcher', () => {
     expect(errs, errs.join('\n')).toEqual([]);
   });
 
-  test('version v0.9.1 displayed and 5-category filter present', async ({ page }) => {
+  test('version v0.9.2 displayed and 5-category filter present', async ({ page }) => {
     await waitReady(page);
     const badge = await page.locator('.brand .badge').textContent();
-    expect(badge.trim()).toBe('v0.9.1');
+    expect(badge.trim()).toBe('v0.9.2');
     const filterTexts = await page.locator('#filterRow .filter-btn').allTextContents();
     expect(filterTexts.join(' ')).toContain('专业');
     expect(filterTexts.join(' ')).toContain('暑期选修');

@@ -105,7 +105,7 @@ function buildPayload() {
         });
     };
 
-    return {
+    const out = {
       id: meta.id,
       short: meta.short,
       full: meta.full,
@@ -114,6 +114,9 @@ function buildPayload() {
       fall: mapCourses('fall2026', false),
       spring: mapCourses('spring2025', true),
     };
+    // 第三学期：目前只有非集班有（26 级 2027-2028 秋，日期已按 25 级课表 +364 天落库，这里不再平移）
+    if (src.semesters.fall2027) out.third = mapCourses('fall2027', false);
+    return out;
   });
 
   return JSON.stringify(classes);

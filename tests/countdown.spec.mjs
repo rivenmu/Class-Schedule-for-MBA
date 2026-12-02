@@ -17,7 +17,7 @@ test.describe('countdown dashboard & homepage integration', () => {
     await page.goto(`${root}/countdown/index.html?now=2026-12-02T11:30:00`, { waitUntil: 'networkidle' });
 
     const expected = [
-      { id: 'feiji', blocks: '7', nextText: '12月3日' },
+      { id: 'feiji', blocks: '11', nextText: '12月3日' },
       { id: 'zonghe', blocks: '23', nextText: '12月5日' },
       { id: 'jinrong', blocks: '22', nextText: '12月5日' },
       { id: 'zhineng', blocks: '27', nextText: '12月5日' },
@@ -56,13 +56,32 @@ test.describe('countdown dashboard & homepage integration', () => {
     // 3. Winter break (quanji @ 2027-02-01 10:00)
     await page.goto(`${root}/countdown/index.html?class=quanji&now=2027-02-01T10:00:00`, { waitUntil: 'networkidle' });
     await expect(page.locator('#tkStatusText')).toContainText('寒假休整');
-    await expect(page.locator('#fallBarLabel')).toContainText('100%');
+    await expect(page.locator('#semBars .sem-box').first().locator('b')).toContainText('100%');
     await expect(page.locator('#tkDate')).toContainText('3月');
 
     // 4. Courses done (quanji @ 2027-09-15 10:00)
     await page.goto(`${root}/countdown/index.html?class=quanji&now=2027-09-15T10:00:00`, { waitUntil: 'networkidle' });
     await expect(page.locator('#tkStatusText')).toHaveText('研一必修已收官');
     await expect(page.locator('#primaryNum')).toHaveText('0');
+  });
+
+  test('非集班 shows a third semester while other classes keep two', async ({ page }) => {
+    const root = await baseUrl();
+
+    await page.goto(`${root}/countdown/index.html?class=feiji&now=2026-12-02T11:30:00`, { waitUntil: 'networkidle' });
+    await expect(page.locator('.matrix-sem-head > span')).toHaveCount(3);
+    await expect(page.locator('#segTabs .seg-tab')).toHaveCount(3);
+    await expect(page.locator('#reunionStats .rstat')).toHaveCount(4);
+    await expect(page.locator('#progTotalBadge')).toHaveText('三学期必修');
+    // 第三学期最后一轮全班必修：2026 秋课表 +364 天
+    await expect(page.locator('#lastClassDate')).toHaveText('2027-12-05');
+    await page.locator('#segTabs .seg-tab').last().click();
+    await expect(page.locator('#courseList .crow')).toHaveCount(4);
+
+    await page.goto(`${root}/countdown/index.html?class=quanji&now=2026-12-02T11:30:00`, { waitUntil: 'networkidle' });
+    await expect(page.locator('.matrix-sem-head > span')).toHaveCount(2);
+    await expect(page.locator('#segTabs .seg-tab')).toHaveCount(2);
+    await expect(page.locator('#reunionStats .rstat')).toHaveCount(3);
   });
 
   test('clicking matrix day updates inline detail and has no overflow', async ({ page }) => {
