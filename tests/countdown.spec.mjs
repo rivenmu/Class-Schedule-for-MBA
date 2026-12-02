@@ -6,6 +6,11 @@ async function baseUrl() {
   if (!SERVER) SERVER = await startServer(0);
   return `http://127.0.0.1:${SERVER._port}`;
 }
+// 面板类用例直接从「已选过班」开始；首访选班单独测
+async function gotoDash(page, query) {
+  await page.addInitScript(() => { try { if (!localStorage.getItem('mba-class')) localStorage.setItem('mba-class', 'quanji'); } catch (e) {} });
+  await page.goto(`${await baseUrl()}/countdown/index.html?${query}`, { waitUntil: 'networkidle' });
+}
 
 test.describe('countdown dashboard & homepage integration', () => {
   test('switches all 7 classes and persists selection', async ({ page }) => {
@@ -13,8 +18,7 @@ test.describe('countdown dashboard & homepage integration', () => {
     page.on('pageerror', (e) => errs.push(String(e)));
     page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
 
-    const root = await baseUrl();
-    await page.goto(`${root}/countdown/index.html?now=2026-12-02T11:30:00`, { waitUntil: 'networkidle' });
+    await gotoDash(page, 'now=2026-12-02T11:30:00');
 
     const expected = [
       { id: 'feiji', blocks: '11', nextText: '12月3日' },
@@ -34,9 +38,19 @@ test.describe('countdown dashboard & homepage integration', () => {
     }
 
     // Reload without ?class= to verify localStorage persistence
-    await page.goto(`${root}/countdown/index.html?now=2026-12-02T11:30:00`, { waitUntil: 'networkidle' });
+    await gotoDash(page, 'now=2026-12-02T11:30:00');
     await expect(page.locator('.cpill.on')).toHaveAttribute('data-cid', 'tuocan');
     expect(errs).toEqual([]);
+  });
+
+  test('first visit asks for a class before showing the dashboard', async ({ page }) => {
+    const root = await baseUrl();
+    await page.goto(`${root}/countdown/index.html?now=2026-12-02T11:30:00`, { waitUntil: 'networkidle' });
+    await expect(page.locator('.sh-gate')).toBeVisible();
+    await page.locator('.sh-gate-grid button[data-class="feiji"]').click();
+    await expect(page.locator('.sh-gate')).toHaveCount(0);
+    await expect(page.locator('.cpill.on')).toHaveAttribute('data-cid', 'feiji');
+    expect(await page.evaluate(() => localStorage.getItem('mba-class'))).toBe('feiji');
   });
 
   test('time state machine handles upcoming, in-class, winter break, and courses-done', async ({ page }) => {
@@ -86,7 +100,7 @@ test.describe('countdown dashboard & homepage integration', () => {
 
   test('clicking matrix day updates inline detail and has no overflow', async ({ page }) => {
     const root = await baseUrl();
-    await page.goto(`${root}/countdown/index.html?class=quanji&now=2026-12-02T11:30:00`, { waitUntil: 'networkidle' });
+    await gotoDash(page, 'class=quanji&now=2026-12-02T11:30:00');
 
     await page.locator('.mday[data-date="2026-09-10"]').click();
     await expect(page.locator('#dayDetail')).toContainText('2026-09-10');
@@ -99,6 +113,26 @@ test.describe('countdown dashboard & homepage integration', () => {
     await page.waitForTimeout(150);
     const desktopOverflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(desktopOverflow).toBeLessThanOrEqual(1);
+  });
+
+  test('account chip logs in through the schedule page', async ({ page }) => {
+    const root = await baseUrl();
+    await gotoDash(page, 'class=quanji&now=2026-12-02T11:30:00');
+    await expect(page.locator('#loginBtn')).toHaveText('登录');
+    await page.locator('#loginBtn').click();
+    await page.waitForURL(/\/schedule\?login=1&from=/, { timeout: 5000 });
+    expect(decodeURIComponent(page.url())).toContain('from=/countdown');
+  });
+
+  test('logged-in class comes back from /api/prefs', async ({ page }) => {
+    const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    const jwt = `${b64({ alg: 'none' })}.${b64({ sub: 'tester01' })}.x`;
+    await page.addInitScript((t) => { try { localStorage.setItem('mba-id-token', t); } catch (e) {} }, jwt);
+    await page.route('**/api/prefs', (r) => r.fulfill({ json: { ok: true, data: { classId: 'zonghe' }, updated_at: null } }));
+    await page.goto(`${await baseUrl()}/countdown/index.html?now=2026-12-02T11:30:00`, { waitUntil: 'networkidle' });
+    await expect(page.locator('#loginBtn')).toHaveText('登出');
+    await expect(page.locator('.sh-gate')).toHaveCount(0);
+    await expect(page.locator('.cpill.on')).toHaveAttribute('data-cid', 'zonghe');
   });
 
   test('homepage shows 4 project cards with graduation days and zero errors', async ({ page }) => {

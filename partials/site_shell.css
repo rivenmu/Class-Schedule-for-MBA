@@ -1,0 +1,75 @@
+/* 统一通栏（唯一来源：partials/site_shell.css，用 scripts/sync_site_shell.py 注入各页）
+   颜色写死为设计系统 token 的值：课表页用别名变量、其它页用 --bg/--primary 等，
+   通栏不依赖各页变量名，避免换名就崩。 */
+.site-head{position:sticky;top:0;z-index:120;background:rgba(255,255,255,.86);
+  -webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);
+  border-bottom:1px solid #EDEFF3}
+.site-head .sh-in{max-width:1600px;margin:0 auto;display:flex;align-items:center;gap:14px;height:60px;padding:0 20px}
+.site-head .sh-brand{display:flex;align-items:center;gap:8px;min-width:0;text-decoration:none;color:#1F2329}
+.site-head .sh-brand:hover .sh-name{color:#1A5FD0}
+.site-head .sh-logo{width:26px;height:26px;flex:none;display:block;background:url("/assets/logo.svg") center/26px no-repeat}
+.site-head .sh-name{font-size:14.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.site-head .badge{font-family:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;font-size:10px;letter-spacing:.06em;
+  color:#5A616D;border:1px solid #EDEFF3;background:#fff;padding:1px 6px;border-radius:999px;white-space:nowrap}
+.site-head .sh-page{font-size:12px;color:#5A616D;white-space:nowrap;font-weight:500}
+.site-head .sh-page::before{content:"·";margin:0 6px 0 2px;color:#C5CAD3}
+.site-head .sh-nav{display:flex;align-items:center;gap:2px;margin-left:auto;min-width:0}
+.site-head .sh-nav a{font-size:13px;font-weight:600;color:#5A616D;text-decoration:none;padding:7px 11px;border-radius:999px;white-space:nowrap;transition:background .14s,color .14s}
+.site-head .sh-nav a:hover{background:#F3F4F7;color:#1F2329}
+.site-head .sh-nav a.on{background:#E8F0FE;color:#1A5FD0}
+.site-head .sh-right{display:flex;align-items:center;gap:8px;flex:none}
+.site-head .sh-online{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:#5A616D;white-space:nowrap;font-variant-numeric:tabular-nums}
+.site-head .sh-online i{width:6px;height:6px;border-radius:50%;background:#0B7C7C;display:block}
+.site-head .sh-online[hidden]{display:none}
+.site-head .sh-online.off i{background:#C5CAD3}
+.site-head .sh-acct{display:flex;align-items:center;gap:8px;min-width:0}
+.site-head #userChip{display:flex;align-items:center;gap:6px;max-width:180px;min-width:0}
+.site-head #userChip[hidden]{display:none}
+.site-head #userChip .sh-avatar{width:24px;height:24px;border-radius:50%;background:#E8F0FE;color:#1A5FD0;
+  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex:none;text-transform:uppercase}
+.site-head #userChip b{font-size:12.5px;font-weight:600;color:#1F2329;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.site-head #userChip.syncing .sh-avatar{background:#FFF8EC;color:#B45309}
+.site-head #userChip.error .sh-avatar{background:#FDF0F6;color:#C42C74}
+.site-head #loginBtn{appearance:none;border:1px solid #EDEFF3;background:#fff;color:#1F2329;font:inherit;font-size:12.5px;font-weight:700;
+  padding:7px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:border-color .14s,color .14s}
+.site-head #loginBtn:hover{border-color:#1A5FD0;color:#1A5FD0}
+.site-head #loginBtn:focus-visible{outline:2px solid #1A5FD0;outline-offset:2px}
+
+@media(max-width:980px){
+  .site-head .sh-online{display:none}
+  .site-head .sh-page{display:none}
+}
+@media(max-width:720px){
+  .site-head .sh-in{height:54px;padding:0 12px;gap:6px}
+  .site-head .sh-name{display:none}
+  .site-head .sh-logo{width:24px;height:24px;background-size:24px 24px}
+  .site-head .sh-nav a{padding:6px 8px;font-size:12px}
+  .site-head #userChip{max-width:96px}
+  .site-head #userChip b{display:none}
+  .site-head #loginBtn{padding:6px 11px;font-size:12px}
+}
+@media(max-width:360px){
+  .site-head .badge{display:none}
+  .site-head .sh-nav a{padding:6px 6px;font-size:11.5px}
+}
+
+/* ---------- 首次选班 ---------- */
+.sh-gate{position:fixed;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;padding:18px;
+  background:rgba(16,24,40,.44);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.sh-gate[hidden]{display:none}
+.sh-gate-card{width:min(660px,100%);max-height:calc(100vh - 36px);overflow:auto;background:#fff;border-radius:20px;
+  padding:26px 24px 20px;box-shadow:0 24px 60px rgba(13,32,84,.24)}
+.sh-gate-card h2{font-size:19px;font-weight:800;letter-spacing:-.01em;color:#1F2329;margin:0 0 4px}
+.sh-gate-card .sh-gate-sub{font-size:12.5px;color:#5A616D;margin:0 0 16px}
+.sh-gate-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sh-gate-grid button{appearance:none;font:inherit;text-align:left;cursor:pointer;border:1px solid #EDEFF3;background:#fff;
+  border-radius:12px;padding:11px 12px;transition:border-color .14s,box-shadow .14s,transform .14s}
+.sh-gate-grid button:hover{border-color:#1A5FD0;box-shadow:0 6px 18px rgba(26,95,208,.12);transform:translateY(-1px)}
+.sh-gate-grid button:focus-visible{outline:2px solid #1A5FD0;outline-offset:2px}
+.sh-gate-grid button b{display:block;font-size:14px;font-weight:700;color:#1F2329}
+.sh-gate-grid button span{display:block;font-size:11px;color:#5A616D;margin-top:3px;line-height:1.4}
+@media(max-width:600px){
+  .sh-gate{padding:12px}
+  .sh-gate-card{padding:20px 16px 16px;border-radius:16px}
+  .sh-gate-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

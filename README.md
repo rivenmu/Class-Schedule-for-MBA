@@ -1,4 +1,4 @@
-# 📅 MBA 课程预选表 · 可视化日历 `v0.9.2`
+# 📅 MBA 课程预选表 · 可视化日历 `v0.10.0`
 
 > 个人业余整理 · 仅供直观了解选课冲突与学分测算参考 · 见页内免责声明
 
@@ -6,7 +6,7 @@
 
 点击下方链接下载 HTML 到本地，浏览器双击即可打开使用（单文件、无需安装、可离线运行）：
 
-- **七班合一 · 2026 秋季 / 2027 春夏 / 非集班 2027 秋**（含全集班 / 综合班 / 非全日制集中班 / 人工智能与应用班 / 数字化转型与数字化创业班 / 脱产班 / 金融班 一键切换）：[MBA-Schedule.html](https://raw.githubusercontent.com/rivenmu/Class-Schedule-for-MBA/master/MBA-Schedule.html) `v0.9.2`
+- **七班合一 · 2026 秋季 / 2027 春夏 / 非集班 2027 秋**（含全集班 / 综合班 / 非全日制集中班 / 人工智能与应用班 / 数字化转型与数字化创业班 / 脱产班 / 金融班 一键切换）：[MBA-Schedule.html](https://raw.githubusercontent.com/rivenmu/Class-Schedule-for-MBA/master/MBA-Schedule.html) `v0.10.0`
 
 > 💡 如果浏览器直接显示源码，请右键 →「另存为」下载后再打开。
 
@@ -17,14 +17,18 @@
 - 会计练习：`https://mba.rivenmu.cn:20001/accounting_study`
 - 开卷手册：`https://mba.rivenmu.cn:20001/accounting_study/handbook/`
 - 同窗进度：`https://mba.rivenmu.cn:20001/countdown`
+- 报告（二级菜单）：`https://mba.rivenmu.cn:20001/reports`（辩证法 PPT 仍是 `/dialectics`）
 
 ## 功能简介
 
+- 🧭 **同一套通栏**：首页 / 课表 / 同窗 / 会计 / 报告共用 `partials/site_shell.*`（品牌 + 导航 + 在线人数 + 账号），改一处五页同步
+- 👋 **首次进入先选班**：选一次记在本机，课表与同窗进度共用同一个「我的班」；登录后还可跨设备记忆
 - 📅 多学期可视化日历（2026 秋季 · 2027 春夏预测 · 非集班 2027 秋季第三学期）
 - 🔀 **七班切换**：表中间顶部位置选择班级，顶部下拉切换 全集班 / 综合班 / 非全日制集中班 / 人工智能与应用班 / 数字化转型与数字化创业班 / 脱产班 / 金融班，晚间选修课共享，白天课程按各班实际课表展示
 - 🧭 **使用指引**：中间选班级，右上切学期，左侧选课——表中间顶部选班级，左侧课程勾选区按类型筛选勾选，右上角一键切换 2026 秋季 / 2027 春夏（预测）；非集班多一个 2027 秋季（第三学期，据 25 级课表 +364 天推算）
 - ✅ 课程勾选 + 5 类筛选（核心/必修/选修/暑期选修/专业，必修已合并原必选）+ 冲突组分组（A-F / G-J；脱产/金融等周六下午 K 组）
 - 📊 选课进度展示区：本学期选课比例、各学期学分汇总（非集班三学期）
+- 🔐 登录：课表页原地 PKCE；同窗/会计/首页的账号胶囊跳课表登录再回原页；登录后可把「所在班级」存到云端（`/api/prefs`）
 - 💾 一键「保存选课下载 html」固化为本地文件，随时回看
 - 📄 导出 PDF 便于打印共享
 
@@ -53,15 +57,18 @@ cd tests && npm install && npx playwright install chromium && npx playwright tes
 Class-Schedule-for-MBA/
 ├── README.md                       # 本文件
 ├── .gitignore                      # 已忽略所有 *.pdf 原表及 .playwright-mcp/
-├── MBA-Schedule.html               # 七班合一主版本 v0.9.2 冷白视觉（单文件，直接双击可用）
+├── MBA-Schedule.html               # 七班合一主版本 v0.10.0 冷白视觉（单文件，直接双击可用）
 ├── assets/                         # 自托管字体、logo、favicon 源
 ├── home/index.html                 # 学习区首页（课表 + 会计 + 辩证法 + 同窗进度）
 ├── countdown/index.html            # 同窗进度（课业进度、见面次数、重逢与毕业倒计时）
+├── reports/index.html              # 报告二级菜单（辩证法 PPT 等入口，/dialectics 路由不变）
+├── partials/                       # 统一通栏唯一来源（site_shell.html/css/js）
+├── scripts/sync_site_shell.py      # 把通栏渲染进五个页面的 SHELL_* 区间（--check 校验漂移）
 ├── study/index.html                # 会计三表练习（部署为 /accounting_study）
 ├── handbook/                       # 开卷手册发布落点（git 忽略正文）
 ├── scripts/publish_handbook.sh     # 手册原子发布
-├── api/                            # Express API：云方案 + 学习进度 + 在线人数
-├── db/                             # 001-schemes.sql / 002-study.sql
+├── api/                            # Express API：云方案 + 偏好 + 学习进度 + 在线人数
+├── db/                             # 001-schemes.sql / 002-study.sql / 003-prefs.sql
 ├── tests/                          # 端到端测试（Playwright）
 │   ├── mobile.spec.mjs
 │   ├── playwright.config.mjs

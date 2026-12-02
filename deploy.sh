@@ -35,6 +35,10 @@ cp dialectics/index.html web/dialectics/index.html
 mkdir -p web/countdown
 cp countdown/index.html web/countdown/index.html
 
+# 报告二级菜单: /reports（辩证法 PPT 等报告的入口，本身路由不变）
+mkdir -p web/reports
+cp reports/index.html web/reports/index.html
+
 # 站点图标与自托管字体（nginx 直接服务）
 cp favicon.svg web/favicon.svg
 rm -rf web/assets

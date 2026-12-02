@@ -18,8 +18,13 @@ async function firstFallElective(page) {
 }
 
 test.describe('guest local slots', () => {
-  test('first visit asks for a slot before editing', async ({ page }) => {
+  test('first visit asks for class, then a slot, before editing', async ({ page }) => {
     await gotoNoSlot(page);
+    // 统一通栏的选班门先出现；选完才轮到卡槽
+    await expect(page.locator('.sh-gate')).toBeVisible();
+    await page.locator('.sh-gate-grid button[data-class="feiji"]').click();
+    await page.waitForTimeout(500);
+    await expect(page.locator('#classSelect')).toHaveValue('feiji');
     await expect(page.locator('#modalContent')).toContainText('先选一个本机卡槽');
     await page.locator('#gNew').click();
     await page.waitForTimeout(400);

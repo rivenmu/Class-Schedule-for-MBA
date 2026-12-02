@@ -3,6 +3,7 @@ const express = require('express');
 const { Pool } = require('pg');
 const { requireUser } = require('./auth');
 const { makeSchemesRouter } = require('./schemes');
+const { makePrefsRouter } = require('./prefs');
 const { makeStudyRouter, makePresenceRouter } = require('./study');
 
 for (const k of ['PGURL', 'LOGTO_ISSUER', 'LOGTO_CLIENT_ID', 'LOGTO_ORG_ID']) {
@@ -20,6 +21,7 @@ app.get('/api/auth/config', (req, res) =>
 );
 app.get('/api/me', requireUser, (req, res) => res.json({ sub: req.userSub, name: req.userName }));
 app.use('/api/schemes', requireUser, makeSchemesRouter(pool));
+app.use('/api/prefs', requireUser, makePrefsRouter(pool));
 app.use('/api/study/online', makePresenceRouter(pool)); // 公开心跳, 必须挂在 requireUser 之前
 app.use('/api/study', requireUser, makeStudyRouter(pool));
 

@@ -4,7 +4,7 @@ from pathlib import Path
 import re, sys
 
 ROOT = Path(__file__).resolve().parent.parent
-FILES = ["home/index.html", "MBA-Schedule.html", "study/index.html", "countdown/index.html"]
+FILES = ["home/index.html", "MBA-Schedule.html", "study/index.html", "countdown/index.html", "reports/index.html"]
 KEYS = {
     "--bg": "#F7F8FA", "--primary": "#1A5FD0", "--primary-c": "#E8F0FE",
     "--text": "#1F2329", "--border": "#EDEFF3",

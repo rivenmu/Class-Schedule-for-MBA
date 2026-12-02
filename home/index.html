@@ -22,14 +22,6 @@ body{
   -webkit-font-smoothing:antialiased;
 }
 .wrap{max-width:1200px;margin:0 auto;padding:0 22px 70px}
-.top{display:flex;align-items:center;gap:12px;height:64px;position:sticky;top:0;z-index:40;background:rgba(255,255,255,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);margin-bottom:28px;padding:0 22px}
-.logo{width:28px;height:28px;display:block;flex:none}
-.brand b{display:block;font-size:15px;letter-spacing:.01em}
-.brand span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
-.spacer{flex:1}
-.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);background:var(--card);padding:6px 10px;border-radius:999px}
-.home-link{font-size:12px;font-weight:600;color:var(--indigo);text-decoration:none;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.6)}
-.home-link:hover{background:#fff;box-shadow:0 4px 14px rgba(30,40,70,.08)}
 .hero{margin:34px 0 26px}
 .hero h1{margin:0 0 10px;font-size:38px;line-height:1.12;letter-spacing:-.02em;font-family:"Instrument Serif","Songti SC",serif;font-weight:700}
 .hero p{margin:0;color:var(--muted);font-size:14px;line-height:1.8;max-width:620px}
@@ -64,22 +56,363 @@ body{
   .hero h1{font-size:30px}
   .grid{grid-template-columns:1fr}
   .card{min-height:240px;padding:22px 20px 18px}
-  .tag{display:none}
-  .home-link{font-size:12px;padding:6px 9px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<!-- SHELL_STYLE:START -->
+<style id="sh-style">
+/* 统一通栏（唯一来源：partials/site_shell.css，用 scripts/sync_site_shell.py 注入各页）
+   颜色写死为设计系统 token 的值：课表页用别名变量、其它页用 --bg/--primary 等，
+   通栏不依赖各页变量名，避免换名就崩。 */
+.site-head{position:sticky;top:0;z-index:120;background:rgba(255,255,255,.86);
+  -webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);
+  border-bottom:1px solid #EDEFF3}
+.site-head .sh-in{max-width:1600px;margin:0 auto;display:flex;align-items:center;gap:14px;height:60px;padding:0 20px}
+.site-head .sh-brand{display:flex;align-items:center;gap:8px;min-width:0;text-decoration:none;color:#1F2329}
+.site-head .sh-brand:hover .sh-name{color:#1A5FD0}
+.site-head .sh-logo{width:26px;height:26px;flex:none;display:block;background:url("/assets/logo.svg") center/26px no-repeat}
+.site-head .sh-name{font-size:14.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.site-head .badge{font-family:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;font-size:10px;letter-spacing:.06em;
+  color:#5A616D;border:1px solid #EDEFF3;background:#fff;padding:1px 6px;border-radius:999px;white-space:nowrap}
+.site-head .sh-page{font-size:12px;color:#5A616D;white-space:nowrap;font-weight:500}
+.site-head .sh-page::before{content:"·";margin:0 6px 0 2px;color:#C5CAD3}
+.site-head .sh-nav{display:flex;align-items:center;gap:2px;margin-left:auto;min-width:0}
+.site-head .sh-nav a{font-size:13px;font-weight:600;color:#5A616D;text-decoration:none;padding:7px 11px;border-radius:999px;white-space:nowrap;transition:background .14s,color .14s}
+.site-head .sh-nav a:hover{background:#F3F4F7;color:#1F2329}
+.site-head .sh-nav a.on{background:#E8F0FE;color:#1A5FD0}
+.site-head .sh-right{display:flex;align-items:center;gap:8px;flex:none}
+.site-head .sh-online{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:#5A616D;white-space:nowrap;font-variant-numeric:tabular-nums}
+.site-head .sh-online i{width:6px;height:6px;border-radius:50%;background:#0B7C7C;display:block}
+.site-head .sh-online[hidden]{display:none}
+.site-head .sh-online.off i{background:#C5CAD3}
+.site-head .sh-acct{display:flex;align-items:center;gap:8px;min-width:0}
+.site-head #userChip{display:flex;align-items:center;gap:6px;max-width:180px;min-width:0}
+.site-head #userChip[hidden]{display:none}
+.site-head #userChip .sh-avatar{width:24px;height:24px;border-radius:50%;background:#E8F0FE;color:#1A5FD0;
+  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex:none;text-transform:uppercase}
+.site-head #userChip b{font-size:12.5px;font-weight:600;color:#1F2329;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.site-head #userChip.syncing .sh-avatar{background:#FFF8EC;color:#B45309}
+.site-head #userChip.error .sh-avatar{background:#FDF0F6;color:#C42C74}
+.site-head #loginBtn{appearance:none;border:1px solid #EDEFF3;background:#fff;color:#1F2329;font:inherit;font-size:12.5px;font-weight:700;
+  padding:7px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:border-color .14s,color .14s}
+.site-head #loginBtn:hover{border-color:#1A5FD0;color:#1A5FD0}
+.site-head #loginBtn:focus-visible{outline:2px solid #1A5FD0;outline-offset:2px}
+
+@media(max-width:980px){
+  .site-head .sh-online{display:none}
+  .site-head .sh-page{display:none}
+}
+@media(max-width:720px){
+  .site-head .sh-in{height:54px;padding:0 12px;gap:6px}
+  .site-head .sh-name{display:none}
+  .site-head .sh-logo{width:24px;height:24px;background-size:24px 24px}
+  .site-head .sh-nav a{padding:6px 8px;font-size:12px}
+  .site-head #userChip{max-width:96px}
+  .site-head #userChip b{display:none}
+  .site-head #loginBtn{padding:6px 11px;font-size:12px}
+}
+@media(max-width:360px){
+  .site-head .badge{display:none}
+  .site-head .sh-nav a{padding:6px 6px;font-size:11.5px}
+}
+
+/* ---------- 首次选班 ---------- */
+.sh-gate{position:fixed;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;padding:18px;
+  background:rgba(16,24,40,.44);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.sh-gate[hidden]{display:none}
+.sh-gate-card{width:min(660px,100%);max-height:calc(100vh - 36px);overflow:auto;background:#fff;border-radius:20px;
+  padding:26px 24px 20px;box-shadow:0 24px 60px rgba(13,32,84,.24)}
+.sh-gate-card h2{font-size:19px;font-weight:800;letter-spacing:-.01em;color:#1F2329;margin:0 0 4px}
+.sh-gate-card .sh-gate-sub{font-size:12.5px;color:#5A616D;margin:0 0 16px}
+.sh-gate-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sh-gate-grid button{appearance:none;font:inherit;text-align:left;cursor:pointer;border:1px solid #EDEFF3;background:#fff;
+  border-radius:12px;padding:11px 12px;transition:border-color .14s,box-shadow .14s,transform .14s}
+.sh-gate-grid button:hover{border-color:#1A5FD0;box-shadow:0 6px 18px rgba(26,95,208,.12);transform:translateY(-1px)}
+.sh-gate-grid button:focus-visible{outline:2px solid #1A5FD0;outline-offset:2px}
+.sh-gate-grid button b{display:block;font-size:14px;font-weight:700;color:#1F2329}
+.sh-gate-grid button span{display:block;font-size:11px;color:#5A616D;margin-top:3px;line-height:1.4}
+@media(max-width:600px){
+  .sh-gate{padding:12px}
+  .sh-gate-card{padding:20px 16px 16px;border-radius:16px}
+  .sh-gate-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+<!-- SHELL_STYLE:END -->
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <img class="logo" src="/assets/logo.svg" alt="MBA 学习区">
-    <div class="brand"><b>RIVEN · MBA 学习区</b><span>课表、选课与会计练习</span></div>
-    <div class="spacer"></div>
-    <a class="home-link" href="https://home.rivenmu.cn:20001/" title="返回 RIVEN 统一入口">← 统一入口</a>
-    <span class="tag">mba.rivenmu.cn</span>
-  </header>
+<!-- SHELL_HEADER:START -->
+<header class="site-head" data-shell="plain">
+  <div class="sh-in">
+    <a class="sh-brand brand" href="/" title="返回 MBA 学习区首页">
+      <span class="sh-logo" aria-hidden="true"></span>
+      <span class="sh-name">MBA 学习区</span>
+      <span class="badge">v0.10.0</span>
+      <span class="sh-page">首页</span>
+    </a>
+    <nav class="sh-nav" aria-label="站点导航">
+      <a href="/" data-nav="home" class="on" aria-current="page">首页</a>
+      <a href="/schedule" data-nav="schedule">课表</a>
+      <a href="/countdown" data-nav="countdown">同窗</a>
+      <a href="/accounting_study" data-nav="study">会计</a>
+      <a href="/reports" data-nav="reports">报告</a>
+    </nav>
+    <div class="sh-right">
+      <span class="sh-online" id="onlineChip" title="最近 15 分钟打开过 MBA 学习区的人数" hidden><i></i><span id="onlineCount">在线</span></span>
+      <span class="sh-acct">
+        <span id="userChip" hidden><i class="sh-avatar" id="userInitial">R</i><b id="userName">已登录</b></span>
+        <button type="button" id="loginBtn" title="登录后可云同步">登录</button>
+      </span>
+    </div>
+  </div>
+</header>
+<!-- SHELL_HEADER:END -->
+<!-- SHELL_SCRIPT:START -->
+<script id="sh-script">
+/* 统一通栏脚本（唯一来源：partials/site_shell.js，用 scripts/sync_site_shell.py 注入各页）
+   职责：账号状态渲染 / 登录登出转发 / 在线人数 / 班级记忆与首次选班 / 登录后偏好读写。
+   各页只通过 window.MBA 取状态，不直接摸 localStorage 键名。 */
+(function(){
+  var TOK = "mba-id-token", RFT = "mba-refresh-token";
+  var CLS = "mba-class", VIS = "mba-visitor-id";
+  var host = document.querySelector(".site-head");
+  var classAware = !!(host && host.getAttribute("data-shell") === "class");
 
+  var CLASSES = [
+    { id: "quanji",   short: "全集班",     note: "全日制集中班 · 每月集中 4 天" },
+    { id: "zonghe",   short: "综合班",     note: "周末班" },
+    { id: "feiji",    short: "非集班",     note: "非全日制集中班 · 三学期" },
+    { id: "zhineng",  short: "人工智能班", note: "人工智能与应用班 · 周末班" },
+    { id: "shuzihua", short: "数字化班",   note: "数字化转型与数字化创业班" },
+    { id: "tuocan",   short: "脱产班",     note: "工作日脱产" },
+    { id: "jinrong",  short: "金融班",     note: "周末班" }
+  ];
+
+  function lsGet(k){ try{ return localStorage.getItem(k) || ""; }catch(e){ return ""; } }
+  function lsSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+  function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+  function decode(t){
+    try{
+      var p = JSON.parse(atob(t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+      return { sub: p.sub || "", name: p.name || p.username || p.preferred_username || p.sub || "" };
+    }catch(e){ return null; }
+  }
+  function token(){ var t = lsGet(TOK); return t && decode(t) ? t : ""; }
+  function account(){
+    var t = token();
+    if(!t) return { authed: false, name: "" };
+    var d = decode(t);
+    return { authed: true, sub: d.sub, name: d.name };
+  }
+
+  /* ---------- 账号胶囊 ---------- */
+  var loginBtn = document.getElementById("loginBtn");
+  var userChip = document.getElementById("userChip");
+  var userName = document.getElementById("userName");
+  var userInitial = document.getElementById("userInitial");
+
+  function paint(){
+    var a = account();
+    if(!loginBtn) return;
+    loginBtn.textContent = a.authed ? "登出" : "登录";
+    loginBtn.title = a.authed ? "退出登录" : "登录后可云同步";
+    if(userChip) userChip.hidden = !a.authed;
+    if(userName) userName.textContent = a.name;
+    if(userInitial) userInitial.textContent = (a.name || "R").slice(0, 1).toUpperCase();
+  }
+  function setStatus(text, tone){
+    if(!userChip) return;
+    userChip.classList.toggle("syncing", tone === "syncing");
+    userChip.classList.toggle("error", tone === "error");
+    userChip.title = text || "";
+  }
+  function logoutLocal(){
+    lsDel(TOK); lsDel(RFT);
+    paint();
+    document.dispatchEvent(new CustomEvent("mba:logout"));
+  }
+  if(loginBtn) loginBtn.onclick = function(){
+    if(account().authed){ logoutLocal(); return; }
+    var ev = new CustomEvent("mba:login", { cancelable: true });
+    var keep = !document.dispatchEvent(ev);
+    if(keep) return; // 页面自己处理（课表页原地 PKCE 登录）
+    location.href = "/schedule?login=1&from=" + encodeURIComponent(location.pathname + location.search);
+  };
+
+  /* ---------- 在线人数（公开心跳，合并课表+会计） ---------- */
+  function visitorId(){
+    var v = lsGet(VIS);
+    if(!v){
+      v = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2);
+      lsSet(VIS, v);
+    }
+    return v;
+  }
+  var onlineEl = document.getElementById("onlineChip"), onlineNum = document.getElementById("onlineCount");
+  async function heartbeat(){
+    if(!onlineEl) return;
+    var uid = account().sub || "";
+    try{
+      var r = await fetch("/api/study/online?id=" + encodeURIComponent(visitorId()) + "&uid=" + encodeURIComponent(uid), { headers: { Accept: "application/json" } });
+      if(!r.ok) throw new Error("http");
+      var j = await r.json();
+      var n = j.online || 0;
+      onlineEl.hidden = false;
+      onlineEl.classList.toggle("off", n <= 0);
+      if(onlineNum) onlineNum.textContent = n + " 人在线";
+    }catch(e){
+      onlineEl.hidden = true;
+    }
+  }
+  if(onlineEl){
+    heartbeat();
+    setInterval(function(){ if(!document.hidden) heartbeat(); }, 60000);
+    document.addEventListener("visibilitychange", function(){ if(!document.hidden) heartbeat(); });
+  }
+
+  /* ---------- 班级：一处记忆，两页共用 ---------- */
+  function classId(){
+    var id = lsGet(CLS);
+    for(var i = 0; i < CLASSES.length; i++) if(CLASSES[i].id === id) return id;
+    return "";
+  }
+  function setClass(id, source){
+    if(!id) return;
+    var known = CLASSES.some(function(c){ return c.id === id; });
+    if(!known) return;
+    lsSet(CLS, id);
+    document.dispatchEvent(new CustomEvent("mba:class", { detail: { classId: id, source: source || "api" } }));
+    if(gateEl) closeGate(); // 云端偏好/URL 已给了班级，选班门让开
+    if(account().authed && source !== "cloud") putPrefs({ classId: id }).catch(function(){});
+  }
+
+  /* 首次选班：班级敏感的页面、没有记忆、不是离线单文件、URL 也没指定班级 */
+  var gateEl = null, gateQueue = [];
+  function gateNeeded(){
+    if(!classAware || window.__SAVED_STATE) return false;
+    var q = new URLSearchParams(location.search);
+    if(q.get("class")) return false;
+    if(q.get("pick") === "1") return true;
+    return !classId();
+  }
+  function runQueue(){
+    var q = gateQueue; gateQueue = [];
+    q.forEach(function(fn){ try{ fn(); }catch(e){} });
+  }
+  function closeGate(){
+    if(gateEl){ gateEl.remove(); gateEl = null; }
+    var q = new URLSearchParams(location.search);
+    if(q.get("pick") === "1"){ q.delete("pick"); var s = q.toString(); history.replaceState(null, "", location.pathname + (s ? "?" + s : "")); }
+    runQueue();
+  }
+  function openGate(){
+    if(gateEl || window.__MBA_GATE_CANCELLED) return;
+    gateEl = document.createElement("div");
+    gateEl.className = "sh-gate";
+    gateEl.innerHTML = '<div class="sh-gate-card" role="dialog" aria-modal="true" aria-labelledby="shGateTitle">'
+      + '<h2 id="shGateTitle">先选你在哪个班</h2>'
+      + '<p class="sh-gate-sub">课表与同窗进度按班级记，之后可在页面里随时换。</p>'
+      + '<div class="sh-gate-grid">' + CLASSES.map(function(c){
+          return '<button type="button" data-class="' + c.id + '"><b>' + c.short + '</b><span>' + c.note + '</span></button>';
+        }).join("") + '</div></div>';
+    gateEl.querySelectorAll("[data-class]").forEach(function(btn){
+      btn.onclick = function(){
+        var id = btn.getAttribute("data-class");
+        setClass(id, "gate");
+        closeGate();
+      };
+    });
+    document.body.appendChild(gateEl);
+  }
+  function onClassPicked(fn){
+    if(gateEl) gateQueue.push(fn);
+    else setTimeout(fn, 0);
+  }
+  // 页面已有状态（已有卡槽 / 下载固化态）时，选班门不该出现
+  function cancelClassGate(){
+    window.__MBA_GATE_CANCELLED = true;
+    closeGate();
+  }
+
+  /* ---------- 登录后偏好（服务端只存一份，目前只有班级） ---------- */
+  var _cfg = null;
+  async function authConfig(){
+    if(_cfg) return _cfg;
+    var r = await fetch("/api/auth/config", { headers: { Accept: "application/json" } });
+    if(!r.ok) throw new Error("config");
+    _cfg = await r.json();
+    return _cfg;
+  }
+  async function refreshToken(){
+    var rt = lsGet(RFT);
+    if(!rt) return false;
+    try{
+      var cfg = await authConfig();
+      var body = new URLSearchParams({ grant_type: "refresh_token", refresh_token: rt, client_id: cfg.clientId });
+      var r = await fetch(cfg.issuer.replace(/\/$/, "") + "/token", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body });
+      if(r.status === 400 || r.status === 401){ lsDel(RFT); return false; }
+      if(!r.ok) return false;
+      var t = await r.json();
+      if(!t.id_token) return false;
+      lsSet(TOK, t.id_token);
+      if(t.refresh_token) lsSet(RFT, t.refresh_token);
+      paint();
+      return true;
+    }catch(e){ return false; }
+  }
+  async function fetchAuth(path, opts){
+    opts = opts || {};
+    var send = function(){
+      var h = Object.assign({}, opts.headers || {});
+      var t = token();
+      if(t) h.Authorization = "Bearer " + t;
+      return fetch(path, Object.assign({}, opts, { headers: h }));
+    };
+    var r = await send();
+    if(r.status === 401 && await refreshToken()) r = await send();
+    if(r.status === 401) paint();
+    return r;
+  }
+  async function getPrefs(){
+    if(!account().authed) return null;
+    try{
+      var r = await fetchAuth("/api/prefs", { headers: { Accept: "application/json" } });
+      if(!r.ok) return null;
+      var j = await r.json();
+      return j && j.data ? j.data : null;
+    }catch(e){ return null; }
+  }
+  async function putPrefs(data){
+    if(!account().authed) return false;
+    try{
+      var r = await fetchAuth("/api/prefs", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ data: data }) });
+      return r.ok;
+    }catch(e){ return false; }
+  }
+
+  window.MBA = {
+    classes: CLASSES,
+    classId: classId,
+    setClass: setClass,
+    onClassPicked: onClassPicked,
+    cancelClassGate: cancelClassGate,
+    account: { get: account, paint: paint, setStatus: setStatus, logout: logoutLocal },
+    prefs: { get: getPrefs, put: putPrefs },
+    fetchAuth: fetchAuth
+  };
+
+  /* 启动：URL 指定班级 > 首次选班；账号先画，登录态由各页按需刷新 */
+  (function boot(){
+    var q = new URLSearchParams(location.search);
+    var fromUrl = q.get("class");
+    if(fromUrl) setClass(fromUrl, "url");
+    paint();
+    if(gateNeeded()) setTimeout(function(){ if(gateNeeded()) openGate(); else runQueue(); }, 0);
+    else runQueue();
+  })();
+})();
+</script>
+<!-- SHELL_SCRIPT:END -->
+<div class="wrap">
   <section class="hero">
     <h1>看课表，练会计，聊哲学，数同窗时光。</h1>
     <p>课表负责选课、冲突与学分；会计练习负责三表分拣与期末冲刺；自然辩证法交互课件支持全屏演示与互动；同窗进度实时追踪七班必修课、相聚次数与毕业倒计时。</p>
@@ -102,12 +435,12 @@ body{
       <span class="cta">开始练习 →</span>
     </a>
 
-    <a class="card ppt" href="/dialectics">
+    <a class="card ppt" href="/reports">
       <div class="icon amber">✨</div>
-      <h2>自然辩证法 PPT</h2>
-      <p>《当 AI 接管答案，我们还需要哲学吗？》14 页交互式演讲课件：图灵盲测、黑箱找茬、道德驾驶舱与人机融合智慧。</p>
-      <div class="meta"><span><i>主讲：穆琪</i></span><span>14 页交互</span><span>全屏演示 · 丝滑优化</span></div>
-      <span class="cta">进入演示 →</span>
+      <h2>报告</h2>
+      <p>课件与专题报告都在这里，点进去再选具体哪一份。</p>
+      <div class="meta"><span><i>自然辩证法 PPT</i></span><span>14 页交互课件</span><span>全屏演示</span></div>
+      <span class="cta">打开报告 →</span>
     </a>
 
     <a class="card countdown" href="/countdown">
@@ -119,7 +452,7 @@ body{
     </a>
   </section>
 
-  <footer class="foot">RIVEN · MBA 学习区 · <span>v0.9.2</span> · <a href="https://home.rivenmu.cn:20001/">统一入口</a> · 账号由 <b>RIVEN 统一登录</b>提供；课表与练习均可先用本机卡槽，登录后云同步。</footer>
+  <footer class="foot">RIVEN · MBA 学习区 · <span>v0.10.0</span> · <a href="https://home.rivenmu.cn:20001/">统一入口</a> · 账号由 <b>RIVEN 统一登录</b>提供；课表与练习均可先用本机卡槽，登录后云同步。</footer>
 </div>
 <script>
 (function(){

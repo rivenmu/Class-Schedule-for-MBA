@@ -3,13 +3,15 @@
 > opencode / codex / Muse 等 agent 启动时默认读取本文件。
 
 ## 项目
-26级MBA 学习站 —— 单文件课表 `MBA-Schedule.html`（七班合一、双学期、非集班三学期、日历+选课+冲突+进度+打印）+ 同窗进度 `countdown/`（部署为 `/countdown`）+ 会计练习页 `study/`（部署为 `/accounting_study`）+ 开卷手册 + 选课云方案 API。线上 `https://mba.rivenmu.cn:20001` 是学习区首页，课表在 `/schedule`。
+26级MBA 学习站 —— 单文件课表 `MBA-Schedule.html`（七班合一、双学期、非集班三学期、日历+选课+冲突+进度+打印）+ 同窗进度 `countdown/`（`/countdown`）+ 会计练习页 `study/`（`/accounting_study`）+ 报告二级菜单 `reports/`（`/reports`，辩证法 PPT 等入口，`/dialectics` 路由不变）+ 开卷手册 + 选课云方案/偏好 API。线上 `https://mba.rivenmu.cn:20001` 是学习区首页，课表在 `/schedule`。
+
+**统一通栏**：`partials/site_shell.{html,css,js}` 是唯一来源，`scripts/sync_site_shell.py` 注入五个页面的 `SHELL_*` 标记区间（产物仍是单文件）。改通栏只改 partials，不要直接改页面里标记区间的内容；账号胶囊 `#loginBtn/#userChip` 与在线人数也由 shell 统一渲染。
 
 ## 当前版本
-`v0.9.2` — 展示于 `MBA-Schedule.html` 标题徽章与页脚，代码内 `const VERSION = "v0.9.2"`，`README` 标题区同步。
+`v0.10.0` — 展示于 `MBA-Schedule.html` 标题徽章与页脚，代码内 `const VERSION = "v0.10.0"`，`README` 标题区同步。
 
 ## 发版规则（强制）
-- 每次更新自动升 **小版本**：`v0.9.1` → `v0.9.2` … 以此类推，无需询问。
+- 每次更新自动升 **小版本**：`v0.9.2` → `v0.10.0` … 以此类推，无需询问。
 - 较重大的 bug 修复或功能更新：可升 **次版本**：`v0.8.x` → `v0.9.0`。
 - **禁止**自行升至 `1.0.0`，需用户明确通知后方可升级。
 - 版本号需同步更新三处：`MBA-Schedule.html` 内 `VERSION` 常量与标题/页脚徽标、`README`、`AGENTS.md`/`CLAUDE.md` 本段。
@@ -46,8 +48,8 @@
 - `/accounting_study`：MBA 会计三表练习，单文件 `study/index.html`，公开可看，进度默认只存浏览器；旧 `/study/` 301 过来。
 - 云同步：课表与学习页共用 `localStorage` 的 `mba-id-token` / `mba-refresh-token`（新标签页、关浏览器都保持登录）；续期用公开的 `/api/auth/config` 取 issuer/clientId，再调 Logto `/token`，401 时先续期重试一次；不自己做 OIDC 跳转。
 - 登录会话：课表页 scope 含 `offline_access`，回调校验 `state`；打开页面若无令牌但本机登录过，`prompt=none` 静默登回；登出结束 Logto 会话，避免被静默登回。Logto 应用须开 `alwaysIssueRefreshToken`。
-- API（`api/`，Express）：先验 Logto ID Token，再校验 `organizations` 含 UCAS（`LOGTO_ORG_ID`），否则 403；`schemes`、`study` 都走同一道校验。JWKS 用 Logto 的 `<issuer>/jwks`（`jwks_uri`），不要拼 `/.well-known/jwks.json`（Logto 是 404，会导致所有带 token 的接口 401）。
-- 数据库：`mba` 库，`db/001-schemes.sql`、`db/002-study.sql`，复用 `iqair_db` 实例。
+- API（`api/`，Express）：先验 Logto ID Token，再校验 `organizations` 含 UCAS（`LOGTO_ORG_ID`），否则 403；`schemes`、`prefs`、`study` 都走同一道校验。`/api/prefs` 存登录后的跨设备偏好（目前只有 `{classId}`，4KB 上限、整份覆盖）。JWKS 用 Logto 的 `<issuer>/jwks`（`jwks_uri`），不要拼 `/.well-known/jwks.json`（Logto 是 404，会导致所有带 token 的接口 401）。
+- 数据库：`mba` 库，`db/001-schemes.sql`、`db/002-study.sql`、`db/003-prefs.sql`，复用 `iqair_db` 实例。**加表要手动执行对应 sql**（生产与 dev 各跑一次）。
 - 手册：源文件在 `../会计期末考试资料/开卷考试极速快查手册.html`，用 `scripts/publish_handbook.sh` 原子发布。
 
 ## 开发环境（ubuntu-dev · 2026-11-23）
@@ -67,15 +69,17 @@
 - 跨系统拓扑以 [`../../platform/docs/开发环境_ubuntu-dev.md`](../../platform/docs/开发环境_ubuntu-dev.md) 为权威。
 
 ## 部署
-- 站点结构：`/` 学习区首页（`home/index.html`）→ `/schedule` 课表、`/accounting_study` 会计练习、`/countdown` 同窗进度；旧 `/study/` 301。各页共用冷白+亮蓝 token、自托管字体与 logo，规范见 `docs/design-system.md`。
+- 站点结构：`/` 学习区首页（`home/index.html`）→ `/schedule` 课表、`/accounting_study` 会计练习、`/countdown` 同窗进度、`/reports` 报告（`/dialectics` 是报告条目，路由不动）；旧 `/study/` 301。各页共用冷白+亮蓝 token、自托管字体、logo 与同一套顶栏（`partials/site_shell.*`），规范见 `docs/design-system.md`。
 - 卡槽：游客本机（localStorage，最多 3 个），登录后云卡槽（`schemes`，最多 3 个）；所有用户先选卡槽，自动保存；登录后选云卡槽并自动云同步。
-- 在线：`/api/study/online` 合并课表+会计页，15 分钟窗口；课表与会计页都显示「学习区 N 人在线」。
+- 在线：`/api/study/online` 合并课表+会计页，15 分钟窗口；通栏统一显示「学习区 N 人在线」（shell 取数）。
+- 登录：只有课表页做完整 PKCE；其他页的账号胶囊登录=跳 `/schedule?login=1&from=<当前页>` 再回来（Logto 只登记了 `/MBA-Schedule.html` 回调）。
 - 全部走 `docker-compose.yml`（web nginx `7899` + mba-api 内网），Mac 推 `origin`（GitHub）与 `server`（服务器裸仓），服务器 `bash deploy.sh` 注入 Logto 真值并重建。
 - 真值在服务器 `~/.mba-deploy.env`（600，不进 git）；Lucky 把 `mba.rivenmu.cn` 指向 `10.0.0.2:7899`。
 - 回滚：Lucky 指回 `7900` 静态站（文件保留一周）。
 
 ## 约定
-- 单文件交付，直接双击可用；测试 `cd tests && npx playwright test` 保持 `126` 项通过。
+- 单文件交付，直接双击可用；测试 `cd tests && npx playwright test` 保持 `141` 项通过，API 单测 `cd api && npm test`。
+- 通栏/页面一致性：`python3 scripts/sync_site_shell.py --check`；token 一致：`python3 scripts/check_tokens.py`；字体：`python3 scripts/embed_fonts.py --check`；同窗数据：`node scripts/sync_countdown_data.mjs --check`。
 - 原始 PDF 已加入 `.gitignore`，不提交。
 - **不过度防御性编程**：只处理真会发生的失败（浏览器能力缺失、登录态过期、接口 401/403、存储写满）；不为「理论上可能」加兜底分支、静默重试、只调用一次的封装与预留参数。说不出「谁在什么情况下会触发」就不写；错误要暴露。
 - **复核要做，测试不凑数**：现有测试保持全绿（见上条）；新测试只加在改错会静默出错的地方（登录态续期、卡槽同步、冲突与打印分页），不给纯展示标记补断言。改完自己真打开三页看。

@@ -29,26 +29,27 @@ html,body{margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:var(--sys);font-size:14px;line-height:22px;-webkit-font-smoothing:antialiased}
 button{font-family:inherit;cursor:pointer}
 .wrap{width:100%;padding:0 0 72px}
-.wrap>.top{width:100%}
-.wrap>*:not(.top){max-width:1200px;margin-left:auto;margin-right:auto;padding-left:32px;padding-right:32px}
+.wrap>*{max-width:1200px;margin-left:auto;margin-right:auto;padding-left:32px;padding-right:32px}
 .numbar{display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - 180px);align-items:center}
 .numbar .hud{width:100%;max-width:760px;margin:0 auto 16px}
 .wrap>.numcard{max-width:760px;padding:32px}
 
 .site-foot{max-width:1200px;margin:34px auto 0;padding:18px 32px 0;border-top:1px solid var(--border);color:var(--text3);font-size:12px;text-align:center}
 .site-foot a{color:var(--primary);text-decoration:none}
-/* ---------- top bar ---------- */
-.top{display:flex;align-items:center;gap:20px;height:64px;position:sticky;top:0;z-index:40;
-  background:rgba(255,255,255,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);margin-bottom:24px;
-  padding:0 max(32px,calc((100vw - 1200px)/2 + 32px))}
-.brand{font-size:15px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
-.brand i{width:8px;height:8px;border-radius:2px;background:#FFB020;display:inline-block}
-.brand .logo{width:28px;height:28px;display:block;flex:none}
-.brand em{font-style:normal;color:var(--text2);font-weight:500;font-size:12px;letter-spacing:0}
-.nav{display:flex;gap:4px;margin-left:auto}
-.nav button{border:0;background:none;color:var(--text2);font-size:13px;font-weight:500;padding:7px 14px;border-radius:var(--r-full);transition:.12s}
-.nav button:hover{background:var(--surface2);color:var(--text)}
-.nav button.on{background:var(--primary-c);color:var(--primary);font-weight:600}
+
+/* ---------- 视图标题（通栏统一后，各视图自己的标题与返回动作放在内容区首行） ---------- */
+.view-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:2px 0 14px}
+.vh-title{font-size:20px;font-weight:800;letter-spacing:-.01em;color:var(--text);line-height:1.25}
+.vh-title em{font-style:normal;font-size:12px;font-weight:500;color:var(--text2);margin-left:8px;letter-spacing:0}
+.vh-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vh-actions a,.vh-actions button{font:inherit;font-size:12.5px;font-weight:600;color:var(--text2);background:var(--surface);
+  border:1px solid var(--border);border-radius:var(--r-full);padding:6px 12px;cursor:pointer;text-decoration:none;transition:.12s}
+.vh-actions a:hover,.vh-actions button:hover{border-color:var(--primary);color:var(--primary)}
+@media(max-width:600px){
+  .view-head{margin-bottom:12px}
+  .vh-title{font-size:17px}
+  .vh-title em{display:block;margin:2px 0 0}
+}
 
 /* ---------- hud ---------- */
 .hud{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
@@ -89,8 +90,6 @@ button{font-family:inherit;cursor:pointer}
 .hc-title{font-family:var(--serif);font-size:clamp(30px,3vw,40px);line-height:1.05;font-weight:700;letter-spacing:.02em}
 .hc-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;font-weight:600;color:rgba(31,35,41,.78);border-top:1px solid rgba(31,35,41,.18);padding-top:12px}
 .hc-arrow{background:var(--text);color:#fff;padding:6px 12px;border-radius:var(--r-full);font-size:12px;font-weight:600}
-.navhand{display:inline-flex;align-items:center;padding:7px 14px;border-radius:var(--r-full);background:var(--primary);color:#fff;font-size:13px;font-weight:600;text-decoration:none}
-.navhand:hover{background:var(--primary-h)}
 .train{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:18px 22px 8px;box-shadow:var(--sh1);margin-top:14px}
 .train-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:2px 2px 14px;border-bottom:1px solid var(--border)}
 .kicker{display:block;font-size:10.5px;font-weight:700;letter-spacing:.14em;color:var(--primary);margin-bottom:3px}
@@ -285,31 +284,6 @@ button{font-family:inherit;cursor:pointer}
 
 /* ---------- progress / resume ---------- */
 .hintbar{margin:10px 2px 0;font-size:12px;color:var(--text3);line-height:18px}
-.acct-nav{display:flex;align-items:center;gap:8px}
-.acct-wrap{position:relative;display:inline-flex}
-.acct-caret{font-size:10px;color:var(--text3);margin-left:-2px}
-.acct-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:190px;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--sh3);padding:8px;z-index:80}
-.acct-menu[hidden]{display:none}
-.acct-menu .am-head{font-size:11.5px;color:var(--text3);padding:6px 8px;border-bottom:1px solid var(--border);margin-bottom:4px}
-.acct-menu a{display:block;padding:8px;border-radius:8px;color:var(--text);text-decoration:none;font-size:12.5px}
-.acct-menu a:hover{background:var(--surface2)}
-.online-chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px;border-radius:var(--r-full);color:var(--text2);font-size:12px;font-weight:500;white-space:nowrap;cursor:default}
-.online-chip:hover{background:var(--surface2);color:var(--text)}
-.online-chip i{width:8px;height:8px;border-radius:50%;background:var(--success);box-shadow:0 0 0 3px rgba(11,124,124,.16);flex:none}
-.online-chip.offline i{background:var(--text3);box-shadow:none}
-.acct-chip{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px 0 4px;border:1px solid var(--border);border-radius:var(--r-full);background:var(--surface);color:var(--text);text-decoration:none;box-shadow:var(--sh1);transition:.12s}
-.acct-chip{white-space:nowrap}
-@media(max-width:520px){ .acct-nav .acct-back{display:none} }
-.acct-chip:hover{border-color:var(--primary);background:#F8FAFF}
-.acct-avatar{width:32px;height:32px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none;position:relative}
-.acct-chip.guest .acct-avatar{background:var(--primary-c);color:var(--primary)}
-.acct-chip:not(.guest) .acct-avatar:after{content:"";position:absolute;right:-1px;bottom:-1px;width:9px;height:9px;border-radius:50%;background:var(--success);border:2px solid var(--surface)}
-.acct-chip.error .acct-avatar:after{background:var(--error)}
-.acct-meta{display:flex;flex-direction:column;line-height:1.2;min-width:0}
-.acct-meta b{font-size:12.5px;font-weight:600;max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.acct-meta span{font-size:10.5px;color:var(--text3);white-space:nowrap}
-.acct-chip.error .acct-meta span{color:var(--error)}
-.acct-chip.guest .acct-name{font-size:12.5px;font-weight:600;color:var(--primary);padding-right:6px}
 .train-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .train-link{border:0;background:none;color:var(--primary);font-size:12px;font-weight:600;padding:0;cursor:pointer}
 .train-link:hover{text-decoration:underline}
@@ -413,9 +387,8 @@ button{font-family:inherit;cursor:pointer}
 .quickbar{display:none}
 
 @media(max-width:900px){
-  .wrap>*:not(.top){padding-left:20px;padding-right:20px}
+  .wrap>*{padding-left:20px;padding-right:20px}
   .wrap{padding:0 0 64px}
-  .top{padding:0 20px}
   .hero{grid-template-columns:1fr;padding:24px}
   .handbook-card{min-height:220px}
   .train{padding:16px 18px 6px}
@@ -429,11 +402,8 @@ button{font-family:inherit;cursor:pointer}
 }
 @media(max-width:600px){
   body{padding-bottom:96px;font-size:13px;line-height:20px}
-  .wrap>*:not(.top){padding-left:16px;padding-right:16px}
+  .wrap>*{padding-left:16px;padding-right:16px}
   .wrap{padding:0 0 64px}
-  .top{padding:0 16px;gap:10px;height:56px;margin-bottom:16px}
-  .brand em{display:none}
-  .brand .logo{width:24px;height:24px}
   .hero{padding:18px;border-radius:18px;gap:16px}
   .hero h1{font-size:28px;line-height:1.18}
   .hero p{font-size:12.5px;line-height:19px}
@@ -449,12 +419,6 @@ button{font-family:inherit;cursor:pointer}
   .train{padding:14px 16px 4px;border-radius:16px}
   .train-head h2{font-size:18px}
   .train-note{display:none}
-  .acct-nav{gap:4px}
-  .acct-chip{padding:0 8px 0 3px;height:38px}
-  .acct-meta{display:none}
-  .acct-chip.guest .acct-name{font-size:12px;padding-right:4px}
-  .online-chip{padding:0 6px;font-size:11px}
-  .online-chip i{width:7px;height:7px}
   .trow{grid-template-columns:34px minmax(0,1fr) auto;gap:10px;padding:12px 0}
   .tprog{grid-column:2/-1;margin-top:2px}
   .tgo{grid-column:3;grid-row:1}
@@ -502,8 +466,359 @@ button{font-family:inherit;cursor:pointer}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 </style>
+<!-- SHELL_STYLE:START -->
+<style id="sh-style">
+/* 统一通栏（唯一来源：partials/site_shell.css，用 scripts/sync_site_shell.py 注入各页）
+   颜色写死为设计系统 token 的值：课表页用别名变量、其它页用 --bg/--primary 等，
+   通栏不依赖各页变量名，避免换名就崩。 */
+.site-head{position:sticky;top:0;z-index:120;background:rgba(255,255,255,.86);
+  -webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);
+  border-bottom:1px solid #EDEFF3}
+.site-head .sh-in{max-width:1600px;margin:0 auto;display:flex;align-items:center;gap:14px;height:60px;padding:0 20px}
+.site-head .sh-brand{display:flex;align-items:center;gap:8px;min-width:0;text-decoration:none;color:#1F2329}
+.site-head .sh-brand:hover .sh-name{color:#1A5FD0}
+.site-head .sh-logo{width:26px;height:26px;flex:none;display:block;background:url("/assets/logo.svg") center/26px no-repeat}
+.site-head .sh-name{font-size:14.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.site-head .badge{font-family:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;font-size:10px;letter-spacing:.06em;
+  color:#5A616D;border:1px solid #EDEFF3;background:#fff;padding:1px 6px;border-radius:999px;white-space:nowrap}
+.site-head .sh-page{font-size:12px;color:#5A616D;white-space:nowrap;font-weight:500}
+.site-head .sh-page::before{content:"·";margin:0 6px 0 2px;color:#C5CAD3}
+.site-head .sh-nav{display:flex;align-items:center;gap:2px;margin-left:auto;min-width:0}
+.site-head .sh-nav a{font-size:13px;font-weight:600;color:#5A616D;text-decoration:none;padding:7px 11px;border-radius:999px;white-space:nowrap;transition:background .14s,color .14s}
+.site-head .sh-nav a:hover{background:#F3F4F7;color:#1F2329}
+.site-head .sh-nav a.on{background:#E8F0FE;color:#1A5FD0}
+.site-head .sh-right{display:flex;align-items:center;gap:8px;flex:none}
+.site-head .sh-online{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:#5A616D;white-space:nowrap;font-variant-numeric:tabular-nums}
+.site-head .sh-online i{width:6px;height:6px;border-radius:50%;background:#0B7C7C;display:block}
+.site-head .sh-online[hidden]{display:none}
+.site-head .sh-online.off i{background:#C5CAD3}
+.site-head .sh-acct{display:flex;align-items:center;gap:8px;min-width:0}
+.site-head #userChip{display:flex;align-items:center;gap:6px;max-width:180px;min-width:0}
+.site-head #userChip[hidden]{display:none}
+.site-head #userChip .sh-avatar{width:24px;height:24px;border-radius:50%;background:#E8F0FE;color:#1A5FD0;
+  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex:none;text-transform:uppercase}
+.site-head #userChip b{font-size:12.5px;font-weight:600;color:#1F2329;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.site-head #userChip.syncing .sh-avatar{background:#FFF8EC;color:#B45309}
+.site-head #userChip.error .sh-avatar{background:#FDF0F6;color:#C42C74}
+.site-head #loginBtn{appearance:none;border:1px solid #EDEFF3;background:#fff;color:#1F2329;font:inherit;font-size:12.5px;font-weight:700;
+  padding:7px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:border-color .14s,color .14s}
+.site-head #loginBtn:hover{border-color:#1A5FD0;color:#1A5FD0}
+.site-head #loginBtn:focus-visible{outline:2px solid #1A5FD0;outline-offset:2px}
+
+@media(max-width:980px){
+  .site-head .sh-online{display:none}
+  .site-head .sh-page{display:none}
+}
+@media(max-width:720px){
+  .site-head .sh-in{height:54px;padding:0 12px;gap:6px}
+  .site-head .sh-name{display:none}
+  .site-head .sh-logo{width:24px;height:24px;background-size:24px 24px}
+  .site-head .sh-nav a{padding:6px 8px;font-size:12px}
+  .site-head #userChip{max-width:96px}
+  .site-head #userChip b{display:none}
+  .site-head #loginBtn{padding:6px 11px;font-size:12px}
+}
+@media(max-width:360px){
+  .site-head .badge{display:none}
+  .site-head .sh-nav a{padding:6px 6px;font-size:11.5px}
+}
+
+/* ---------- 首次选班 ---------- */
+.sh-gate{position:fixed;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;padding:18px;
+  background:rgba(16,24,40,.44);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.sh-gate[hidden]{display:none}
+.sh-gate-card{width:min(660px,100%);max-height:calc(100vh - 36px);overflow:auto;background:#fff;border-radius:20px;
+  padding:26px 24px 20px;box-shadow:0 24px 60px rgba(13,32,84,.24)}
+.sh-gate-card h2{font-size:19px;font-weight:800;letter-spacing:-.01em;color:#1F2329;margin:0 0 4px}
+.sh-gate-card .sh-gate-sub{font-size:12.5px;color:#5A616D;margin:0 0 16px}
+.sh-gate-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sh-gate-grid button{appearance:none;font:inherit;text-align:left;cursor:pointer;border:1px solid #EDEFF3;background:#fff;
+  border-radius:12px;padding:11px 12px;transition:border-color .14s,box-shadow .14s,transform .14s}
+.sh-gate-grid button:hover{border-color:#1A5FD0;box-shadow:0 6px 18px rgba(26,95,208,.12);transform:translateY(-1px)}
+.sh-gate-grid button:focus-visible{outline:2px solid #1A5FD0;outline-offset:2px}
+.sh-gate-grid button b{display:block;font-size:14px;font-weight:700;color:#1F2329}
+.sh-gate-grid button span{display:block;font-size:11px;color:#5A616D;margin-top:3px;line-height:1.4}
+@media(max-width:600px){
+  .sh-gate{padding:12px}
+  .sh-gate-card{padding:20px 16px 16px;border-radius:16px}
+  .sh-gate-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+<!-- SHELL_STYLE:END -->
 </head>
 <body>
+<!-- SHELL_HEADER:START -->
+<header class="site-head" data-shell="plain">
+  <div class="sh-in">
+    <a class="sh-brand brand" href="/" title="返回 MBA 学习区首页">
+      <span class="sh-logo" aria-hidden="true"></span>
+      <span class="sh-name">MBA 学习区</span>
+      <span class="badge">v0.10.0</span>
+      <span class="sh-page">会计练习</span>
+    </a>
+    <nav class="sh-nav" aria-label="站点导航">
+      <a href="/" data-nav="home">首页</a>
+      <a href="/schedule" data-nav="schedule">课表</a>
+      <a href="/countdown" data-nav="countdown">同窗</a>
+      <a href="/accounting_study" data-nav="study" class="on" aria-current="page">会计</a>
+      <a href="/reports" data-nav="reports">报告</a>
+    </nav>
+    <div class="sh-right">
+      <span class="sh-online" id="onlineChip" title="最近 15 分钟打开过 MBA 学习区的人数" hidden><i></i><span id="onlineCount">在线</span></span>
+      <span class="sh-acct">
+        <span id="userChip" hidden><i class="sh-avatar" id="userInitial">R</i><b id="userName">已登录</b></span>
+        <button type="button" id="loginBtn" title="登录后可云同步">登录</button>
+      </span>
+    </div>
+  </div>
+</header>
+<!-- SHELL_HEADER:END -->
+<!-- SHELL_SCRIPT:START -->
+<script id="sh-script">
+/* 统一通栏脚本（唯一来源：partials/site_shell.js，用 scripts/sync_site_shell.py 注入各页）
+   职责：账号状态渲染 / 登录登出转发 / 在线人数 / 班级记忆与首次选班 / 登录后偏好读写。
+   各页只通过 window.MBA 取状态，不直接摸 localStorage 键名。 */
+(function(){
+  var TOK = "mba-id-token", RFT = "mba-refresh-token";
+  var CLS = "mba-class", VIS = "mba-visitor-id";
+  var host = document.querySelector(".site-head");
+  var classAware = !!(host && host.getAttribute("data-shell") === "class");
+
+  var CLASSES = [
+    { id: "quanji",   short: "全集班",     note: "全日制集中班 · 每月集中 4 天" },
+    { id: "zonghe",   short: "综合班",     note: "周末班" },
+    { id: "feiji",    short: "非集班",     note: "非全日制集中班 · 三学期" },
+    { id: "zhineng",  short: "人工智能班", note: "人工智能与应用班 · 周末班" },
+    { id: "shuzihua", short: "数字化班",   note: "数字化转型与数字化创业班" },
+    { id: "tuocan",   short: "脱产班",     note: "工作日脱产" },
+    { id: "jinrong",  short: "金融班",     note: "周末班" }
+  ];
+
+  function lsGet(k){ try{ return localStorage.getItem(k) || ""; }catch(e){ return ""; } }
+  function lsSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+  function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+  function decode(t){
+    try{
+      var p = JSON.parse(atob(t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+      return { sub: p.sub || "", name: p.name || p.username || p.preferred_username || p.sub || "" };
+    }catch(e){ return null; }
+  }
+  function token(){ var t = lsGet(TOK); return t && decode(t) ? t : ""; }
+  function account(){
+    var t = token();
+    if(!t) return { authed: false, name: "" };
+    var d = decode(t);
+    return { authed: true, sub: d.sub, name: d.name };
+  }
+
+  /* ---------- 账号胶囊 ---------- */
+  var loginBtn = document.getElementById("loginBtn");
+  var userChip = document.getElementById("userChip");
+  var userName = document.getElementById("userName");
+  var userInitial = document.getElementById("userInitial");
+
+  function paint(){
+    var a = account();
+    if(!loginBtn) return;
+    loginBtn.textContent = a.authed ? "登出" : "登录";
+    loginBtn.title = a.authed ? "退出登录" : "登录后可云同步";
+    if(userChip) userChip.hidden = !a.authed;
+    if(userName) userName.textContent = a.name;
+    if(userInitial) userInitial.textContent = (a.name || "R").slice(0, 1).toUpperCase();
+  }
+  function setStatus(text, tone){
+    if(!userChip) return;
+    userChip.classList.toggle("syncing", tone === "syncing");
+    userChip.classList.toggle("error", tone === "error");
+    userChip.title = text || "";
+  }
+  function logoutLocal(){
+    lsDel(TOK); lsDel(RFT);
+    paint();
+    document.dispatchEvent(new CustomEvent("mba:logout"));
+  }
+  if(loginBtn) loginBtn.onclick = function(){
+    if(account().authed){ logoutLocal(); return; }
+    var ev = new CustomEvent("mba:login", { cancelable: true });
+    var keep = !document.dispatchEvent(ev);
+    if(keep) return; // 页面自己处理（课表页原地 PKCE 登录）
+    location.href = "/schedule?login=1&from=" + encodeURIComponent(location.pathname + location.search);
+  };
+
+  /* ---------- 在线人数（公开心跳，合并课表+会计） ---------- */
+  function visitorId(){
+    var v = lsGet(VIS);
+    if(!v){
+      v = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2);
+      lsSet(VIS, v);
+    }
+    return v;
+  }
+  var onlineEl = document.getElementById("onlineChip"), onlineNum = document.getElementById("onlineCount");
+  async function heartbeat(){
+    if(!onlineEl) return;
+    var uid = account().sub || "";
+    try{
+      var r = await fetch("/api/study/online?id=" + encodeURIComponent(visitorId()) + "&uid=" + encodeURIComponent(uid), { headers: { Accept: "application/json" } });
+      if(!r.ok) throw new Error("http");
+      var j = await r.json();
+      var n = j.online || 0;
+      onlineEl.hidden = false;
+      onlineEl.classList.toggle("off", n <= 0);
+      if(onlineNum) onlineNum.textContent = n + " 人在线";
+    }catch(e){
+      onlineEl.hidden = true;
+    }
+  }
+  if(onlineEl){
+    heartbeat();
+    setInterval(function(){ if(!document.hidden) heartbeat(); }, 60000);
+    document.addEventListener("visibilitychange", function(){ if(!document.hidden) heartbeat(); });
+  }
+
+  /* ---------- 班级：一处记忆，两页共用 ---------- */
+  function classId(){
+    var id = lsGet(CLS);
+    for(var i = 0; i < CLASSES.length; i++) if(CLASSES[i].id === id) return id;
+    return "";
+  }
+  function setClass(id, source){
+    if(!id) return;
+    var known = CLASSES.some(function(c){ return c.id === id; });
+    if(!known) return;
+    lsSet(CLS, id);
+    document.dispatchEvent(new CustomEvent("mba:class", { detail: { classId: id, source: source || "api" } }));
+    if(gateEl) closeGate(); // 云端偏好/URL 已给了班级，选班门让开
+    if(account().authed && source !== "cloud") putPrefs({ classId: id }).catch(function(){});
+  }
+
+  /* 首次选班：班级敏感的页面、没有记忆、不是离线单文件、URL 也没指定班级 */
+  var gateEl = null, gateQueue = [];
+  function gateNeeded(){
+    if(!classAware || window.__SAVED_STATE) return false;
+    var q = new URLSearchParams(location.search);
+    if(q.get("class")) return false;
+    if(q.get("pick") === "1") return true;
+    return !classId();
+  }
+  function runQueue(){
+    var q = gateQueue; gateQueue = [];
+    q.forEach(function(fn){ try{ fn(); }catch(e){} });
+  }
+  function closeGate(){
+    if(gateEl){ gateEl.remove(); gateEl = null; }
+    var q = new URLSearchParams(location.search);
+    if(q.get("pick") === "1"){ q.delete("pick"); var s = q.toString(); history.replaceState(null, "", location.pathname + (s ? "?" + s : "")); }
+    runQueue();
+  }
+  function openGate(){
+    if(gateEl || window.__MBA_GATE_CANCELLED) return;
+    gateEl = document.createElement("div");
+    gateEl.className = "sh-gate";
+    gateEl.innerHTML = '<div class="sh-gate-card" role="dialog" aria-modal="true" aria-labelledby="shGateTitle">'
+      + '<h2 id="shGateTitle">先选你在哪个班</h2>'
+      + '<p class="sh-gate-sub">课表与同窗进度按班级记，之后可在页面里随时换。</p>'
+      + '<div class="sh-gate-grid">' + CLASSES.map(function(c){
+          return '<button type="button" data-class="' + c.id + '"><b>' + c.short + '</b><span>' + c.note + '</span></button>';
+        }).join("") + '</div></div>';
+    gateEl.querySelectorAll("[data-class]").forEach(function(btn){
+      btn.onclick = function(){
+        var id = btn.getAttribute("data-class");
+        setClass(id, "gate");
+        closeGate();
+      };
+    });
+    document.body.appendChild(gateEl);
+  }
+  function onClassPicked(fn){
+    if(gateEl) gateQueue.push(fn);
+    else setTimeout(fn, 0);
+  }
+  // 页面已有状态（已有卡槽 / 下载固化态）时，选班门不该出现
+  function cancelClassGate(){
+    window.__MBA_GATE_CANCELLED = true;
+    closeGate();
+  }
+
+  /* ---------- 登录后偏好（服务端只存一份，目前只有班级） ---------- */
+  var _cfg = null;
+  async function authConfig(){
+    if(_cfg) return _cfg;
+    var r = await fetch("/api/auth/config", { headers: { Accept: "application/json" } });
+    if(!r.ok) throw new Error("config");
+    _cfg = await r.json();
+    return _cfg;
+  }
+  async function refreshToken(){
+    var rt = lsGet(RFT);
+    if(!rt) return false;
+    try{
+      var cfg = await authConfig();
+      var body = new URLSearchParams({ grant_type: "refresh_token", refresh_token: rt, client_id: cfg.clientId });
+      var r = await fetch(cfg.issuer.replace(/\/$/, "") + "/token", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body });
+      if(r.status === 400 || r.status === 401){ lsDel(RFT); return false; }
+      if(!r.ok) return false;
+      var t = await r.json();
+      if(!t.id_token) return false;
+      lsSet(TOK, t.id_token);
+      if(t.refresh_token) lsSet(RFT, t.refresh_token);
+      paint();
+      return true;
+    }catch(e){ return false; }
+  }
+  async function fetchAuth(path, opts){
+    opts = opts || {};
+    var send = function(){
+      var h = Object.assign({}, opts.headers || {});
+      var t = token();
+      if(t) h.Authorization = "Bearer " + t;
+      return fetch(path, Object.assign({}, opts, { headers: h }));
+    };
+    var r = await send();
+    if(r.status === 401 && await refreshToken()) r = await send();
+    if(r.status === 401) paint();
+    return r;
+  }
+  async function getPrefs(){
+    if(!account().authed) return null;
+    try{
+      var r = await fetchAuth("/api/prefs", { headers: { Accept: "application/json" } });
+      if(!r.ok) return null;
+      var j = await r.json();
+      return j && j.data ? j.data : null;
+    }catch(e){ return null; }
+  }
+  async function putPrefs(data){
+    if(!account().authed) return false;
+    try{
+      var r = await fetchAuth("/api/prefs", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ data: data }) });
+      return r.ok;
+    }catch(e){ return false; }
+  }
+
+  window.MBA = {
+    classes: CLASSES,
+    classId: classId,
+    setClass: setClass,
+    onClassPicked: onClassPicked,
+    cancelClassGate: cancelClassGate,
+    account: { get: account, paint: paint, setStatus: setStatus, logout: logoutLocal },
+    prefs: { get: getPrefs, put: putPrefs },
+    fetchAuth: fetchAuth
+  };
+
+  /* 启动：URL 指定班级 > 首次选班；账号先画，登录态由各页按需刷新 */
+  (function boot(){
+    var q = new URLSearchParams(location.search);
+    var fromUrl = q.get("class");
+    if(fromUrl) setClass(fromUrl, "url");
+    paint();
+    if(gateNeeded()) setTimeout(function(){ if(gateNeeded()) openGate(); else runQueue(); }, 0);
+    else runQueue();
+  })();
+})();
+</script>
+<!-- SHELL_SCRIPT:END -->
 <div class="wrap" id="app"></div>
 <div class="toast" id="toast"></div>
 <div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
@@ -1243,23 +1558,14 @@ function cloudPayload(){
     auditSeen:[...S.auditSeen],
     at:S.localAt||Date.now()};
 }
-function cloudChipHtml(){
-  const c=S.cloud||{};
-  if(c.authed){
-    const label=c.state==="saving"?"同步中…":c.state==="error"?"同步失败，本机已保存":"云同步已开启";
-    const initial=esc((c.user||"R").slice(0,1).toUpperCase());
-    return `<span class="acct-chip ${c.state==="error"?"error":""}" id="cloudChip" title="${esc(label)}${c.user?" · "+esc(c.user):""}">
-      <span class="acct-avatar">${initial}</span>
-      <span class="acct-meta"><b>${esc(c.user||"已登录")}</b><span>${label}</span></span>
-    </span>`;
-  }
-  if(c.state==="loading")return `<span class="acct-chip" id="cloudChip"><span class="acct-avatar">…</span><span class="acct-meta"><b>检查登录</b><span>请稍候</span></span></span>`;
-  return `<a class="acct-chip guest" id="cloudChip" href="/schedule?login=1&from=/accounting_study" title="去统一登录后回到会计练习">
-    <span class="acct-avatar">登</span><span class="acct-name">课表登录</span>
-  </a>`;
-}
+// 账号胶囊由统一通栏渲染，这里只把同步状态告诉它
 function paintCloud(){
-  const el=document.getElementById("cloudChip");if(el)el.outerHTML=cloudChipHtml();
+  const c=S.cloud||{};
+  if(window.MBA&&MBA.account){
+    MBA.account.paint();
+    const label=c.authed?(c.state==="saving"?"同步中…":c.state==="error"?"同步失败，本机已保存":"云同步已开启"):"";
+    MBA.account.setStatus(label,c.state==="saving"?"syncing":c.state==="error"?"error":"");
+  }
 }
 let _cloudTimer=null,_cloudSaving=false,_cloudDirty=false;
 function scheduleCloud(){
@@ -1312,43 +1618,6 @@ function mergeCloud(c){
   S.localAt=Math.max(num(S.localAt,0),cloudAt);
 }
 const VISITOR_KEY="acct_visitor_v1";
-function visitorId(){
-  try{
-    let v=localStorage.getItem(VISITOR_KEY);
-    if(!v){v=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2);localStorage.setItem(VISITOR_KEY,v)}
-    return v;
-  }catch(e){return "anon-"+Math.random().toString(16).slice(2)}
-}
-function visitorUid(){
-  try{
-    const t=localStorage.getItem("mba-id-token")||sessionStorage.getItem("mba-id-token");
-    if(!t)return "";
-    const p=JSON.parse(atob(t.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")));
-    return p.sub||"";
-  }catch(e){return ""}
-}
-let _onlineTimer=null;
-async function heartbeatOnline(){
-  try{
-    const res=await fetch('/api/study/online?id='+encodeURIComponent(visitorId())+'&uid='+encodeURIComponent(visitorUid()),{headers:{Accept:'application/json'}});
-    if(!res.ok)throw new Error('HTTP '+res.status);
-    const j=await res.json();
-    S.online=j.online||0;
-    const n=document.getElementById('onlineCount');
-    if(n)n.textContent=`学习区 ${S.online} 人在线`;
-    const chip=document.getElementById('onlineChip');
-    if(chip)chip.classList.toggle('offline',!(S.online>0));
-  }catch(e){
-    S.online=null;
-    const n=document.getElementById('onlineCount');if(n)n.textContent='在线';
-    const chip=document.getElementById('onlineChip');if(chip)chip.classList.add('offline');
-  }
-}
-function initOnline(){
-  heartbeatOnline();
-  clearInterval(_onlineTimer);
-  _onlineTimer=setInterval(heartbeatOnline,60000);
-}
 async function initCloud(){
   const t=token();
   if(!t){S.cloud={authed:false,user:"",state:"anon",updatedAt:0};paintCloud();return}
@@ -1378,7 +1647,6 @@ const $=s=>document.querySelector(s);
 const rnd=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
 const fmt=n=>(n>0?"+":"")+n.toFixed(2);
 const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const LOGO=`<img class="logo" src="/assets/logo.svg" alt="">`;
 
 function rank(xp){return xp>=800?"财务总监":xp>=500?"总账会计":xp>=250?"会计主管":xp>=100?"主办会计":"见习会计"}
 function relTime(t){if(!t)return"上次";const d=Date.now()-t;if(d<6e4)return"刚刚";if(d<36e5)return Math.floor(d/6e4)+" 分钟前";if(d<864e5)return Math.floor(d/36e5)+" 小时前";if(d<7*864e5)return Math.floor(d/864e5)+" 天前";return new Date(t).toLocaleDateString("zh-CN")}
@@ -1542,16 +1810,6 @@ function renderHome(){
   const rs=S.resume;
   const rtag=rs?(rs.tag==="exam"?EXAM_LABEL[rs.exam]+"演练":rs.tag==="wrong"?"错题重练":rs.tag==="guide"?"速查练习":"分拣练习"):"";
   $("#app").innerHTML=`
-   <div class="top">
-     <a class="brand" href="/" title="返回 MBA 学习区首页" style="color:inherit;text-decoration:none">${LOGO}三表分拣台 <em>会计期末</em></a>
-     <div class="nav acct-nav">
-       <span class="online-chip ${S.online===0?"offline":""}" id="onlineChip" title="最近 5 分钟打开过练习页的人数"><i></i><span id="onlineCount">${S.online==null?"在线":`${S.online} 人在线`}</span></span>
-       <a class="acct-chip guest" href="/" title="返回学习区首页">学习区</a>
-       <a class="acct-chip guest acct-back" href="/schedule" title="回课表">课表</a>
-       <span class="acct-wrap">${cloudChipHtml()}</span>
-     </div>
-   </div>
-
    <section class="hero">
      <div class="hero-copy">
        <div class="eyebrow"><span class="eyebrow-dot"></span>MBA 会计 · 开卷考试</div>
@@ -1618,7 +1876,7 @@ function renderHome(){
        <li><b>期末现金 = 货币资金</b><span>交卷前对一次，能救一半的分</span></li>
      </ol>
    </div>
-   <footer class="site-foot">RIVEN · MBA 学习区 · 会计练习 · v0.9.2 · <a href="/">学习区首页</a></footer>`;
+   <footer class="site-foot">RIVEN · MBA 学习区 · 会计练习 · v0.10.0 · <a href="/">学习区首页</a></footer>`;
   const keyActivate=el=>el.onkeydown=e=>{
     if(e.key==="Enter"||e.key===" "){e.preventDefault();el.click()}
   };
@@ -1690,9 +1948,9 @@ function renderPlay(){
   const tray=c._pool.map((p,i)=>i).filter(i=>!S.placed.some(x=>x.c===i));
 
   $("#app").innerHTML=`
-   <div class="top">
-     <div class="brand">${LOGO}三表分拣台 <em>${S.mode==="exam"?"真题填表":S.tableMode?"填表练习":"分拣练习"}</em></div>
-     <div class="nav"><a class="navhand" href="/" title="返回学习区首页">学习区</a><a class="navhand" href="/accounting_study/handbook/" target="_blank" rel="noopener">手册</a><button data-home>返回</button></div>
+   <div class="view-head">
+     <div class="vh-title">三表分拣台 <em>${S.mode==="exam"?"真题填表":S.tableMode?"填表练习":"分拣练习"}</em></div>
+     <div class="vh-actions"><a href="/accounting_study/handbook/" target="_blank" rel="noopener">手册</a><button data-home>返回</button></div>
    </div>
    ${hud()}
    <div class="railwrap">
@@ -2019,8 +2277,8 @@ function renderExamPick(){
   };
   const wrongOf=k=>S.stats[k].wrong||[];
   $("#app").innerHTML=`
-   <div class="top"><div class="brand">${LOGO}真题填表 <em>按真题表 1 作答</em></div>
-     <div class="nav"><button data-nav="home">← 首页</button></div></div>
+   <div class="view-head"><div class="vh-title">真题填表 <em>按真题表 1 作答</em></div>
+     <div class="vh-actions"><button data-nav="home">← 首页</button></div></div>
    <div class="pagefill">
    <div class="notice">整套卷固定 10 题，不跳过已掌握题；掌握数按答对的题累计，最佳数只在整套卷做完后更新。每笔要填科目、正负和金额。</div>
    <div class="exgrid">${["S","N","Q"].map(card).join("")}</div>
@@ -2066,8 +2324,8 @@ function renderAuditPick(){
       <div class="go">${S.auditSeen.has(k)?"再找一遍":"开始"}</div>
     </div>`).join("");
   $("#app").innerHTML=`
-   <div class="top"><div class="brand">${LOGO}报表找错 <em>练勾稽</em></div>
-     <div class="nav"><button data-nav="home">← 首页</button></div></div>
+   <div class="view-head"><div class="vh-title">报表找错 <em>练勾稽</em></div>
+     <div class="vh-actions"><button data-nav="home">← 首页</button></div></div>
    <div class="pagefill">
      <div class="notice">每套三张报表被改了 3 处金额。点你认为错的行，交卷后显示找对、漏掉和误报。可用勾稽关系辅助：资产=负债+权益；期末现金=货币资金；净利润=未分配利润。</div>
      <div class="exgrid">${cards}</div>
@@ -2106,8 +2364,8 @@ function renderAudit(){
       ${perfect?'<div class="why">这套报表的勾稽已经对上了。</div>':""}
     </div>`:"";
   $("#app").innerHTML=`
-   <div class="top"><div class="brand">${LOGO}报表找错 <em>${e.name}</em></div>
-     <div class="nav"><button data-nav="auditpick">← 换一套</button><button data-nav="home">首页</button></div></div>
+   <div class="view-head"><div class="vh-title">报表找错 <em>${e.name}</em></div>
+     <div class="vh-actions"><button data-nav="auditpick">← 换一套</button><button data-nav="home">首页</button></div></div>
    <div class="hud">
      <div class="k">已选 <b id="auditCount">${a.sel.size}</b></div>
      <div class="k">目标 <b>3</b> 处</div>
@@ -2159,8 +2417,8 @@ function renderAllClear(){
   const a=S.allclear||{};
   const wrong=wrongIds();
   $("#app").innerHTML=`
-   <div class="top"><div class="brand">${LOGO}${esc(a.label||"练习")} · 已完成</div>
-     <div class="nav"><button data-nav="home">← 首页</button></div></div>
+   <div class="view-head"><div class="vh-title">${esc(a.label||"练习")} · 已完成</div>
+     <div class="vh-actions"><button data-nav="home">← 首页</button></div></div>
    <div class="numcard" style="max-width:680px;margin-top:8vh">
      <div class="qn">ALL CLEAR</div>
      <div class="q" style="font-size:30px">这些题都已吃透</div>
@@ -2188,7 +2446,7 @@ function renderResult(){
   const n=S.deck.length, ok=S.correct, pct=Math.round(ok/n*100);
   const msg=pct===100?"全对":pct>=80?"错的几题重做一遍":pct>=60?"错题回去过一遍速查页":"先回分拣练习，把三表归属记熟";
   $("#app").innerHTML=`
-   <div class="top"><div class="brand">${LOGO}本关结束</div><div class="nav"><button data-nav="home">← 首页</button></div></div>
+   <div class="view-head"><div class="vh-title">本关结束</div><div class="vh-actions"><button data-nav="home">← 首页</button></div></div>
    <div class="numcard" style="max-width:640px">
      <div class="qn">${ok} / ${n} 题正确</div>
      <div class="q" style="font-size:40px;margin-bottom:4px">${pct}<span style="font-size:16px;color:var(--text3)"> 分</span></div>
@@ -2214,8 +2472,8 @@ function renderBossEnd(){
     ["负债","","g"],...e.bs.liab.map(r=>[r[0],r[1],"l"]),["负债合计",e.bs.liab.reduce((a,b)=>a+b[1],0),"t"],
     ["所有者权益","","g"],...e.bs.eq.map(r=>[r[0],r[1],"e"]),["负债和所有者权益合计",e.bs.total,"t"]];
   $("#app").innerHTML=`
-   <div class="top"><div class="brand">${LOGO}${e.name}</div>
-     <div class="nav"><button data-nav="home">← 返回首页</button></div></div>
+   <div class="view-head"><div class="vh-title">${e.name}</div>
+     <div class="vh-actions"><button data-nav="home">← 返回首页</button></div></div>
    <div class="hud">
      <div class="k">全对 <b>${S.correct}/${S.deck.length}</b></div>
      <div class="k">放对 <b>${S.hit}/${S.totalImp}</b></div>
@@ -2266,8 +2524,8 @@ function renderBossEnd(){
 /* ---------- 开卷速查 ---------- */
 function renderGuide(){
   $("#app").innerHTML=`
-   <div class="top"><div class="brand">${LOGO}开卷速查</div>
-     <div class="nav"><button data-nav="home">← 答题</button><button data-nav="num">数字快答</button><button id="printGuide">打印</button></div></div>
+   <div class="view-head"><div class="vh-title">开卷速查</div>
+     <div class="vh-actions"><button data-nav="home">← 答题</button><button data-nav="num">数字快答</button><button id="printGuide">打印</button></div></div>
    <div class="kwchips" id="kwchips">${KEYWORDS.map(([label,q])=>`<button data-kw="${esc(q)}">${esc(label)}</button>`).join("")}</div>
    <div class="searchbar"><input id="q" type="search" aria-label="搜索科目或业务" placeholder="搜题干词：折旧 / 补助 / 预收 / 个税 / 视同销售"></div>
    <div class="guide" id="glist"></div>`;
@@ -2305,8 +2563,8 @@ function renderQuiz(){
   const card=byId(q.cid);
   const opts=rnd([q.ans,...rnd(QUIZ_ANS.filter(a=>a!==q.ans)).slice(0,3)]);
   $("#app").innerHTML=`
-   <div class="top"><div class="brand">${LOGO}关键词抢答</div>
-     <div class="nav"><button data-nav="home">← 答题</button><button data-nav="guide">开卷速查</button></div></div>
+   <div class="view-head"><div class="vh-title">关键词抢答</div>
+     <div class="vh-actions"><button data-nav="home">← 答题</button><button data-nav="guide">开卷速查</button></div></div>
    <div class="numbar">
    <div class="hud" style="margin-bottom:16px">
      <div class="k">答对 <b id="qdone">${S.quizSeen.size}/${total}</b></div>
@@ -2367,8 +2625,8 @@ function renderNum(){
   const [text,ans,hint,src]=q;
   const unit=/元\/件/.test(text)?"元/件":"万元";
   $("#app").innerHTML=`
-   <div class="top"><div class="brand">${LOGO}数字快答</div>
-     <div class="nav"><button data-nav="home">← 答题</button><button data-nav="guide">速查</button></div></div>
+   <div class="view-head"><div class="vh-title">数字快答</div>
+     <div class="vh-actions"><button data-nav="home">← 答题</button><button data-nav="guide">速查</button></div></div>
    <div class="numbar">
    <div class="hud" style="margin-bottom:16px">
      <div class="k">答对 <b id="numdone">${S.numSeen.size}</b></div>
@@ -2458,7 +2716,6 @@ bootHash();
 window.addEventListener('hashchange',bootHash);
 window.addEventListener("pagehide",()=>{if(S.screen==="play")save()});
 initCloud();
-initOnline();
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&S.screen==="play")save()});
 </script>
 </body>

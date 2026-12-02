@@ -253,20 +253,18 @@ test.describe('class switcher', () => {
     expect(feijiChips).toBeGreaterThan(0);
   });
 
-  test('switching classes updates brand title', async ({ page }) => {
+  test('switching classes updates footer title and shared class', async ({ page }) => {
     await waitReady(page);
     await selectClass(page, 'zonghe');
     await page.waitForTimeout(300);
-    const title = await page.locator('#brandTitle').textContent();
-    expect(title).toContain('综合班');
+    expect(await page.locator('#footerTitle').textContent()).toContain('综合班');
+    expect(await page.evaluate(() => localStorage.getItem('mba-class'))).toBe('zonghe');
     await selectClass(page, 'feiji');
     await page.waitForTimeout(300);
-    const title2 = await page.locator('#brandTitle').textContent();
-    expect(title2).toContain('非全日制集中班');
+    expect(await page.locator('#footerTitle').textContent()).toContain('非全日制集中班');
     await selectClass(page, 'quanji');
     await page.waitForTimeout(300);
-    const title3 = await page.locator('#brandTitle').textContent();
-    expect(title3).toContain('全集班');
+    expect(await page.locator('#footerTitle').textContent()).toContain('全集班');
   });
 
   test('conflict group K exists for 综合班 fall', async ({ page }) => {
@@ -333,7 +331,7 @@ test.describe('class switcher', () => {
   test('new class -人工智能班 renders correctly', async ({ page }) => {
     await waitReady(page);
     await selectClass(page, 'zhineng');
-    const title = await page.locator('#brandTitle').textContent();
+    const title = await page.locator('#footerTitle').textContent();
     expect(title).toContain('人工智能');
     const count = await page.locator('#checkBody .sel-item').count();
     expect(count).toBeGreaterThan(15);
@@ -344,7 +342,7 @@ test.describe('class switcher', () => {
   test('new class -数字化班 renders correctly', async ({ page }) => {
     await waitReady(page);
     await selectClass(page, 'shuzihua');
-    const title = await page.locator('#brandTitle').textContent();
+    const title = await page.locator('#footerTitle').textContent();
     expect(title).toContain('数字化');
     const chips = await page.locator('#calGrid .cc').count();
     expect(chips).toBeGreaterThan(0);
@@ -394,10 +392,10 @@ test.describe('class switcher', () => {
     expect(errs, errs.join('\n')).toEqual([]);
   });
 
-  test('version v0.9.2 displayed and 5-category filter present', async ({ page }) => {
+  test('version v0.10.0 displayed and 5-category filter present', async ({ page }) => {
     await waitReady(page);
     const badge = await page.locator('.brand .badge').textContent();
-    expect(badge.trim()).toBe('v0.9.2');
+    expect(badge.trim()).toBe('v0.10.0');
     const filterTexts = await page.locator('#filterRow .filter-btn').allTextContents();
     expect(filterTexts.join(' ')).toContain('专业');
     expect(filterTexts.join(' ')).toContain('暑期选修');

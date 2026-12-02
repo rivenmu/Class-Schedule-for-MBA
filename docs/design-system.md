@@ -1,6 +1,6 @@
-# MBA 学习区设计系统（v0.9.2）
+# MBA 学习区设计系统（v0.10.0）
 
-三页（学习区首页 `/`、课表 `/schedule`、会计练习 `/accounting_study`）共用一套 token。改视觉先改这里，再同步三页；`scripts/check_tokens.py` 会校验核心 token 一致。
+五页（首页 `/`、课表 `/schedule`、同窗 `/countdown`、会计 `/accounting_study`、报告 `/reports`）共用一套 token 与同一套顶栏。改视觉先改这里，再同步各页；`scripts/check_tokens.py` 校验核心 token 一致。
 
 ## 1. 颜色
 
@@ -26,13 +26,17 @@
 
 来源：`assets/fonts/*.woff2`（@fontsource v5.3.0，OFL）。hub/study 引用 `/assets/fonts.css`；课表单文件用 `scripts/embed_fonts.py` 内联 base64，离线仍可用。
 
-## 3. 顶栏与页脚
+## 3. 统一通栏与页脚
 
-- 顶栏 64px，sticky，白底 82% + 12–14px 模糊，底部 1px `--border`。
-- 左侧：28px 品牌标（`assets/logo.svg`）+「MBA 学习区」+ 页面名。
-- 右侧：胶囊导航（当前页 `--primary-c`）。
-- 课表桌面第二行放班级/学期/导出；移动端 ≤480px 收紧：品牌单行省略、在线徽标绝对定位右上、操作按钮两列。
-- 页脚三页都有：`RIVEN · MBA 学习区 · <页面> vX.Y.Z · 统一入口`。
+**唯一来源**：`partials/site_shell.{html,css,js}`。`scripts/sync_site_shell.py` 把渲染后的 `<style>` / `<header>` / `<script>` 注入五个页面的 `SHELL_STYLE/HEADER/SCRIPT` 标记区间；页面里标记区间内不要手改，改完跑一次同步、`--check` 校验漂移。
+
+- 结构：左「logo + MBA 学习区 + 版本徽章 + 页面名」，中右「导航（首页/课表/同窗/会计/报告）」，右侧「在线人数 + 账号胶囊」。
+- 高度 60px（≤720px 54px），sticky，白底 86% + 14px 模糊，底部 1px `--border`；颜色写死为 token 值，不依赖各页变量名（课表页用别名）。
+- 窄屏：隐藏品牌文字/页面名/在线人数，导航 2 字标签；≤360px 再隐藏版本徽章。
+- 页面差异只有三处：页面名、当前导航高亮、`data-shell="class"`（课表/同窗，启用「首次选班」与 `mba-class`）。
+- 账号胶囊：`#loginBtn`（登录/登出）+ `#userChip`（头像 + 名字）。登录交互由页面接管：课表页监听 `mba:login` 做原地 PKCE，其余页默认跳 `/schedule?login=1&from=<当前页>`；登出同理（`mba:logout`）。
+- 课表页的第二行 `.tool-row`（班级 / 学期 / 导出 / 存本地 / 重置）sticky 在通栏下方（`top:60px`，移动端 54px）。
+- 页脚各页保留：`RIVEN · MBA 学习区 · <页面> vX.Y.Z · 统一入口`。
 
 ## 4. 圆角与阴影
 
@@ -46,8 +50,9 @@
 ## 6. 校验
 
 ```bash
-python3 scripts/check_tokens.py      # 三页核心 token 一致
-python3 scripts/embed_fonts.py --check  # 课表字体内联不是旧版
+python3 scripts/sync_site_shell.py --check   # 通栏片段与页面已同步
+python3 scripts/check_tokens.py              # 各页核心 token 一致
+python3 scripts/embed_fonts.py --check       # 课表字体内联不是旧版
 ```
 
 ## 7. 版面与文案
