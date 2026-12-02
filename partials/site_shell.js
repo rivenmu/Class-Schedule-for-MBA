@@ -20,11 +20,18 @@
   function lsGet(k){ try{ return localStorage.getItem(k) || ""; }catch(e){ return ""; } }
   function lsSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
   function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
-  function decode(t){
+  function payload(t){
     try{
-      var p = JSON.parse(atob(t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
-      return { sub: p.sub || "", name: p.name || p.username || p.preferred_username || p.sub || "" };
+      var b = atob(t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"));
+      var a = new Uint8Array(b.length);
+      for(var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(a));
     }catch(e){ return null; }
+  }
+  function decode(t){
+    var p = payload(t);
+    if(!p) return null;
+    return { sub: p.sub || "", name: p.name || p.username || p.preferred_username || p.sub || "" };
   }
   function token(){ var t = lsGet(TOK); return t && decode(t) ? t : ""; }
   function account(){
@@ -55,10 +62,24 @@
     userChip.classList.toggle("error", tone === "error");
     userChip.title = text || "";
   }
+  function endLogtoSession(){
+    fetch("/api/auth/config", { headers: { Accept: "application/json" } })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(c){
+        if(c && c.issuer && c.clientId){
+          location.href = c.issuer.replace(/\/$/, "") + "/session/end?client_id=" + encodeURIComponent(c.clientId)
+            + "&post_logout_redirect_uri=" + encodeURIComponent(location.origin + "/");
+        }else{ location.href = "/"; }
+      })
+      .catch(function(){ location.href = "/"; });
+  }
   function logoutLocal(){
-    lsDel(TOK); lsDel(RFT);
+    lsDel(TOK); lsDel(RFT); lsDel("mba-seen");
+    lsSet("mba-silent-failed", String(Date.now()));
     paint();
-    document.dispatchEvent(new CustomEvent("mba:logout"));
+    var ev = new CustomEvent("mba:logout", { cancelable: true });
+    // 课表页自己结束 Logto 会话；其他页面由通栏兜底。只清本地令牌会让下次登录被静默登回。
+    if(document.dispatchEvent(ev)) endLogtoSession();
   }
   if(loginBtn) loginBtn.onclick = function(){
     if(account().authed){ logoutLocal(); return; }

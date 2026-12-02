@@ -5,11 +5,11 @@ import { startServer, APP_URL, seedLocalSlot } from './scripts/lib.mjs';
 let SERVER = null;
 async function appUrl() { if (!SERVER) SERVER = await startServer(0); return APP_URL(SERVER); }
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-const fakeJwt = () => `${b64({ alg: 'none' })}.${b64({ sub: 'tester01' })}.x`;
+const fakeJwt = (claims = {}) => `${b64({ alg: 'none' })}.${b64({ sub: 'tester01', ...claims })}.x`;
 const slot = { id: 'c1', name: '我的课表', updatedAt: new Date().toISOString(), classId: 'quanji' };
 
-async function gotoAuthed(page, list = [slot]) {
-  const jwt = fakeJwt();
+async function gotoAuthed(page, list = [slot], claims = {}) {
+  const jwt = fakeJwt(claims);
   await page.addInitScript((t) => {
     try {
       sessionStorage.setItem('mba-disclaimer-seen', '1');
@@ -44,6 +44,12 @@ test.describe('cloud login glue', () => {
     await expect(page.locator('#userChip')).toContainText('tester01');
     await expect(page.locator('#schemeBody')).toContainText('我的课表');
     await expect(page.locator('#schemeBody')).toContainText('当前');
+  });
+
+  test('Chinese name in ID token renders without mojibake', async ({ page }) => {
+    await gotoAuthed(page, [slot], { name: '白云帆' });
+    await expect(page.locator('#userName')).toHaveText('白云帆');
+    await expect(page.locator('#userInitial')).toHaveText('白');
   });
 
   test('logout returns to local slot panel', async ({ page }) => {
