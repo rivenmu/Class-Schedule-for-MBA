@@ -6,7 +6,7 @@
 26级MBA 学习站 —— 单文件课表 `MBA-Schedule.html`（七班合一、双学期、日历+选课+冲突+进度+打印）+ 会计练习页 `study/`（部署为 `/accounting_study`）+ 开卷手册 + 选课云方案 API。线上 `https://mba.rivenmu.cn:20001` 是学习区首页，课表在 `/schedule`。
 
 ## 当前版本
-`v0.9.0` — 展示于 `MBA-Schedule.html` 标题徽章与页脚，代码内 `const VERSION = "v0.9.0"`，`README` 标题区同步。
+`v0.9.1` — 展示于 `MBA-Schedule.html` 标题徽章与页脚，代码内 `const VERSION = "v0.9.1"`，`README` 标题区同步。
 
 ## 发版规则（强制）
 - 每次更新自动升 **小版本**：`v0.9.0` → `v0.9.1` … 以此类推，无需询问。

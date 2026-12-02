@@ -31,6 +31,10 @@ rm -rf web/study
 mkdir -p web/dialectics
 cp dialectics/index.html web/dialectics/index.html
 
+# 同窗进度 / 课业与毕业倒计时: /countdown
+mkdir -p web/countdown
+cp countdown/index.html web/countdown/index.html
+
 # 站点图标与自托管字体（nginx 直接服务）
 cp favicon.svg web/favicon.svg
 rm -rf web/assets

@@ -1,0 +1,98 @@
+import { test, expect } from '@playwright/test';
+import { startServer } from './scripts/lib.mjs';
+
+let SERVER = null;
+async function baseUrl() {
+  if (!SERVER) SERVER = await startServer(0);
+  return `http://127.0.0.1:${SERVER._port}`;
+}
+
+test.describe('countdown dashboard & homepage integration', () => {
+  test('switches all 7 classes and persists selection', async ({ page }) => {
+    const errs = [];
+    page.on('pageerror', (e) => errs.push(String(e)));
+    page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
+
+    const root = await baseUrl();
+    await page.goto(`${root}/countdown/index.html?now=2026-12-02T11:30:00`, { waitUntil: 'networkidle' });
+
+    const expected = [
+      { id: 'feiji', blocks: '7', nextText: '12月3日' },
+      { id: 'zonghe', blocks: '23', nextText: '12月5日' },
+      { id: 'jinrong', blocks: '22', nextText: '12月5日' },
+      { id: 'zhineng', blocks: '27', nextText: '12月5日' },
+      { id: 'shuzihua', blocks: '28', nextText: '12月5日' },
+      { id: 'quanji', blocks: '11', nextText: '12月10日' },
+      { id: 'tuocan', blocks: '14', nextText: '12月2日' },
+    ];
+
+    for (const item of expected) {
+      await page.locator(`.cpill[data-cid="${item.id}"]`).click();
+      await expect(page.locator('#primaryNum')).toHaveText(item.blocks);
+      await expect(page.locator('#tkDate')).toContainText(item.nextText);
+      expect(page.url()).toContain(`class=${item.id}`);
+    }
+
+    // Reload without ?class= to verify localStorage persistence
+    await page.goto(`${root}/countdown/index.html?now=2026-12-02T11:30:00`, { waitUntil: 'networkidle' });
+    await expect(page.locator('.cpill.on')).toHaveAttribute('data-cid', 'tuocan');
+    expect(errs).toEqual([]);
+  });
+
+  test('time state machine handles upcoming, in-class, winter break, and courses-done', async ({ page }) => {
+    const root = await baseUrl();
+
+    // 1. Upcoming (quanji @ 2026-12-02 11:30)
+    await page.goto(`${root}/countdown/index.html?class=quanji&now=2026-12-02T11:30:00`, { waitUntil: 'networkidle' });
+    await expect(page.locator('#tkStatusText')).toHaveText('距下次全班相聚');
+    await expect(page.locator('#tkCourses')).toContainText('数据模型与决策');
+    await expect(page.locator('#gradDays')).toHaveText('576');
+
+    // 2. In-class (tuocan @ 2026-12-02 11:30)
+    await page.goto(`${root}/countdown/index.html?class=tuocan&now=2026-12-02T11:30:00`, { waitUntil: 'networkidle' });
+    await expect(page.locator('#tkStatusText')).toHaveText('正在教室同行中');
+    await expect(page.locator('#tkCaption')).toContainText('企业经营模拟');
+
+    // 3. Winter break (quanji @ 2027-02-01 10:00)
+    await page.goto(`${root}/countdown/index.html?class=quanji&now=2027-02-01T10:00:00`, { waitUntil: 'networkidle' });
+    await expect(page.locator('#tkStatusText')).toContainText('寒假休整');
+    await expect(page.locator('#fallBarLabel')).toContainText('100%');
+    await expect(page.locator('#tkDate')).toContainText('3月');
+
+    // 4. Courses done (quanji @ 2027-09-15 10:00)
+    await page.goto(`${root}/countdown/index.html?class=quanji&now=2027-09-15T10:00:00`, { waitUntil: 'networkidle' });
+    await expect(page.locator('#tkStatusText')).toHaveText('研一必修已收官');
+    await expect(page.locator('#primaryNum')).toHaveText('0');
+  });
+
+  test('clicking matrix day updates inline detail and has no overflow', async ({ page }) => {
+    const root = await baseUrl();
+    await page.goto(`${root}/countdown/index.html?class=quanji&now=2026-12-02T11:30:00`, { waitUntil: 'networkidle' });
+
+    await page.locator('.mday[data-date="2026-09-10"]').click();
+    await expect(page.locator('#dayDetail')).toContainText('2026-09-10');
+    await expect(page.locator('#dayDetail')).toContainText('会计学');
+
+    const mobileOverflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(mobileOverflow).toBeLessThanOrEqual(1);
+
+    await page.setViewportSize({ width: 1280, height: 860 });
+    await page.waitForTimeout(150);
+    const desktopOverflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(desktopOverflow).toBeLessThanOrEqual(1);
+  });
+
+  test('homepage shows 4 project cards with graduation days and zero errors', async ({ page }) => {
+    const errs = [];
+    page.on('pageerror', (e) => errs.push(String(e)));
+    const root = await baseUrl();
+    await page.goto(`${root}/home/index.html`, { waitUntil: 'networkidle' });
+
+    await expect(page.locator('.grid .card')).toHaveCount(4);
+    const gradText = (await page.locator('#homeGradDays').textContent() || '').trim();
+    expect(Number(gradText)).toBeGreaterThan(0);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow).toBeLessThanOrEqual(1);
+    expect(errs).toEqual([]);
+  });
+});

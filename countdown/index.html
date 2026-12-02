@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>同窗进度 · MBA 学习区</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts.css">
+<meta name="description" content="国科大26级MBA同窗进度：七班必修课业进度、与同学还能见几次、下次见面实时倒计时及毕业倒计时。">
+<style>
+:root{
+  --bg:#F7F8FA; --surface:#FFFFFF; --surface2:#F3F4F7; --surface3:#EBEDF2;
+  --text:#1F2329; --text2:#5A616D; --text3:#666D78;
+  --primary:#1A5FD0; --primary-h:#164FB0; --primary-c:#E8F0FE;
+  --success:#0B7C7C; --success-c:#EDF9F9;
+  --warning:#B45309; --warning-c:#FFF8EC;
+  --error:#C42C74; --error-c:#FDF0F6;
+  --accent:#FFB020;
+  --border:#EDEFF3; --border2:#DDE1E8;
+  --r-xs:6px; --r-sm:8px; --r-md:12px; --r-lg:18px; --r-xl:24px; --r-full:999px;
+  --sh1:0 4px 14px rgba(13,32,84,.04);
+  --sh2:0 8px 22px rgba(13,32,84,.06);
+  --sh3:0 18px 44px rgba(13,32,84,.14);
+  --sys:"Inter","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --num:"JetBrains Mono","Inter",ui-monospace,"SF Mono",Menlo,monospace;
+  --serif:"Instrument Serif","Songti SC","STSong","Noto Serif CJK SC",serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0;min-height:100%}
+body{
+  background:var(--bg);color:var(--text);font-family:var(--sys);font-size:14px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+button{font-family:inherit;cursor:pointer}
+.num{font-family:var(--num);font-variant-numeric:tabular-nums}
+
+/* ---------- top bar ---------- */
+.top{
+  display:flex;align-items:center;gap:14px;height:64px;position:sticky;top:0;z-index:40;
+  background:rgba(255,255,255,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:0 max(22px,calc((100vw - 1200px)/2 + 22px));
+}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;min-width:0}
+.brand .logo{width:28px;height:28px;display:block;flex:none}
+.brand-text{min-width:0}
+.brand-text b{display:block;font-size:15px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-text span{display:block;font-size:12px;color:var(--text2);margin-top:1px;white-space:nowrap}
+.nav{display:flex;align-items:center;gap:4px;margin-left:auto;flex:none}
+.nav a{
+  text-decoration:none;color:var(--text2);font-size:13px;font-weight:500;
+  padding:7px 13px;border-radius:var(--r-full);transition:.12s;white-space:nowrap;
+}
+.nav a:hover{background:var(--surface2);color:var(--text)}
+.nav a.on{background:var(--primary-c);color:var(--primary);font-weight:600}
+
+/* ---------- page shell ---------- */
+.wrap{max-width:1200px;margin:0 auto;padding:22px 22px 64px}
+
+/* ---------- class bar ---------- */
+.class-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-bottom:18px;flex-wrap:wrap;
+}
+.class-pills{
+  display:flex;align-items:center;gap:8px;flex:1 1 auto;min-width:0;
+  overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;padding:2px 0;
+}
+.class-pills::-webkit-scrollbar{display:none}
+.cpill{
+  flex:none;border:1px solid var(--border2);background:var(--surface);color:var(--text2);
+  font-size:13px;font-weight:600;padding:8px 14px;border-radius:var(--r-full);
+  transition:background .14s,color .14s,border-color .14s,box-shadow .14s;
+  min-height:36px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+}
+.cpill:hover{border-color:var(--primary);color:var(--primary)}
+.cpill.on{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 6px 16px rgba(26,95,208,.22)}
+.cpill:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.util-bar{display:flex;align-items:center;gap:8px;flex:none}
+.clock-pill{
+  font-family:var(--num);font-variant-numeric:tabular-nums;font-size:12px;font-weight:600;
+  color:var(--text2);background:var(--surface);border:1px solid var(--border);
+  padding:7px 12px;border-radius:var(--r-full);white-space:nowrap;
+}
+.copy-btn{
+  border:1px solid var(--border2);background:var(--surface);color:var(--text);
+  font-size:12px;font-weight:600;padding:7px 12px;border-radius:var(--r-full);
+  min-height:34px;display:inline-flex;align-items:center;gap:5px;transition:.14s;white-space:nowrap;
+}
+.copy-btn:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-c)}
+.copy-btn.ok{border-color:var(--success);color:var(--success);background:var(--success-c)}
+
+/* ---------- grids & cards ---------- */
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,.85fr);gap:18px;margin-bottom:18px}
+.sub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);
+  box-shadow:var(--sh1);padding:24px;min-width:0;
+}
+
+/* ---------- hero left: reunion count & matrix ---------- */
+.reunion-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.class-eyebrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.badge-class{
+  font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-c);
+  padding:4px 10px;border-radius:var(--r-full);
+}
+.badge-rhythm{font-size:12px;color:var(--text2);font-weight:500}
+.mode-toggle{
+  border:1px solid var(--border2);background:var(--surface2);color:var(--text2);
+  font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:var(--r-full);
+  min-height:28px;transition:.12s;
+}
+.mode-toggle:hover{color:var(--primary);border-color:var(--primary);background:var(--primary-c)}
+
+.reunion-hero{margin-bottom:16px}
+.reunion-kicker{font-size:12px;font-weight:600;color:var(--text2);margin-bottom:4px}
+.reunion-main{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.reunion-big{display:flex;align-items:baseline;gap:6px;line-height:1.05}
+.reunion-big b{
+  font-family:var(--num);font-variant-numeric:tabular-nums;
+  font-size:clamp(40px,5vw,54px);font-weight:800;letter-spacing:-.03em;color:var(--text);
+}
+.reunion-big span{font-size:16px;font-weight:700;color:var(--text)}
+.reunion-sub{
+  font-size:14px;font-weight:600;color:var(--text2);
+  background:var(--surface2);padding:5px 12px;border-radius:var(--r-full);
+}
+.reunion-sub b{font-family:var(--num);color:var(--text)}
+
+.reunion-stats{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
+  padding:12px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  margin-bottom:16px;
+}
+.rstat{min-width:0}
+.rstat span{display:block;font-size:11.5px;color:var(--text3);margin-bottom:2px}
+.rstat b{display:block;font-family:var(--num);font-size:15px;font-weight:700;color:var(--text)}
+.rstat small{font-size:11.5px;font-weight:500;color:var(--text2)}
+
+/* ---------- signature: reunion matrix ---------- */
+.matrix-wrap{display:flex;flex-direction:column;gap:12px}
+.matrix-sem-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:12px;font-weight:700;color:var(--text2);margin-bottom:6px;
+}
+.matrix-sem-head em{font-style:normal;font-family:var(--num);font-weight:600;color:var(--text3)}
+.matrix-blocks{display:flex;flex-wrap:wrap;gap:6px}
+.mblock{
+  display:inline-flex;align-items:center;gap:3px;padding:4px;
+  background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-sm);
+}
+.mblock.done{background:var(--success-c);border-color:rgba(11,124,124,.18)}
+.mblock.current{background:var(--primary-c);border-color:rgba(26,95,208,.28)}
+.mday{
+  width:24px;height:24px;border-radius:var(--r-xs);border:1px solid transparent;
+  font-family:var(--num);font-size:10.5px;font-weight:700;padding:0;
+  display:inline-flex;align-items:center;justify-content:center;
+  transition:transform .1s,box-shadow .12s;
+}
+.mday:hover{transform:translateY(-1px)}
+.mday.done{background:var(--success);color:#fff}
+.mday.today{background:var(--accent);color:#1F2329;box-shadow:0 0 0 2px rgba(255,176,32,.35)}
+.mday.next{background:var(--primary);color:#fff;box-shadow:0 0 0 2px rgba(26,95,208,.25)}
+.mday.upcoming{background:#FFFFFF;color:var(--text2);border-color:#CFD9EA}
+.mday.sel{outline:2px solid var(--text);outline-offset:1px}
+
+.day-detail{
+  margin-top:12px;padding:12px 14px;border-radius:var(--r-md);
+  background:var(--surface2);border:1px solid var(--border);
+}
+.dd-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.dd-title{font-size:13px;font-weight:700;color:var(--text)}
+.dd-tag{
+  font-size:11px;font-weight:700;padding:2px 8px;border-radius:var(--r-full);
+}
+.dd-tag.done{background:var(--success-c);color:var(--success)}
+.dd-tag.today{background:var(--warning-c);color:var(--warning)}
+.dd-tag.next{background:var(--primary-c);color:var(--primary)}
+.dd-tag.upcoming{background:#fff;color:var(--text2);border:1px solid var(--border2)}
+.dd-list{display:flex;flex-wrap:wrap;gap:6px}
+.dd-chip{
+  display:inline-flex;align-items:center;gap:6px;background:var(--surface);
+  border:1px solid var(--border);border-radius:var(--r-sm);padding:5px 9px;font-size:12px;
+}
+.dd-chip time{font-family:var(--num);font-size:11px;font-weight:700;color:var(--primary)}
+.dd-chip b{font-weight:600;color:var(--text)}
+.dd-chip span{color:var(--text3);font-size:11px}
+
+.matrix-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin-top:12px;padding-top:10px;border-top:1px solid var(--border);
+}
+.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--text2)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.scope-note{font-size:11.5px;color:var(--text3);font-style:italic}
+
+/* ---------- hero right: next meeting ticket ---------- */
+.ticket{
+  position:relative;overflow:hidden;border:0;color:#fff;
+  background:linear-gradient(155deg,#12264A 0%,#1A4496 100%);
+  box-shadow:0 16px 36px rgba(18,38,74,.20);
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.ticket::before{
+  content:"";position:absolute;right:-64px;top:-64px;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,176,32,.22) 0%,rgba(255,176,32,0) 70%);pointer-events:none;
+}
+.ticket.in-class{
+  background:linear-gradient(155deg,#7A3803 0%,#B45309 55%,#D97706 100%);
+  box-shadow:0 16px 36px rgba(180,83,9,.26);
+}
+.ticket-top,.ticket-mid,.ticket-bot{position:relative;z-index:1}
+.tk-status{
+  display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;
+  padding:5px 11px;border-radius:var(--r-full);
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);
+  margin-bottom:14px;
+}
+.tk-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.ticket.in-class .tk-dot{background:#FEF3C7;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.4);opacity:.55}}
+
+.tk-clock{
+  font-family:var(--num);font-variant-numeric:tabular-nums;
+  font-size:clamp(30px,3.6vw,42px);font-weight:800;letter-spacing:-.02em;line-height:1.12;
+  margin-bottom:4px;
+}
+.tk-clock small{font-size:15px;font-weight:600;opacity:.82;margin:0 4px 0 2px}
+.tk-caption{font-size:12.5px;color:rgba(255,255,255,.78)}
+
+.tk-divider{
+  border-top:1px dashed rgba(255,255,255,.26);margin:16px 0;position:relative;
+}
+.tk-date-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tk-date{font-size:17px;font-weight:700;letter-spacing:-.01em}
+.tk-span{
+  font-size:11.5px;font-weight:700;color:#1F2329;background:var(--accent);
+  padding:3px 9px;border-radius:var(--r-full);white-space:nowrap;
+}
+.tk-courses{display:flex;flex-direction:column;gap:8px}
+.tk-course{
+  background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.15);
+  border-radius:var(--r-md);padding:10px 12px;
+}
+.tk-course-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
+.tk-course-top time{font-family:var(--num);font-size:12px;font-weight:700;color:#FDE68A}
+.tk-course-top span{font-size:11.5px;color:rgba(255,255,255,.82)}
+.tk-course b{display:block;font-size:14px;font-weight:700;color:#fff}
+
+.tk-drawer{
+  margin-top:10px;padding:10px 12px;border-radius:var(--r-md);
+  background:rgba(9,19,38,.36);border:1px solid rgba(255,255,255,.14);
+  font-size:12px;display:flex;flex-direction:column;gap:7px;
+}
+.tk-drawer-day{display:flex;gap:8px;align-items:baseline}
+.tk-drawer-day b{font-family:var(--num);font-size:11.5px;color:#FDE68A;flex:none;width:72px}
+.tk-drawer-day span{color:rgba(255,255,255,.88)}
+
+.ticket-bot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16)}
+.tk-btn{
+  border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.12);color:#fff;
+  font-size:12px;font-weight:600;padding:7px 12px;border-radius:var(--r-full);
+  text-decoration:none;display:inline-flex;align-items:center;gap:4px;min-height:32px;transition:.12s;
+}
+.tk-btn:hover{background:rgba(255,255,255,.22)}
+.tk-link{margin-left:auto;background:#fff;color:#12264A;border-color:#fff}
+.tk-link:hover{background:#F0F5FF}
+
+/* ---------- second row: coursework progress & graduation ---------- */
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.sec-head h2{margin:0;font-family:var(--serif);font-size:23px;line-height:1.15;font-weight:700}
+.sec-pill{font-size:12px;font-weight:600;color:var(--text2);background:var(--surface2);padding:4px 10px;border-radius:var(--r-full)}
+
+.prog-hero{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+.prog-pct{font-family:var(--num);font-size:32px;font-weight:800;letter-spacing:-.02em;color:var(--primary)}
+.prog-meta{font-family:var(--num);font-size:12.5px;color:var(--text2);font-weight:600}
+.bar-track{height:10px;border-radius:var(--r-full);background:var(--surface3);overflow:hidden;margin-bottom:12px}
+.bar-fill{height:100%;border-radius:var(--r-full);background:var(--primary);transition:width .3s ease}
+.bar-fill.teal{background:var(--success)}
+
+.sem-bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.sem-box{background:var(--surface2);border-radius:var(--r-md);padding:10px 12px}
+.sem-box-top{display:flex;justify-content:space-between;font-size:12px;font-weight:600;margin-bottom:6px}
+.sem-box-top span{color:var(--text2)}
+.sem-box-top b{font-family:var(--num);color:var(--text)}
+.sem-box .bar-track{height:6px;margin-bottom:0}
+
+.seg-tabs{display:inline-flex;gap:4px;background:var(--surface2);padding:3px;border-radius:var(--r-full);margin-bottom:10px}
+.seg-tab{
+  border:0;background:transparent;color:var(--text2);font-size:12px;font-weight:600;
+  padding:5px 12px;border-radius:var(--r-full);min-height:28px;
+}
+.seg-tab.on{background:var(--surface);color:var(--text);box-shadow:0 2px 6px rgba(13,32,84,.08)}
+
+.course-list{display:flex;flex-direction:column;gap:8px;max-height:310px;overflow-y:auto;padding-right:2px}
+.crow{
+  display:grid;grid-template-columns:minmax(0,1fr) 90px 56px;align-items:center;gap:10px;
+  padding:8px 10px;border-radius:var(--r-sm);background:var(--bg);border:1px solid var(--border);
+}
+.crow-name{min-width:0}
+.crow-name b{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow-name span{display:block;font-size:11px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow .bar-track{height:6px;margin:0}
+.crow-st{font-family:var(--num);font-size:11.5px;font-weight:700;text-align:right;white-space:nowrap}
+.crow-st.done{color:var(--success)}
+.crow-st.run{color:var(--primary)}
+.crow-st.wait{color:var(--text3)}
+
+/* ---------- graduation card ---------- */
+.grad-big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.grad-big b{font-family:var(--num);font-size:clamp(38px,4.5vw,50px);font-weight:800;letter-spacing:-.03em;color:var(--text);line-height:1.05}
+.grad-big span{font-size:15px;font-weight:700;color:var(--text)}
+.grad-big small{font-size:12.5px;color:var(--text2);font-weight:500}
+
+.timeline-box{margin:10px 0 18px}
+.tl-track{position:relative;height:8px;border-radius:var(--r-full);background:var(--surface3);margin:14px 8px 10px}
+.tl-fill{height:100%;border-radius:var(--r-full);background:linear-gradient(90deg,var(--success) 0%,var(--primary) 100%)}
+.tl-nodes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:8px}
+.tl-node{text-align:center;font-size:11px;color:var(--text3)}
+.tl-node i{
+  display:block;width:10px;height:10px;border-radius:50%;margin:0 auto 5px;
+  background:var(--surface);border:2px solid var(--border2);
+}
+.tl-node.passed{color:var(--text);font-weight:600}
+.tl-node.passed i{background:var(--success);border-color:var(--success)}
+.tl-node.next{color:var(--primary);font-weight:700}
+.tl-node.next i{background:var(--primary);border-color:var(--primary-c);box-shadow:0 0 0 3px var(--primary-c)}
+.tl-node span{display:block;font-family:var(--num);font-size:10.5px;color:var(--text3);margin-top:1px}
+
+.contrast-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.cbox{background:var(--surface2);border-radius:var(--r-md);padding:12px 14px}
+.cbox-label{font-size:11.5px;color:var(--text3);margin-bottom:4px}
+.cbox-val{font-family:var(--num);font-size:16px;font-weight:800;color:var(--text)}
+.cbox-sub{font-size:11.5px;color:var(--text2);margin-top:3px}
+
+.grad-edit{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:12px;color:var(--text3);
+}
+.grad-edit-btn{
+  border:0;background:none;color:var(--primary);font-size:12px;font-weight:600;padding:2px 4px;
+}
+.grad-editor{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.grad-editor input{
+  font-family:var(--num);font-size:12px;border:1px solid var(--border2);
+  border-radius:var(--r-xs);padding:4px 8px;color:var(--text);background:var(--surface);
+}
+.grad-editor button{
+  border:1px solid var(--border2);background:var(--surface);color:var(--text2);
+  font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:var(--r-xs);
+}
+
+.foot{
+  max-width:1200px;margin:28px auto 0;padding:18px 22px 0;
+  border-top:1px solid var(--border);color:var(--text3);font-size:12px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+}
+.foot a{color:var(--primary);text-decoration:none}
+
+@media(max-width:900px){
+  .hero-grid,.sub-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .top{padding:0 14px;gap:8px}
+  .brand-text b{font-size:13.5px}
+  .brand-text span{display:none}
+  .nav{gap:2px}
+  .nav a{padding:5px 8px;font-size:11.5px}
+  .wrap{padding:14px 14px 48px}
+  .card{padding:18px 16px}
+  .clock-pill{display:none}
+  .reunion-stats{gap:8px}
+  .sem-bars,.contrast-grid{grid-template-columns:1fr}
+  .crow{grid-template-columns:minmax(0,1fr) 68px 50px;gap:8px}
+}
+@media(max-width:380px){
+  .nav a{padding:5px 7px;font-size:11.5px}
+  .mday{width:22px;height:22px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/">
+    <img class="logo" src="/assets/logo.svg" alt="MBA 学习区">
+    <div class="brand-text">
+      <b>RIVEN · MBA 学习区</b>
+      <span>同窗进度</span>
+    </div>
+  </a>
+  <nav class="nav" aria-label="站点导航">
+    <a href="/">首页</a>
+    <a href="/schedule">课表</a>
+    <a href="/accounting_study">会计</a>
+    <a class="on" href="/countdown" aria-current="page">同窗进度</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="class-bar" aria-label="班级切换与工具">
+    <div class="class-pills" id="classPills" role="tablist" aria-label="选择班级"></div>
+    <div class="util-bar">
+      <span class="clock-pill" id="liveClock">--</span>
+      <button type="button" class="copy-btn" id="copyBtn">复制本班战报</button>
+    </div>
+  </section>
+
+  <section class="hero-grid">
+    <div class="card" id="reunionCard">
+      <div class="reunion-head">
+        <div class="class-eyebrow">
+          <span class="badge-class" id="clsNameBadge">--</span>
+          <span class="badge-rhythm" id="clsRhythmBadge">--</span>
+        </div>
+        <button type="button" class="mode-toggle" id="modeToggle">切换为按天数</button>
+      </div>
+
+      <div class="reunion-hero">
+        <div class="reunion-kicker" id="reunionKicker">你与你的同学还能见</div>
+        <div class="reunion-main">
+          <div class="reunion-big"><b id="primaryNum">--</b><span id="primaryUnit">--</span></div>
+          <div class="reunion-sub" id="secondaryStat">--</div>
+        </div>
+      </div>
+
+      <div class="reunion-stats">
+        <div class="rstat"><span>已同行</span><b id="statDone">--</b></div>
+        <div class="rstat"><span>2026 秋季剩余</span><b id="statFallRem">--</b></div>
+        <div class="rstat"><span>2027 春夏</span><b id="statSpringRem">--</b></div>
+      </div>
+
+      <div class="matrix-wrap" id="matrixWrap"></div>
+      <div class="day-detail" id="dayDetail" aria-live="polite"></div>
+
+      <div class="matrix-foot">
+        <div class="legend">
+          <span><i style="background:var(--success)"></i>已同行</span>
+          <span><i style="background:var(--accent)"></i>今天有课</span>
+          <span><i style="background:var(--primary)"></i>下次见面</span>
+          <span><i style="background:#fff;border:1px solid #CFD9EA"></i>待见面</span>
+        </div>
+        <i class="scope-note">仅计全班共同出勤的线下必修/核心/专业课，不含个人选修。</i>
+      </div>
+    </div>
+
+    <aside class="card ticket" id="ticketCard" aria-live="polite">
+      <div class="ticket-top">
+        <div class="tk-status"><span class="tk-dot"></span><span id="tkStatusText">--</span></div>
+        <div class="tk-clock num" id="tkClock">--</div>
+        <div class="tk-caption" id="tkCaption">--</div>
+      </div>
+      <div class="ticket-mid">
+        <div class="tk-divider"></div>
+        <div class="tk-date-row">
+          <div class="tk-date" id="tkDate">--</div>
+          <div class="tk-span" id="tkSpan" hidden>--</div>
+        </div>
+        <div class="tk-courses" id="tkCourses"></div>
+        <div class="tk-drawer" id="tkDrawer" hidden></div>
+      </div>
+      <div class="ticket-bot">
+        <button type="button" class="tk-btn" id="tkDrawerBtn" hidden>展开本轮日程</button>
+        <a class="tk-btn tk-link" id="tkScheduleLink" href="/schedule">查看完整课表 →</a>
+      </div>
+    </aside>
+  </section>
+
+  <section class="sub-grid">
+    <div class="card">
+      <div class="sec-head">
+        <h2>课业进度条</h2>
+        <span class="sec-pill" id="progTotalBadge">--</span>
+      </div>
+      <div class="prog-hero">
+        <div class="prog-pct" id="progPct">--</div>
+        <div class="prog-meta" id="progSessions">--</div>
+      </div>
+      <div class="bar-track"><div class="bar-fill" id="progBar" style="width:0%"></div></div>
+
+      <div class="sem-bars">
+        <div class="sem-box">
+          <div class="sem-box-top"><span>2026 秋季</span><b id="fallBarLabel">--</b></div>
+          <div class="bar-track"><div class="bar-fill teal" id="fallBar" style="width:0%"></div></div>
+        </div>
+        <div class="sem-box">
+          <div class="sem-box-top"><span>2027 春夏</span><b id="springBarLabel">--</b></div>
+          <div class="bar-track"><div class="bar-fill" id="springBar" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <div class="seg-tabs" role="tablist" aria-label="学期课程明细">
+        <button type="button" class="seg-tab on" data-sem="fall" id="tabFall">2026 秋季</button>
+        <button type="button" class="seg-tab" data-sem="spring" id="tabSpring">2027 春夏</button>
+      </div>
+      <div class="course-list" id="courseList"></div>
+    </div>
+
+    <div class="card">
+      <div class="sec-head">
+        <h2>毕业倒计时</h2>
+        <span class="sec-pill" id="gradSpanLabel">2026.09 → 2028.06</span>
+      </div>
+      <div class="grad-big">
+        <b id="gradDays">--</b><span>天后毕业</span>
+        <small id="gradSub"></small>
+      </div>
+
+      <div class="timeline-box">
+        <div class="tl-track"><div class="tl-fill" id="tlFill" style="width:0%"></div></div>
+        <div class="tl-nodes" id="tlNodes"></div>
+      </div>
+
+      <div class="contrast-grid">
+        <div class="cbox">
+          <div class="cbox-label">学制已过 vs 见面已过</div>
+          <div class="cbox-val" id="contrastPct">--</div>
+          <div class="cbox-sub" id="contrastDesc">--</div>
+        </div>
+        <div class="cbox">
+          <div class="cbox-label">研一最后一次全班必修</div>
+          <div class="cbox-val" id="lastClassDate">--</div>
+          <div class="cbox-sub" id="lastClassRem">--</div>
+        </div>
+      </div>
+
+      <div class="grad-edit">
+        <span id="gradTargetText">默认按国科大 MBA 两年学制（2028-06-30）测算</span>
+        <button type="button" class="grad-edit-btn" id="gradEditBtn">调整毕业日</button>
+        <div class="grad-editor" id="gradEditor" hidden>
+          <input type="date" id="gradInput" value="2028-06-30" min="2027-06-01" max="2031-12-31">
+          <button type="button" id="gradSaveBtn">保存</button>
+          <button type="button" id="gradResetBtn">恢复默认</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>RIVEN · MBA 学习区 · 同窗进度 <span>v0.9.1</span></span>
+  <span><a href="/">学习区首页</a> · <a href="/schedule">课程表</a> · <a href="/accounting_study">会计练习</a></span>
+</footer>
+
+<script>
+/* __COUNTDOWN_DATA_START__ */
+const COUNTDOWN_CLASSES = [{"id":"quanji","short":"全集班","full":"全日制集中班","rhythm":"每月集中 4 天","unit":"次集中","fall":[{"id":"f01","name":"会计学","type":"core","credits":"2/32","sessions":[{"dates":["2026-09-10","2026-09-12","2026-10-15","2026-10-17","2026-10-29","2026-10-31","2026-11-12","2026-11-14"],"ts":"08:30","te":"12:00"}],"teacher":"肖建华","room":"S102"},{"id":"f02","name":"商务英语A","type":"core","credits":"2/32","sessions":[{"dates":["2026-09-10","2026-09-12","2026-10-15","2026-10-17","2026-10-29","2026-10-31","2026-11-12","2026-11-14"],"ts":"13:30","te":"17:00"}],"teacher":"李兰欣等","room":"N108/N306/N308"},{"id":"f03","name":"战略管理","type":"core","credits":"2/32","sessions":[{"dates":["2026-09-11","2026-09-13","2026-10-16","2026-10-18","2026-10-30","2026-11-01","2026-11-13","2026-11-15"],"ts":"08:30","te":"12:00"}],"teacher":"乔晗","room":"S102"},{"id":"f04","name":"组织行为学","type":"core","credits":"2/32","sessions":[{"dates":["2026-09-11","2026-09-13","2026-10-16","2026-10-18","2026-10-30","2026-11-01","2026-11-13","2026-11-15"],"ts":"13:30","te":"17:00"}],"teacher":"朱秀梅","room":"S102"},{"id":"f06","name":"数据模型与决策","type":"core","credits":"2/32","sessions":[{"dates":["2026-11-26","2026-11-28","2026-12-10","2026-12-12","2026-12-24","2026-12-26","2027-01-07","2027-01-09"],"ts":"13:30","te":"17:00"}],"teacher":"李秀婷","room":"S102"},{"id":"f07","name":"自然辩证法概论","type":"req","credits":"1/36","sessions":[{"dates":["2026-11-14"],"ts":"18:30","te":"21:50"},{"dates":["2026-11-27","2026-11-29","2026-12-11","2026-12-13","2026-12-25","2026-12-27","2027-01-08","2027-01-10"],"ts":"08:30","te":"12:00"}],"teacher":"孟建伟","room":"S102"},{"id":"f08","name":"管理经济学","type":"core","credits":"2/32","sessions":[{"dates":["2026-11-27","2026-11-29","2026-12-11","2026-12-13","2026-12-25","2026-12-27","2027-01-08","2027-01-10"],"ts":"13:30","te":"17:00"}],"teacher":"许健","room":"S102"}],"spring":[{"id":"s01","name":"新时代中国特色社会主义理论与实践","type":"req","credits":"2/36","sessions":[{"dates":["2027-03-11","2027-03-13","2027-03-25","2027-03-27","2027-04-08","2027-04-10","2027-04-22","2027-04-24"],"ts":"08:30","te":"12:00"}],"room":"S301"},{"id":"s02","name":"商务英语B","type":"core","credits":"2/32","sessions":[{"dates":["2027-03-11","2027-03-13","2027-03-25","2027-03-27","2027-04-08","2027-04-10","2027-04-22","2027-04-24"],"ts":"13:30","te":"17:00"}],"teacher":"李兰欣","room":"N110/N308/N406"},{"id":"s04","name":"公司理财","type":"core","credits":"2/32","sessions":[{"dates":["2027-03-12","2027-03-14","2027-03-26","2027-03-28","2027-04-09","2027-04-11","2027-04-23","2027-04-25"],"ts":"13:30","te":"17:00"}],"teacher":"高金山","room":"S102"},{"id":"s05","name":"企业经营模拟","type":"man","credits":"2/32","sessions":[{"dates":["2027-03-13","2027-03-27","2027-04-10","2027-04-24","2027-05-22","2027-06-05","2027-06-26","2027-07-10"],"ts":"18:30","te":"21:50"}],"teacher":"卢涛","room":"S104","note":"需自备笔记本电脑"},{"id":"s06","name":"管理信息系统","type":"core","credits":"2/32","sessions":[{"dates":["2027-05-20","2027-05-22","2027-06-03","2027-06-05","2027-06-24","2027-06-26","2027-07-08","2027-07-10"],"ts":"08:30","te":"12:00"}],"teacher":"彭赓","room":"S102"},{"id":"s07","name":"市场营销","type":"core","credits":"2/32","sessions":[{"dates":["2027-05-20","2027-05-22","2027-06-03","2027-06-05","2027-06-24","2027-06-26","2027-07-08","2027-07-10"],"ts":"13:30","te":"17:00"}],"teacher":"张莎","room":"S102"},{"id":"s08","name":"运营管理","type":"core","credits":"2/32","sessions":[{"dates":["2027-05-21","2027-05-23","2027-06-04","2027-06-06","2027-06-25","2027-06-27","2027-07-09","2027-07-11"],"ts":"08:30","te":"12:00"}],"teacher":"龚其国","room":"S102"},{"id":"s10","name":"学术道德与学术写作规范","type":"req","credits":"1/20","sessions":[],"teacher":"慕课","note":"在线课程 3/26-5/21"}]},{"id":"feiji","short":"非集班","full":"非全日制集中班","rhythm":"每月集中 4 天","unit":"次集中","fall":[{"id":"nf01","name":"商务英语A","type":"core","credits":"2/32","sessions":[{"dates":["2026-09-10","2026-09-12","2026-10-15","2026-10-17","2026-11-12","2026-11-14","2026-12-03","2026-12-05"],"ts":"08:30","te":"12:00"}],"teacher":"李兰欣等","room":"N406"},{"id":"nf02","name":"自然辩证法概论","type":"req","credits":"1/36","sessions":[{"dates":["2026-09-10","2026-09-12"],"ts":"13:30","te":"17:00"},{"dates":["2026-10-17"],"ts":"18:30","te":"21:50"},{"dates":["2026-11-12","2026-11-14","2026-12-03","2026-12-05","2027-01-07","2027-01-09"],"ts":"13:30","te":"17:00"}],"teacher":"张志会","room":"S104"},{"id":"nf03","name":"管理经济学","type":"core","credits":"2/32","sessions":[{"dates":["2026-09-11","2026-09-13","2026-10-16","2026-10-18","2026-11-13","2026-11-15","2027-01-08","2027-01-10"],"ts":"08:30","te":"12:00"}],"teacher":"许健","room":"N313"},{"id":"nf04","name":"数据模型与决策","type":"core","credits":"2/32","sessions":[{"dates":["2026-09-11","2026-09-13","2026-10-15","2026-10-17"],"ts":"13:30","te":"17:00"},{"dates":["2026-12-04","2026-12-06","2027-01-07","2027-01-09"],"ts":"08:30","te":"12:00"}],"teacher":"房勇","room":"S104"},{"id":"nf05","name":"会计学","type":"core","credits":"2/32","sessions":[{"dates":["2026-10-16","2026-10-18","2026-11-13","2026-11-15","2026-12-04","2026-12-06","2027-01-08","2027-01-10"],"ts":"13:30","te":"17:00"}],"teacher":"王冬梅","room":"S104"}],"spring":[{"id":"ns01","name":"商务英语B","type":"core","credits":"2/32","sessions":[{"dates":["2027-03-11","2027-03-13","2027-04-08","2027-04-10","2027-05-13","2027-05-15","2027-07-01","2027-07-03"],"ts":"08:30","te":"12:00"}],"teacher":"李兰欣","room":"N306/N406/N408"},{"id":"ns02","name":"新时代中国特色社会主义理论与实践","type":"req","credits":"2/36","sessions":[{"dates":["2027-03-11","2027-03-13","2027-04-08","2027-04-10","2027-05-13","2027-05-15","2027-06-03","2027-06-05"],"ts":"13:30","te":"17:00"}],"room":"S101"},{"id":"ns03","name":"战略管理","type":"core","credits":"2/32","sessions":[{"dates":["2027-03-12","2027-03-14","2027-04-09","2027-04-11","2027-06-04","2027-06-06","2027-07-02","2027-07-04"],"ts":"08:30","te":"12:00"}],"teacher":"吕萍","room":"S106"},{"id":"ns04","name":"管理信息系统","type":"core","credits":"2/32","sessions":[{"dates":["2027-03-12","2027-03-14","2027-05-14","2027-05-16","2027-06-04","2027-06-06","2027-07-02","2027-07-04"],"ts":"13:30","te":"17:00"}],"teacher":"卢涛","room":"S104"},{"id":"ns05","name":"组织行为学","type":"core","credits":"2/32","sessions":[{"dates":["2027-04-09","2027-04-11"],"ts":"13:30","te":"17:00"},{"dates":["2027-05-14","2027-05-16"],"ts":"08:30","te":"12:00"},{"dates":["2027-06-03","2027-06-05"],"ts":"08:30","te":"12:00"},{"dates":["2027-07-01","2027-07-03"],"ts":"13:30","te":"17:00"}],"teacher":"杨朦晰","room":"S104"},{"id":"ns10","name":"学术道德与学术写作规范","type":"req","credits":"1/20","sessions":[],"teacher":"慕课","note":"在线课程 3/26-5/21"}]},{"id":"zonghe","short":"综合班","full":"综合班","rhythm":"周末班","unit":"个周末","fall":[{"id":"zf01","name":"会计学","type":"core","credits":"2/32","sessions":[{"dates":["2026-09-05","2026-09-12","2026-09-19","2026-10-17","2026-10-24","2026-10-31","2026-11-07","2026-11-14"],"ts":"08:30","te":"12:00"}],"teacher":"王冬梅","room":"S202"},{"id":"zf02","name":"商务英语A","type":"core","credits":"2/32","sessions":[{"dates":["2026-09-05","2026-09-12","2026-09-19","2026-10-17","2026-10-24","2026-10-31","2026-11-07","2026-11-14","2026-11-21","2026-11-28","2026-12-05"],"ts":"18:30","te":"21:00"}],"teacher":"李兰欣等","room":"N301/N306/N308"},{"id":"zf03","name":"战略管理","type":"core","credits":"2/32","sessions":[{"dates":["2026-09-06","2026-09-13","2026-10-11","2026-10-18","2026-10-25","2026-11-01","2026-11-08","2026-11-15"],"ts":"08:30","te":"12:00"}],"teacher":"吕萍","room":"S202"},{"id":"zf04","name":"管理经济学","type":"core","credits":"2/32","sessions":[{"dates":["2026-11-22","2026-11-29","2026-12-06","2026-12-13","2026-12-20","2026-12-27","2027-01-10","2027-01-17"],"ts":"08:30","te":"12:00"}],"teacher":"刘颖","room":"S202"},{"id":"zf05","name":"自然辩证法概论","type":"req","credits":"1/36","sessions":[{"dates":["2026-09-06","2026-09-13","2026-10-11","2026-10-18","2026-10-25","2026-11-01","2026-11-08","2026-11-15"],"ts":"13:30","te":"17:00"},{"dates":["2026-11-22"],"ts":"18:30","te":"21:50"}],"teacher":"刘二中","room":"S101"},{"id":"zf06","name":"数据模型与决策","type":"core","credits":"2/32","sessions":[{"dates":["2026-11-22","2026-11-29","2026-12-06","2026-12-13","2026-12-20","2026-12-27","2027-01-10","2027-01-17"],"ts":"13:30","te":"17:00"}],"teacher":"房勇","room":"S202"}],"spring":[{"id":"zs01","name":"新时代中国特色社会主义理论与实践","type":"req","credits":"2/36","sessions":[{"dates":["2027-03-06","2027-03-13","2027-03-20","2027-03-27","2027-04-10","2027-04-17","2027-04-24","2027-05-15"],"ts":"13:30","te":"17:00"}],"room":"S301"},{"id":"zs02","name":"商务英语B","type":"core","credits":"2/32","sessions":[{"dates":["2027-03-06","2027-03-13","2027-03-20","2027-03-27","2027-04-10","2027-04-17","2027-04-24","2027-05-15","2027-05-22","2027-05-29","2027-06-05"],"ts":"18:30","te":"21:00"}],"teacher":"李兰欣等","room":"N208/N306/N308/N313/N406/N408"},{"id":"zs03","name":"市场营销","type":"core","credits":"2/32","sessions":[{"dates":["2027-05-22","2027-05-29","2027-06-05","2027-06-12","2027-06-19","2027-06-26","2027-07-03","2027-07-10","2027-07-17"],"ts":"08:30","te":"12:00"}],"teacher":"张茜","room":"S202"},{"id":"zs06","name":"管理信息系统","type":"core","credits":"2/32","sessions":[{"dates":["2027-03-07","2027-03-14","2027-03-21","2027-03-28","2027-04-11","2027-04-18","2027-04-25","2027-05-16"],"ts":"08:30","te":"12:00"}],"teacher":"张玲玲","room":"S202"},{"id":"zs07","name":"公司理财","type":"core","credits":"2/32","sessions":[{"dates":["2027-03-07","2027-03-14","2027-03-21","2027-03-28","2027-04-11","2027-04-18","2027-04-25","2027-05-16"],"ts":"13:30","te":"17:00"}],"teacher":"张矢的","room":"S202"},{"id":"zs08","name":"运营管理","type":"core","credits":"2/32","sessions":[{"dates":["2027-05-23","2027-05-30","2027-06-06","2027-06-13","2027-06-20","2027-06-27","2027-07-04","2027-07-11","2027-07-18"],"ts":"08:30","te":"12:00"}],"teacher":"王谦","room":"S202"},{"id":"zs09","name":"企业经营模拟","type":"man","credits":"2/32","sessions":[{"dates":["2027-05-23","2027-05-30","2027-06-06","2027-06-13","2027-06-20","2027-06-27","2027-07-04","2027-07-11","2027-07-18"],"ts":"13:30","te":"17:00"}],"teacher":"彭赓","room":"S202","note":"需自备笔记本电脑"},{"id":"zs10","name":"学术道德与学术写作规范","type":"req","credits":"1/20","sessions":[],"teacher":"慕课","note":"在线课程 3/26-5/21"}]},{"id":"jinrong","short":"金融班","full":"金融班","rhythm":"周末班","unit":"个周末","fall":[{"id":"jrf01","name":"会计学","type":"core","credits":"2/32","sessions":[{"dates":["2026-09-05","2026-09-12","2026-09-19","2026-10-17","2026-10-24","2026-10-31","2026-11-07","2026-11-14"],"ts":"08:30","te":"12:00"}],"teacher":"王冬梅","room":"S202"},{"id":"jrf03","name":"商务英语A","type":"core","credits":"2/32","sessions":[{"dates":["2026-09-05","2026-09-12","2026-09-19","2026-10-17","2026-10-24","2026-10-31","2026-11-07","2026-11-14","2026-11-21","2026-11-28","2026-12-05"],"ts":"18:30","te":"21:00"}],"teacher":"李兰欣等","room":"N301/N306/N308"},{"id":"jrf04","name":"战略管理","type":"core","credits":"2/32","sessions":[{"dates":["2026-09-06","2026-09-13","2026-10-11","2026-10-18","2026-10-25","2026-11-01","2026-11-08","2026-11-15"],"ts":"08:30","te":"12:00"}],"teacher":"吕萍","room":"S202"},{"id":"jrf05","name":"自然辩证法概论","type":"req","credits":"1/36","sessions":[{"dates":["2026-09-06","2026-09-13","2026-10-11","2026-10-18","2026-10-25","2026-11-01","2026-11-08","2026-11-15"],"ts":"13:30","te":"17:00"},{"dates":["2026-11-22"],"ts":"18:30","te":"21:50"}],"teacher":"刘二中","room":"S101"},{"id":"jrf06","name":"管理经济学","type":"core","credits":"2/32","sessions":[{"dates":["2026-11-22","2026-11-29","2026-12-06","2026-12-13","2026-12-20","2026-12-27","2027-01-10","2027-01-17"],"ts":"08:30","te":"12:00"}],"teacher":"刘颖","room":"S202"},{"id":"jrf07","name":"数据模型与决策","type":"core","credits":"2/32","sessions":[{"dates":["2026-11-22","2026-11-29","2026-12-06","2026-12-13","2026-12-20","2026-12-27","2027-01-10","2027-01-17"],"ts":"13:30","te":"17:00"}],"teacher":"房勇","room":"S202"},{"id":"jrf13","name":"组织行为学","type":"core","credits":"2/32","sessions":[{"dates":["2026-11-21","2026-11-28","2026-12-05","2026-12-12","2026-12-19","2026-12-26","2027-01-09","2027-01-16"],"ts":"08:30","te":"12:00"}],"teacher":"汤超颖","room":"S202"}],"spring":[{"id":"jrs03","name":"运营管理","type":"core","credits":"2/32","sessions":[{"dates":["2027-05-22","2027-05-29","2027-06-05","2027-06-12","2027-06-26","2027-07-03","2027-07-10","2027-07-17"],"ts":"08:30","te":"12:00"}],"teacher":"周光辉","room":"S204"},{"id":"jrs06","name":"新时代中国特色社会主义理论与实践","type":"req","credits":"2/36","sessions":[{"dates":["2027-03-06","2027-03-13","2027-03-20","2027-03-27","2027-04-10","2027-04-17","2027-04-24","2027-05-15"],"ts":"13:30","te":"17:00"}],"room":"S301"},{"id":"jrs07","name":"商务英语B","type":"core","credits":"2/32","sessions":[{"dates":["2027-03-06","2027-03-13","2027-03-20","2027-03-27","2027-04-10","2027-04-17","2027-04-24","2027-05-15","2027-05-22","2027-05-29","2027-06-05"],"ts":"18:30","te":"21:00"}],"teacher":"李兰欣等","room":"N208/N306/N308/N313/N406/N408"},{"id":"jrs12","name":"公司理财","type":"core","credits":"2/32","sessions":[{"dates":["2027-03-07","2027-03-14","2027-03-21","2027-03-28","2027-04-11","2027-04-18","2027-04-25","2027-05-16"],"ts":"08:30","te":"12:00"}],"teacher":"张矢的","room":"S204"},{"id":"jrs13","name":"管理信息系统","type":"core","credits":"2/32","sessions":[{"dates":["2027-03-07","2027-03-14","2027-03-21","2027-03-28","2027-04-11","2027-04-18","2027-04-25","2027-05-16"],"ts":"13:30","te":"17:00"}],"teacher":"张玲玲","room":"S204"},{"id":"jrs14","name":"企业经营模拟","type":"man","credits":"2/32","sessions":[{"dates":["2027-05-23","2027-05-30","2027-06-06","2027-06-13","2027-06-27","2027-07-04","2027-07-11","2027-07-18"],"ts":"08:30","te":"12:00"}],"teacher":"彭赓","room":"S204","note":"需自备笔记本电脑"},{"id":"jrs15","name":"战略管理","type":"core","credits":"2/32","sessions":[{"dates":["2027-05-23","2027-05-30","2027-06-06","2027-06-13","2027-06-27","2027-07-04","2027-07-11","2027-07-18"],"ts":"13:30","te":"17:00"}],"teacher":"董祚继","room":"S204"},{"id":"jrs16","name":"学术道德与学术写作规范","type":"req","credits":"1/20","sessions":[],"teacher":"慕课","note":"在线课程 3/26-5/21"}]},{"id":"zhineng","short":"人工智能班","full":"人工智能与应用班","rhythm":"周末班 · 含专业课","unit":"个周末","fall":[{"id":"aif01","name":"机器学习（上）","type":"pro","credits":"2/32","sessions":[{"dates":["2026-09-05","2026-09-12","2026-09-19","2026-10-17","2026-10-24","2026-10-31","2026-11-07","2026-11-14"],"ts":"08:30","te":"12:00"}],"teacher":"田英杰","room":"N408","note":"专业课"},{"id":"aif03","name":"商务英语A","type":"core","credits":"2/32","sessions":[{"dates":["2026-09-05","2026-09-12","2026-09-19","2026-10-17","2026-10-24","2026-10-31","2026-11-07","2026-11-14","2026-11-21","2026-11-28","2026-12-05"],"ts":"18:30","te":"21:00"}],"teacher":"李兰欣等","room":"N301/N306/N308"},{"id":"aif04","name":"数据模型与决策","type":"core","credits":"2/32","sessions":[{"dates":["2026-11-21","2026-11-28","2026-12-05","2026-12-12","2026-12-19","2026-12-26","2027-01-09","2027-01-16"],"ts":"08:30","te":"12:00"}],"teacher":"龙文","room":"N408"},{"id":"aif05","name":"人工智能导论与前沿","type":"pro","credits":"2/32","sessions":[{"dates":["2026-11-21","2026-11-28","2026-12-05","2026-12-12","2026-12-19","2026-12-26","2027-01-09","2027-01-16"],"ts":"13:30","te":"17:00"}],"teacher":"吕宜生、叶佩军","room":"N408","note":"专业课"},{"id":"aif06","name":"数字经济概论","type":"pro","credits":"2/32","sessions":[{"dates":["2026-09-06","2026-09-13","2026-10-11","2026-10-18","2026-10-25","2026-11-01","2026-11-08","2026-11-15"],"ts":"08:30","te":"12:00"}],"teacher":"孙毅","room":"N408","note":"专业课"},{"id":"aif07","name":"自然辩证法概论","type":"req","credits":"1/36","sessions":[{"dates":["2026-09-06","2026-09-13","2026-10-11","2026-10-18","2026-10-25","2026-11-01","2026-11-08","2026-11-15"],"ts":"13:30","te":"17:00"},{"dates":["2026-11-22"],"ts":"18:30","te":"21:50"}],"teacher":"刘二中","room":"S101"},{"id":"aif08","name":"会计学","type":"core","credits":"2/32","sessions":[{"dates":["2026-11-22","2026-11-29","2026-12-06","2026-12-13","2026-12-20","2026-12-27","2027-01-10","2027-01-17"],"ts":"08:30","te":"12:00"}],"teacher":"徐中平","room":"N408"},{"id":"aif09","name":"管理经济学","type":"core","credits":"2/32","sessions":[{"dates":["2026-11-22","2026-11-29","2026-12-06","2026-12-13","2026-12-20","2026-12-27","2027-01-10","2027-01-17"],"ts":"13:30","te":"17:00"}],"teacher":"刘颖","room":"N408"}],"spring":[{"id":"ais01","name":"机器学习（下）","type":"pro","credits":"2/32","sessions":[{"dates":["2027-03-06","2027-03-13","2027-03-20","2027-03-27","2027-04-10","2027-04-17","2027-04-24","2027-05-15"],"ts":"08:30","te":"12:00"}],"teacher":"田英杰","room":"N308","note":"专业课"},{"id":"ais02","name":"运营管理","type":"core","credits":"2/32","sessions":[{"dates":["2027-05-22","2027-05-29","2027-06-05","2027-06-12","2027-06-26","2027-07-03","2027-07-10","2027-07-17"],"ts":"08:30","te":"12:00"}],"teacher":"龚其国","room":"S302"},{"id":"ais03","name":"市场营销","type":"core","credits":"2/32","sessions":[{"dates":["2027-05-22","2027-05-29","2027-06-05","2027-06-12","2027-06-26","2027-07-03","2027-07-10","2027-07-17"],"ts":"13:30","te":"17:00"}],"teacher":"赵红","room":"S302"},{"id":"ais04","name":"新时代中国特色社会主义理论与实践","type":"req","credits":"2/36","sessions":[{"dates":["2027-03-06","2027-03-13","2027-03-20","2027-03-27","2027-04-10","2027-04-17","2027-04-24","2027-05-15"],"ts":"13:30","te":"17:00"}],"room":"S301"},{"id":"ais05","name":"商务英语B","type":"core","credits":"2/32","sessions":[{"dates":["2027-03-06","2027-03-13","2027-03-20","2027-03-27","2027-04-10","2027-04-17","2027-04-24","2027-05-15","2027-05-22","2027-05-29","2027-06-05"],"ts":"18:30","te":"21:00"}],"teacher":"李兰欣等","room":"N208/N306/N308/N313/N406/N408"},{"id":"ais06","name":"组织行为学","type":"core","credits":"2/32","sessions":[{"dates":["2027-07-24","2027-07-31"],"ts":"08:30","te":"12:00"},{"dates":["2027-07-24","2027-07-31"],"ts":"13:30","te":"17:00"},{"dates":["2027-07-25","2027-08-01"],"ts":"08:30","te":"12:00"},{"dates":["2027-07-25","2027-08-01"],"ts":"13:30","te":"17:00"}],"teacher":"汤超颖","room":"S302"},{"id":"ais07","name":"数据架构","type":"pro","credits":"2/32","sessions":[{"dates":["2027-08-14","2027-08-21"],"ts":"08:30","te":"12:00"},{"dates":["2027-08-14","2027-08-21"],"ts":"13:30","te":"17:00"},{"dates":["2027-08-15","2027-08-22"],"ts":"08:30","te":"12:00"},{"dates":["2027-08-15","2027-08-22"],"ts":"13:30","te":"17:00"}],"teacher":"王璐","room":"N406","note":"专业课"},{"id":"ais08","name":"人工智能企业参访","type":"pro","credits":"1/16","sessions":[{"dates":["2027-08-28","2027-08-29"],"ts":"08:30","te":"12:00"},{"dates":["2027-08-28","2027-08-29"],"ts":"13:30","te":"17:00"}],"note":"专业课"},{"id":"ais09","name":"管理信息系统","type":"core","credits":"2/32","sessions":[{"dates":["2027-03-07","2027-03-14","2027-03-21","2027-03-28","2027-04-11","2027-04-18","2027-04-25","2027-05-16"],"ts":"08:30","te":"12:00"}],"teacher":"彭赓","room":"S302"},{"id":"ais10","name":"深度学习与应用","type":"pro","credits":"2/32","sessions":[{"dates":["2027-03-07","2027-03-14","2027-03-21","2027-03-28","2027-04-11","2027-04-18","2027-04-25","2027-05-16"],"ts":"13:30","te":"17:00"}],"teacher":"齐志泉","room":"N308","note":"专业课"},{"id":"ais11","name":"战略管理","type":"core","credits":"2/32","sessions":[{"dates":["2027-05-23","2027-05-30","2027-06-06","2027-06-13","2027-06-27","2027-07-04","2027-07-11","2027-07-18"],"ts":"08:30","te":"12:00"}],"teacher":"董祚继","room":"S302"},{"id":"ais12","name":"公司理财","type":"core","credits":"2/32","sessions":[{"dates":["2027-05-23","2027-05-30","2027-06-06","2027-06-13","2027-06-27","2027-07-04","2027-07-11","2027-07-18"],"ts":"13:30","te":"17:00"}],"teacher":"马金儒","room":"S302"},{"id":"ais13","name":"学术道德与学术写作规范","type":"req","credits":"1/20","sessions":[],"teacher":"慕课","note":"在线课程 3/26-5/21"}]},{"id":"shuzihua","short":"数字化班","full":"数字化转型与数字化创业班","rhythm":"周末班 · 含专业课","unit":"个周末","fall":[{"id":"szf01","name":"机器学习（上）","type":"pro","credits":"2/32","sessions":[{"dates":["2026-09-05","2026-09-12","2026-09-19","2026-10-17","2026-10-24","2026-10-31","2026-11-07","2026-11-14"],"ts":"08:30","te":"12:00"}],"teacher":"田英杰","room":"N408","note":"专业课"},{"id":"szf03","name":"商务英语A","type":"core","credits":"2/32","sessions":[{"dates":["2026-09-05","2026-09-12","2026-09-19","2026-10-17","2026-10-24","2026-10-31","2026-11-07","2026-11-14","2026-11-21","2026-11-28","2026-12-05"],"ts":"18:30","te":"21:00"}],"teacher":"李兰欣等","room":"N301/N306/N308"},{"id":"szf04","name":"数据模型与决策","type":"core","credits":"2/32","sessions":[{"dates":["2026-11-21","2026-11-28","2026-12-05","2026-12-12","2026-12-19","2026-12-26","2027-01-09","2027-01-16"],"ts":"08:30","te":"12:00"}],"teacher":"龙文","room":"N408"},{"id":"szf05","name":"设计思维","type":"pro","credits":"2/32","sessions":[{"dates":["2026-11-21","2026-11-28","2026-12-05","2026-12-12","2026-12-19","2026-12-26","2027-01-09","2027-01-16"],"ts":"13:30","te":"17:00"}],"teacher":"梁洪力","room":"N406","note":"限选45人 专业课"},{"id":"szf06","name":"数字经济概论","type":"pro","credits":"2/32","sessions":[{"dates":["2026-09-06","2026-09-13","2026-10-11","2026-10-18","2026-10-25","2026-11-01","2026-11-08","2026-11-15"],"ts":"08:30","te":"12:00"}],"teacher":"孙毅","room":"N408","note":"专业课"},{"id":"szf07","name":"自然辩证法概论","type":"req","credits":"1/36","sessions":[{"dates":["2026-09-06","2026-09-13","2026-10-11","2026-10-18","2026-10-25","2026-11-01","2026-11-08","2026-11-15"],"ts":"13:30","te":"17:00"},{"dates":["2026-11-22"],"ts":"18:30","te":"21:50"}],"teacher":"刘二中","room":"S101"},{"id":"szf08","name":"会计学","type":"core","credits":"2/32","sessions":[{"dates":["2026-11-22","2026-11-29","2026-12-06","2026-12-13","2026-12-20","2026-12-27","2027-01-10","2027-01-17"],"ts":"08:30","te":"12:00"}],"teacher":"徐中平","room":"N408"},{"id":"szf09","name":"管理经济学","type":"core","credits":"2/32","sessions":[{"dates":["2026-11-22","2026-11-29","2026-12-06","2026-12-13","2026-12-20","2026-12-27","2027-01-10","2027-01-17"],"ts":"13:30","te":"17:00"}],"teacher":"刘颖","room":"N408"}],"spring":[{"id":"szs01","name":"数字化运营","type":"pro","credits":"2/32","sessions":[{"dates":["2027-03-06","2027-03-13","2027-03-20","2027-03-27","2027-04-10","2027-04-17","2027-04-24","2027-05-15"],"ts":"08:30","te":"12:00"}],"teacher":"韩永生、田歆","room":"N313","note":"专业课"},{"id":"szs02","name":"运营管理","type":"core","credits":"2/32","sessions":[{"dates":["2027-05-22","2027-05-29","2027-06-05","2027-06-12","2027-06-26","2027-07-03","2027-07-10","2027-07-17"],"ts":"08:30","te":"12:00"}],"teacher":"龚其国","room":"S302"},{"id":"szs03","name":"市场营销","type":"core","credits":"2/32","sessions":[{"dates":["2027-05-22","2027-05-29","2027-06-05","2027-06-12","2027-06-26","2027-07-03","2027-07-10","2027-07-17"],"ts":"13:30","te":"17:00"}],"teacher":"赵红","room":"S302"},{"id":"szs04","name":"新时代中国特色社会主义理论与实践","type":"req","credits":"2/36","sessions":[{"dates":["2027-03-06","2027-03-13","2027-03-20","2027-03-27","2027-04-10","2027-04-17","2027-04-24","2027-05-15"],"ts":"13:30","te":"17:00"}],"room":"S301"},{"id":"szs05","name":"商务英语B","type":"core","credits":"2/32","sessions":[{"dates":["2027-03-06","2027-03-13","2027-03-20","2027-03-27","2027-04-10","2027-04-17","2027-04-24","2027-05-15","2027-05-22","2027-05-29","2027-06-05"],"ts":"18:30","te":"21:00"}],"teacher":"李兰欣等","room":"N208/N306/N308/N313/N406/N408"},{"id":"szs06","name":"组织行为学","type":"core","credits":"2/32","sessions":[{"dates":["2027-07-24","2027-07-31"],"ts":"08:30","te":"12:00"},{"dates":["2027-07-24","2027-07-31"],"ts":"13:30","te":"17:00"},{"dates":["2027-07-25","2027-08-01"],"ts":"08:30","te":"12:00"},{"dates":["2027-07-25","2027-08-01"],"ts":"13:30","te":"17:00"}],"teacher":"汤超颖","room":"S302"},{"id":"szs07","name":"数字化组织和价值创造","type":"pro","credits":"1/16","sessions":[{"dates":["2027-08-07"],"ts":"08:30","te":"12:00"},{"dates":["2027-08-07"],"ts":"13:30","te":"17:00"},{"dates":["2027-08-08"],"ts":"08:30","te":"12:00"},{"dates":["2027-08-08"],"ts":"13:30","te":"17:00"}],"teacher":"汤超颖","room":"N408","note":"专业课"},{"id":"szs08","name":"数据架构","type":"pro","credits":"2/32","sessions":[{"dates":["2027-08-14","2027-08-21"],"ts":"08:30","te":"12:00"},{"dates":["2027-08-14","2027-08-21"],"ts":"13:30","te":"17:00"},{"dates":["2027-08-15","2027-08-22"],"ts":"08:30","te":"12:00"},{"dates":["2027-08-15","2027-08-22"],"ts":"13:30","te":"17:00"}],"teacher":"王璐","room":"N406","note":"专业课"},{"id":"szs09","name":"数字化转型标杆企业参访","type":"pro","credits":"1/16","sessions":[{"dates":["2027-08-28","2027-08-29"],"ts":"08:30","te":"12:00"},{"dates":["2027-08-28","2027-08-29"],"ts":"13:30","te":"17:00"}],"note":"专业课"},{"id":"szs10","name":"管理信息系统","type":"core","credits":"2/32","sessions":[{"dates":["2027-03-07","2027-03-14","2027-03-21","2027-03-28","2027-04-11","2027-04-18","2027-04-25","2027-05-16"],"ts":"08:30","te":"12:00"}],"teacher":"彭赓","room":"S302"},{"id":"szs11","name":"数字化战略","type":"pro","credits":"1/16","sessions":[{"dates":["2027-03-07","2027-03-14","2027-03-21","2027-03-28"],"ts":"13:30","te":"17:00"}],"teacher":"孙毅","room":"N313","note":"专业课"},{"id":"szs12","name":"数据驱动的商业模式","type":"pro","credits":"1/16","sessions":[{"dates":["2027-04-11","2027-04-18","2027-04-25","2027-05-16"],"ts":"13:30","te":"17:00"}],"teacher":"许晖","room":"N313","note":"专业课"},{"id":"szs13","name":"战略管理","type":"core","credits":"2/32","sessions":[{"dates":["2027-05-23","2027-05-30","2027-06-06","2027-06-13","2027-06-27","2027-07-04","2027-07-11","2027-07-18"],"ts":"08:30","te":"12:00"}],"teacher":"董祚继","room":"S302"},{"id":"szs14","name":"公司理财","type":"core","credits":"2/32","sessions":[{"dates":["2027-05-23","2027-05-30","2027-06-06","2027-06-13","2027-06-27","2027-07-04","2027-07-11","2027-07-18"],"ts":"13:30","te":"17:00"}],"teacher":"马金儒","room":"S302"},{"id":"szs15","name":"学术道德与学术写作规范","type":"req","credits":"1/20","sessions":[],"teacher":"慕课","note":"在线课程 3/26-5/21"}]},{"id":"tuocan","short":"脱产班","full":"脱产班","rhythm":"工作日脱产","unit":"个教学周","fall":[{"id":"tcf01","name":"会计学","type":"core","credits":"2/32","sessions":[{"dates":["2026-11-16","2026-11-23","2026-11-30","2026-12-07","2026-12-14","2026-12-21","2026-12-28","2027-01-04"],"ts":"08:30","te":"12:00"}],"teacher":"肖建华","room":"中关村N408"},{"id":"tcf02","name":"商务英语A","type":"core","credits":"2/32","sessions":[{"dates":["2026-09-08","2026-09-15","2026-09-22","2026-09-29","2026-10-13","2026-10-20","2026-10-27","2026-11-03"],"ts":"08:30","te":"12:00"}],"teacher":"李兰欣等","room":"玉泉路417"},{"id":"tcf03","name":"市场营销","type":"core","credits":"2/32","sessions":[{"dates":["2026-09-09","2026-09-16","2026-09-23","2026-09-30","2026-10-14","2026-10-21","2026-10-28","2026-11-04"],"ts":"08:30","te":"12:00"}],"teacher":"张茜","room":"中关村N406"},{"id":"tcf04","name":"数据模型与决策","type":"core","credits":"2/32","sessions":[{"dates":["2026-09-09","2026-09-16","2026-09-23","2026-09-30","2026-10-14","2026-10-21","2026-10-28","2026-11-04"],"ts":"13:30","te":"17:00"}],"teacher":"邓智斌","room":"中关村N406"},{"id":"tcf05","name":"企业经营模拟","type":"man","credits":"2/32","sessions":[{"dates":["2026-11-18","2026-11-25","2026-12-02","2026-12-09","2026-12-16","2026-12-23","2026-12-30","2027-01-06"],"ts":"08:30","te":"12:00"}],"teacher":"卢涛","room":"玉泉路304","note":"需自备笔记本电脑"},{"id":"tcf06","name":"组织行为学","type":"core","credits":"2/32","sessions":[{"dates":["2026-11-18","2026-11-25","2026-12-02","2026-12-09","2026-12-16","2026-12-23","2026-12-30","2027-01-06"],"ts":"13:30","te":"17:00"}],"teacher":"杨朦晰","room":"玉泉路514"},{"id":"tcf07","name":"管理信息系统","type":"core","credits":"2/32","sessions":[{"dates":["2026-09-10","2026-09-17","2026-09-24","2026-10-08","2026-10-15","2026-10-22","2026-10-29","2026-11-05"],"ts":"08:30","te":"12:00"}],"teacher":"张玲玲","room":"玉泉路304"},{"id":"tcf09","name":"管理经济学","type":"core","credits":"2/32","sessions":[{"dates":["2026-11-19","2026-11-26","2026-12-03","2026-12-10","2026-12-17","2026-12-24","2026-12-31","2027-01-07"],"ts":"13:30","te":"17:00"}],"teacher":"田开兰","room":"中关村N306"},{"id":"tcf10","name":"战略管理","type":"core","credits":"2/32","sessions":[{"dates":["2026-09-11","2026-09-18","2026-10-09","2026-10-16","2026-10-23","2026-10-30","2026-11-06","2026-11-13"],"ts":"13:30","te":"17:00"}],"teacher":"徐艳梅","room":"玉泉路404"},{"id":"tcf18","name":"新时代中国特色社会主义理论与实践","type":"req","credits":"2/36","sessions":[],"note":"时间按马克思主义学院安排，可选修于第一学年秋/春","selectable":true},{"id":"tcf19","name":"自然辩证法概论","type":"req","credits":"1/36","sessions":[],"note":"时间按马克思主义学院安排，可选修于第一学年秋/春","selectable":true}],"spring":[{"id":"tcs01","name":"商务英语B","type":"core","credits":"2/32","sessions":[{"dates":["2027-03-09","2027-03-16","2027-03-23","2027-03-30","2027-04-06","2027-04-13","2027-04-20","2027-04-27"],"ts":"08:30","te":"12:00"}],"teacher":"李兰欣","room":"玉泉路404"},{"id":"tcs02","name":"公司理财","type":"core","credits":"2/32","sessions":[{"dates":["2027-03-09","2027-03-16","2027-03-23","2027-03-30","2027-04-06","2027-04-13","2027-04-20","2027-04-27"],"ts":"13:30","te":"17:00"}],"teacher":"李兰欣","room":"玉泉路404"},{"id":"tcs03","name":"运营管理","type":"core","credits":"2/32","sessions":[{"dates":["2027-03-11","2027-03-18","2027-03-25","2027-04-01","2027-04-08","2027-04-15","2027-04-22","2027-04-29"],"ts":"08:30","te":"12:00"}],"teacher":"龚其国","room":"玉泉路404"},{"id":"tcs20","name":"新时代中国特色社会主义理论与实践","type":"req","credits":"2/36","sessions":[],"note":"时间按马克思主义学院安排，可选修于第一学年秋/春","selectable":true},{"id":"tcs21","name":"自然辩证法概论","type":"req","credits":"1/36","sessions":[],"note":"时间按马克思主义学院安排，可选修于第一学年秋/春","selectable":true},{"id":"tcs14","name":"学术道德与学术写作规范","type":"req","credits":"1/20","sessions":[],"teacher":"慕课","note":"在线课程 3/26-5/21"}]}];
+/* __COUNTDOWN_DATA_END__ */
+
+(function(){
+  var START_ISO = "2026-09-01";
+  var DEFAULT_GRAD_ISO = "2028-06-30";
+  var CLASS_STORE_KEY = "mba-countdown-class";
+  var GRAD_STORE_KEY = "mba-grad-date";
+  var MODE_STORE_KEY = "mba-countdown-mode";
+  var WDS = ["日","一","二","三","四","五","六"];
+
+  var bootRealMs = Date.now();
+  var bootAnchorMs = parseAnchorNow();
+
+  var appState = {
+    classId: resolveInitialClassId(),
+    gradIso: resolveGradIso(),
+    semTab: "fall",
+    primaryMode: lsGet(MODE_STORE_KEY) === "days" ? "days" : "blocks",
+    selectedDate: null,
+    drawerOpen: false
+  };
+  var currentMetrics = null;
+
+  function lsGet(k){ try{ return localStorage.getItem(k) || ""; }catch(e){ return ""; } }
+  function lsSet(k,v){ try{ localStorage.setItem(k, v); }catch(e){} }
+  function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+
+  function parseAnchorNow(){
+    if(window.__MBA_NOW__){
+      var d0 = new Date(window.__MBA_NOW__);
+      if(!isNaN(d0.getTime())) return d0.getTime();
+    }
+    try{
+      var q = new URLSearchParams(location.search).get("now");
+      if(q){
+        var m = q.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2}))?)?$/);
+        if(m){
+          return new Date(+m[1], +m[2]-1, +m[3], +(m[4]||9), +(m[5]||0), +(m[6]||0)).getTime();
+        }
+      }
+    }catch(e){}
+    return null;
+  }
+
+  function getNow(){
+    if(bootAnchorMs !== null){
+      return new Date(bootAnchorMs + Math.max(0, Date.now() - bootRealMs));
+    }
+    return new Date();
+  }
+
+  function validClassId(id){
+    return COUNTDOWN_CLASSES.some(function(c){ return c.id === id; });
+  }
+
+  function resolveInitialClassId(){
+    try{
+      var q = new URLSearchParams(location.search).get("class");
+      if(q && validClassId(q)) return q;
+    }catch(e){}
+    var saved = lsGet(CLASS_STORE_KEY);
+    if(saved && validClassId(saved)) return saved;
+    try{
+      var slotsRaw = lsGet("mba-local-slots");
+      if(slotsRaw){
+        var st = JSON.parse(slotsRaw);
+        var active = (st.slots || []).find(function(s){ return s.id === st.activeId; }) || (st.slots || [])[0];
+        if(active && active.data && validClassId(active.data.classId)) return active.data.classId;
+      }
+    }catch(e){}
+    try{
+      var cm = document.cookie.match(/(?:^|; )mba_draft=([^;]*)/);
+      if(cm){
+        var draft = JSON.parse(decodeURIComponent(cm[1]));
+        if(draft && validClassId(draft.classId)) return draft.classId;
+      }
+    }catch(e){}
+    return COUNTDOWN_CLASSES[0] ? COUNTDOWN_CLASSES[0].id : "quanji";
+  }
+
+  function resolveGradIso(){
+    var saved = lsGet(GRAD_STORE_KEY);
+    return /^\d{4}-\d{2}-\d{2}$/.test(saved) ? saved : DEFAULT_GRAD_ISO;
+  }
+
+  function fmtDate(d){
+    return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+  }
+  function parseLocalDateTime(iso, hhmm){
+    var p = iso.split("-").map(Number);
+    var t = (hhmm || "00:00").split(":").map(Number);
+    return new Date(p[0], p[1]-1, p[2], t[0]||0, t[1]||0, 0, 0);
+  }
+  function dayDiff(isoA, isoB){
+    var a = isoA.split("-").map(Number), b = isoB.split("-").map(Number);
+    return Math.round((Date.UTC(b[0], b[1]-1, b[2]) - Date.UTC(a[0], a[1]-1, a[2])) / 86400000);
+  }
+  function shortMD(iso){
+    var p = iso.split("-");
+    return Number(p[1]) + "月" + Number(p[2]) + "日";
+  }
+  function slashMD(iso){
+    var p = iso.split("-");
+    return Number(p[1]) + "/" + Number(p[2]);
+  }
+  function weekdayOf(iso){
+    var p = iso.split("-").map(Number);
+    return "周" + WDS[new Date(p[0], p[1]-1, p[2]).getDay()];
+  }
+  function pad2(n){ return String(Math.max(0, Math.floor(n))).padStart(2,"0"); }
+  function escHtml(s){
+    return String(s).replace(/[&<>"']/g, function(ch){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];
+    });
+  }
+
+  function collectSemDays(courses, semKey, nowMs){
+    var dayMap = {};
+    var totalSessions = 0;
+    var doneSessions = 0;
+    var courseStats = courses.map(function(c){
+      var cTotal = 0, cDone = 0;
+      (c.sessions || []).forEach(function(s){
+        (s.dates || []).forEach(function(iso){
+          cTotal++;
+          totalSessions++;
+          var startMs = parseLocalDateTime(iso, s.ts).getTime();
+          var endMs = parseLocalDateTime(iso, s.te).getTime();
+          var isDone = nowMs > endMs;
+          var isActive = nowMs >= startMs && nowMs <= endMs;
+          if(isDone){ cDone++; doneSessions++; }
+          if(!dayMap[iso]) dayMap[iso] = [];
+          dayMap[iso].push({
+            courseId: c.id,
+            name: c.name,
+            type: c.type,
+            credits: c.credits,
+            teacher: c.teacher || "",
+            room: c.room || "",
+            ts: s.ts,
+            te: s.te,
+            startMs: startMs,
+            endMs: endMs,
+            isDone: isDone,
+            isActive: isActive
+          });
+        });
+      });
+      return {
+        id: c.id, name: c.name, type: c.type, credits: c.credits,
+        teacher: c.teacher || "", room: c.room || "", note: c.note || "",
+        selectable: !!c.selectable, total: cTotal, done: cDone
+      };
+    });
+
+    var dates = Object.keys(dayMap).sort();
+    var days = dates.map(function(iso){
+      var items = dayMap[iso].sort(function(a,b){ return a.ts.localeCompare(b.ts); });
+      var allDone = items.every(function(x){ return x.isDone; });
+      var hasActive = items.some(function(x){ return x.isActive; });
+      return { date: iso, sem: semKey, items: items, done: allDone, active: hasActive };
+    });
+
+    var blocks = [];
+    days.forEach(function(day){
+      if(!blocks.length){
+        blocks.push({ sem: semKey, days: [day] });
+      }else{
+        var prev = blocks[blocks.length - 1].days[blocks[blocks.length - 1].days.length - 1].date;
+        if(dayDiff(prev, day.date) <= 2){
+          blocks[blocks.length - 1].days.push(day);
+        }else{
+          blocks.push({ sem: semKey, days: [day] });
+        }
+      }
+    });
+    blocks.forEach(function(b, idx){
+      b.index = idx + 1;
+      b.done = b.days.every(function(d){ return d.done; });
+      b.active = b.days.some(function(d){ return d.active; });
+      b.startDate = b.days[0].date;
+      b.endDate = b.days[b.days.length - 1].date;
+    });
+
+    return {
+      days: days,
+      blocks: blocks,
+      courseStats: courseStats,
+      totalSessions: totalSessions,
+      doneSessions: doneSessions
+    };
+  }
+
+  function computeClassMetrics(cls, now, gradIso){
+    var nowMs = now.getTime();
+    var todayIso = fmtDate(now);
+    var fall = collectSemDays(cls.fall || [], "fall", nowMs);
+    var spring = collectSemDays(cls.spring || [], "spring", nowMs);
+
+    var allBlocks = fall.blocks.concat(spring.blocks);
+    var allDays = fall.days.concat(spring.days);
+
+    var totalBlocks = allBlocks.length;
+    var doneBlocks = allBlocks.filter(function(b){ return b.done; }).length;
+    var remBlocks = totalBlocks - doneBlocks;
+
+    var totalDays = allDays.length;
+    var doneDays = allDays.filter(function(d){ return d.done; }).length;
+    var remDays = totalDays - doneDays;
+
+    var fallRemBlocks = fall.blocks.filter(function(b){ return !b.done; }).length;
+    var fallRemDays = fall.days.filter(function(d){ return !d.done; }).length;
+    var springRemBlocks = spring.blocks.filter(function(b){ return !b.done; }).length;
+    var springRemDays = spring.days.filter(function(d){ return !d.done; }).length;
+
+    var totalSessions = fall.totalSessions + spring.totalSessions;
+    var doneSessions = fall.doneSessions + spring.doneSessions;
+
+    var nextDay = null;
+    var activeItem = null;
+    var todayDay = allDays.find(function(d){ return d.date === todayIso; }) || null;
+    if(todayDay){
+      activeItem = todayDay.items.find(function(x){ return x.isActive; }) || null;
+    }
+    var upcomingDay = allDays.find(function(d){ return !d.done; }) || null;
+    var nextFutureDay = allDays.find(function(d){ return d.date > todayIso; }) || null;
+
+    var stateType = "UPCOMING";
+    var targetMs = null;
+    var ticketDay = upcomingDay;
+
+    if(activeItem){
+      stateType = "IN_CLASS";
+      targetMs = activeItem.endMs;
+      ticketDay = todayDay;
+    }else if(todayDay && !todayDay.done){
+      var nextTodayItem = todayDay.items.find(function(x){ return x.startMs > nowMs; });
+      if(nextTodayItem){
+        stateType = "TODAY_UPCOMING";
+        targetMs = nextTodayItem.startMs;
+        ticketDay = todayDay;
+      }
+    }
+
+    if(stateType === "UPCOMING"){
+      if(upcomingDay){
+        nextDay = upcomingDay;
+        targetMs = upcomingDay.items[0].startMs;
+        ticketDay = upcomingDay;
+      }else if(nowMs <= parseLocalDateTime(gradIso, "23:59").getTime()){
+        stateType = "COURSES_DONE";
+        targetMs = parseLocalDateTime(gradIso, "09:00").getTime();
+      }else{
+        stateType = "GRADUATED";
+      }
+    }
+
+    var ticketBlock = null;
+    if(ticketDay){
+      ticketBlock = allBlocks.find(function(b){
+        return b.days.some(function(d){ return d.date === ticketDay.date; });
+      }) || null;
+    }
+
+    var fallLastDate = fall.days.length ? fall.days[fall.days.length - 1].date : "2027-01-15";
+    var springLastDate = spring.days.length ? spring.days[spring.days.length - 1].date : "2027-07-15";
+    var inWinterBreak = fall.days.length > 0 && spring.days.length > 0 && todayIso > fallLastDate && todayIso < spring.days[0].date;
+
+    var startMs = parseLocalDateTime(START_ISO, "00:00").getTime();
+    var gradEndMs = parseLocalDateTime(gradIso, "23:59").getTime();
+    var gradDays = dayDiff(todayIso, gradIso);
+    var schoolPct = Math.max(0, Math.min(100, (nowMs - startMs) / Math.max(1, gradEndMs - startMs) * 100));
+    var meetingPct = totalDays ? (doneDays / totalDays * 100) : 0;
+    var sessionPct = totalSessions ? (doneSessions / totalSessions * 100) : 0;
+
+    return {
+      cls: cls,
+      todayIso: todayIso,
+      fall: fall,
+      spring: spring,
+      allBlocks: allBlocks,
+      allDays: allDays,
+      totalBlocks: totalBlocks,
+      doneBlocks: doneBlocks,
+      remBlocks: remBlocks,
+      totalDays: totalDays,
+      doneDays: doneDays,
+      remDays: remDays,
+      fallRemBlocks: fallRemBlocks,
+      fallRemDays: fallRemDays,
+      springRemBlocks: springRemBlocks,
+      springRemDays: springRemDays,
+      totalSessions: totalSessions,
+      doneSessions: doneSessions,
+      sessionPct: sessionPct,
+      meetingPct: meetingPct,
+      schoolPct: schoolPct,
+      stateType: stateType,
+      activeItem: activeItem,
+      ticketDay: ticketDay,
+      ticketBlock: ticketBlock,
+      nextFutureDay: nextFutureDay,
+      targetMs: targetMs,
+      inWinterBreak: inWinterBreak,
+      fallLastDate: fallLastDate,
+      springLastDate: springLastDate,
+      gradIso: gradIso,
+      gradDays: gradDays
+    };
+  }
+
+  function renderClassPills(){
+    var wrap = document.getElementById("classPills");
+    wrap.innerHTML = COUNTDOWN_CLASSES.map(function(c){
+      var on = c.id === appState.classId;
+      return '<button type="button" class="cpill' + (on ? ' on' : '') + '" role="tab" aria-selected="' + on + '" data-cid="' + c.id + '">' + escHtml(c.short) + '</button>';
+    }).join("");
+    wrap.querySelectorAll(".cpill").forEach(function(btn){
+      btn.onclick = function(){
+        var cid = btn.getAttribute("data-cid");
+        if(cid === appState.classId) return;
+        appState.classId = cid;
+        appState.selectedDate = null;
+        appState.drawerOpen = false;
+        lsSet(CLASS_STORE_KEY, cid);
+        try{
+          var u = new URL(location.href);
+          u.searchParams.set("class", cid);
+          history.replaceState(null, "", u.toString());
+        }catch(e){}
+        renderStatic();
+        renderTick();
+      };
+    });
+  }
+
+  function renderMatrix(m){
+    var nextHighlightIso = m.ticketDay ? m.ticketDay.date : null;
+    if(!appState.selectedDate || !m.allDays.some(function(d){ return d.date === appState.selectedDate; })){
+      appState.selectedDate = nextHighlightIso || (m.allDays.length ? m.allDays[m.allDays.length - 1].date : null);
+    }
+
+    function buildSemSection(label, semObj){
+      var doneB = semObj.blocks.filter(function(b){ return b.done; }).length;
+      var blocksHtml = semObj.blocks.map(function(b){
+        var bCls = "mblock" + (b.done ? " done" : (b.active ? " current" : ""));
+        var daysHtml = b.days.map(function(d){
+          var st = "upcoming";
+          if(d.done) st = "done";
+          else if(d.date === m.todayIso) st = "today";
+          else if(d.date === nextHighlightIso) st = "next";
+          var sel = d.date === appState.selectedDate ? " sel" : "";
+          var dayNum = Number(d.date.slice(8,10));
+          return '<button type="button" class="mday ' + st + sel + '" data-date="' + d.date + '" aria-label="' + d.date + ' ' + weekdayOf(d.date) + '">' + dayNum + '</button>';
+        }).join("");
+        return '<div class="' + bCls + '">' + daysHtml + '</div>';
+      }).join("");
+      return '<div>' +
+        '<div class="matrix-sem-head"><span>' + label + '</span><em>' + doneB + ' / ' + semObj.blocks.length + ' ' + escHtml(m.cls.unit) + ' · ' + semObj.days.length + ' 天</em></div>' +
+        '<div class="matrix-blocks">' + blocksHtml + '</div>' +
+        '</div>';
+    }
+
+    var mw = document.getElementById("matrixWrap");
+    mw.innerHTML = buildSemSection("2026 秋季", m.fall) + buildSemSection("2027 春夏", m.spring);
+    mw.querySelectorAll(".mday").forEach(function(btn){
+      btn.onclick = function(){
+        appState.selectedDate = btn.getAttribute("data-date");
+        renderMatrix(m);
+        renderDayDetail(m);
+      };
+    });
+    renderDayDetail(m);
+  }
+
+  function renderDayDetail(m){
+    var el = document.getElementById("dayDetail");
+    var day = m.allDays.find(function(d){ return d.date === appState.selectedDate; });
+    if(!day){ el.hidden = true; return; }
+    el.hidden = false;
+
+    var block = m.allBlocks.find(function(b){ return b.days.some(function(x){ return x.date === day.date; }); });
+    var tagCls = "upcoming", tagText = "待见面";
+    if(day.done){ tagCls = "done"; tagText = "已同行"; }
+    else if(day.date === m.todayIso){ tagCls = "today"; tagText = "今天有课"; }
+    else if(m.ticketDay && day.date === m.ticketDay.date){ tagCls = "next"; tagText = "下次见"; }
+
+    var semTitle = day.sem === "fall" ? "2026 秋" : "2027 春夏";
+    var roundLabel = block ? (semTitle + " 第" + block.index + "轮") : semTitle;
+    var chips = day.items.map(function(it){
+      var meta = [it.room, it.teacher].filter(Boolean).join(" · ");
+      return '<div class="dd-chip"><time>' + escHtml(it.ts) + '–' + escHtml(it.te) + '</time><b>' + escHtml(it.name) + '</b>' + (meta ? '<span>' + escHtml(meta) + '</span>' : '') + '</div>';
+    }).join("");
+
+    el.innerHTML =
+      '<div class="dd-head">' +
+        '<div class="dd-title">' + escHtml(day.date) + ' ' + weekdayOf(day.date) + ' · ' + escHtml(roundLabel) + '</div>' +
+        '<span class="dd-tag ' + tagCls + '">' + tagText + '</span>' +
+      '</div>' +
+      '<div class="dd-list">' + chips + '</div>';
+  }
+
+  function renderCourseList(m){
+    var semObj = appState.semTab === "fall" ? m.fall : m.spring;
+    var sorted = semObj.courseStats.slice().sort(function(a, b){
+      var rank = function(c){
+        if(!c.total) return 4;
+        if(c.done > 0 && c.done < c.total) return 0;
+        if(c.done === 0) return 1;
+        return 2;
+      };
+      return rank(a) - rank(b);
+    });
+    var listEl = document.getElementById("courseList");
+    listEl.innerHTML = sorted.map(function(c){
+      var pct = c.total ? Math.round(c.done / c.total * 100) : 0;
+      var fillCls = c.total && c.done === c.total ? "bar-fill teal" : "bar-fill";
+      var stCls = "wait", stText = "0/" + c.total;
+      if(!c.total){
+        stCls = "wait";
+        stText = (c.note && c.note.indexOf("在线") >= 0) ? "线上慕课" : "院系排期";
+      }else if(c.done === c.total){
+        stCls = "done"; stText = "已结课";
+      }else if(c.done > 0){
+        stCls = "run"; stText = c.done + "/" + c.total + " 节";
+      }else{
+        stText = "0/" + c.total + " 节";
+      }
+      var subBits = [];
+      if(c.teacher) subBits.push(c.teacher);
+      if(c.room) subBits.push(c.room);
+      if(c.note && !c.total) subBits.push(c.note);
+      return '<div class="crow">' +
+        '<div class="crow-name"><b>' + escHtml(c.name) + '</b><span>' + escHtml(subBits.join(" · ") || "必修课程") + '</span></div>' +
+        '<div class="bar-track"><div class="' + fillCls + '" style="width:' + pct + '%"></div></div>' +
+        '<div class="crow-st ' + stCls + '">' + stText + '</div>' +
+      '</div>';
+    }).join("");
+  }
+
+  function renderGraduation(m){
+    document.getElementById("gradDays").textContent = m.gradDays > 0 ? String(m.gradDays) : "0";
+    var months = (Math.max(0, m.gradDays) / 30.4375).toFixed(1);
+    var weeks = Math.floor(Math.max(0, m.gradDays) / 7);
+    document.getElementById("gradSub").textContent = m.gradDays > 0
+      ? ("约 " + months + " 个月 · " + weeks + " 周")
+      : ("已毕业第 " + Math.abs(m.gradDays) + " 天");
+
+    document.getElementById("gradSpanLabel").textContent = "2026.09 → " + m.gradIso.slice(0,7).replace("-",".");
+    document.getElementById("tlFill").style.width = m.schoolPct.toFixed(1) + "%";
+
+    var nodes = [
+      { label: "入学报到", iso: START_ISO },
+      { label: "秋季结课", iso: m.fallLastDate },
+      { label: "研一收官", iso: m.springLastDate },
+      { label: "论文开题", iso: "2027-11-15" },
+      { label: "毕业典礼", iso: m.gradIso }
+    ];
+    var foundNext = false;
+    document.getElementById("tlNodes").innerHTML = nodes.map(function(n){
+      var passed = m.todayIso >= n.iso;
+      var cls = passed ? "passed" : (!foundNext ? (foundNext = true, "next") : "");
+      return '<div class="tl-node ' + cls + '"><i></i>' + escHtml(n.label) + '<span>' + n.iso.slice(0,7).replace("-",".") + '</span></div>';
+    }).join("");
+
+    document.getElementById("contrastPct").textContent = m.schoolPct.toFixed(1) + "%  vs  " + m.meetingPct.toFixed(1) + "%";
+    document.getElementById("contrastDesc").textContent = "同窗必修课已走过 " + m.doneDays + " / " + m.totalDays + " 个上课日";
+    document.getElementById("lastClassDate").textContent = m.springLastDate;
+    var remToLast = dayDiff(m.todayIso, m.springLastDate);
+    document.getElementById("lastClassRem").textContent = remToLast > 0 ? ("距那天还有 " + remToLast + " 天") : (remToLast === 0 ? "就是今天" : "已结束");
+
+    var isDefault = m.gradIso === DEFAULT_GRAD_ISO;
+    document.getElementById("gradTargetText").textContent = isDefault
+      ? "默认按国科大 MBA 两年学制（2028-06-30）测算"
+      : ("当前按自定义毕业日（" + m.gradIso + "）测算");
+    document.getElementById("gradInput").value = m.gradIso;
+  }
+
+  function renderTicketStatic(m){
+    var card = document.getElementById("ticketCard");
+    var statusEl = document.getElementById("tkStatusText");
+    var capEl = document.getElementById("tkCaption");
+    var dateEl = document.getElementById("tkDate");
+    var spanEl = document.getElementById("tkSpan");
+    var coursesEl = document.getElementById("tkCourses");
+    var drawerBtn = document.getElementById("tkDrawerBtn");
+    var drawerEl = document.getElementById("tkDrawer");
+
+    card.classList.toggle("in-class", m.stateType === "IN_CLASS");
+    document.getElementById("tkScheduleLink").href = "/schedule?class=" + encodeURIComponent(m.cls.id);
+
+    if(m.stateType === "IN_CLASS" && m.ticketDay){
+      statusEl.textContent = "正在教室同行中";
+      capEl.textContent = "当前课程：" + m.activeItem.name + "（" + m.activeItem.ts + "–" + m.activeItem.te + "）";
+      dateEl.textContent = "今天 · " + shortMD(m.ticketDay.date) + " " + weekdayOf(m.ticketDay.date);
+    }else if(m.stateType === "TODAY_UPCOMING" && m.ticketDay){
+      statusEl.textContent = "今天即将见面";
+      capEl.textContent = "距今日开课还剩";
+      dateEl.textContent = "今天 · " + shortMD(m.ticketDay.date) + " " + weekdayOf(m.ticketDay.date);
+    }else if(m.stateType === "UPCOMING" && m.ticketDay){
+      statusEl.textContent = m.inWinterBreak ? "寒假休整 · 春季重逢" : "距下次全班相聚";
+      var dDiff = dayDiff(m.todayIso, m.ticketDay.date);
+      capEl.textContent = dDiff === 1 ? "明天见 · 准备出发" : (m.ticketDay.items[0].ts + " 开课");
+      dateEl.textContent = shortMD(m.ticketDay.date) + " · " + weekdayOf(m.ticketDay.date);
+    }else if(m.stateType === "COURSES_DONE"){
+      statusEl.textContent = "研一必修已收官";
+      capEl.textContent = "专心推进论文开题与学位答辩";
+      dateEl.textContent = "目标毕业日 · " + m.gradIso;
+    }else{
+      statusEl.textContent = "毕业快乐";
+      capEl.textContent = "聚是一团火，散是满天星";
+      dateEl.textContent = "毕业日 · " + m.gradIso;
+    }
+
+    if(m.ticketBlock && m.ticketBlock.days.length > 1 && m.ticketDay){
+      spanEl.hidden = false;
+      spanEl.textContent = "连见 " + m.ticketBlock.days.length + " 天 · " + slashMD(m.ticketBlock.startDate) + "–" + slashMD(m.ticketBlock.endDate);
+    }else{
+      spanEl.hidden = true;
+    }
+
+    if(m.ticketDay){
+      coursesEl.innerHTML = m.ticketDay.items.map(function(it){
+        var where = [it.room, it.teacher].filter(Boolean).join(" · ") || "教室待定";
+        return '<div class="tk-course">' +
+          '<div class="tk-course-top"><time>' + escHtml(it.ts) + '–' + escHtml(it.te) + '</time><span>' + escHtml(where) + '</span></div>' +
+          '<b>' + escHtml(it.name) + '</b>' +
+        '</div>';
+      }).join("");
+    }else{
+      coursesEl.innerHTML = '<div class="tk-course"><div class="tk-course-top"><time>阶段里程碑</time><span>论文与答辩</span></div><b>全班必修课已全部同行完毕</b></div>';
+    }
+
+    if(m.ticketBlock && m.ticketBlock.days.length > 1){
+      drawerBtn.hidden = false;
+      drawerBtn.textContent = appState.drawerOpen ? "收起本轮日程" : ("展开本轮 " + m.ticketBlock.days.length + " 天日程");
+      drawerEl.hidden = !appState.drawerOpen;
+      drawerEl.innerHTML = m.ticketBlock.days.map(function(d){
+        var names = d.items.map(function(x){ return x.ts + " " + x.name; }).join(" / ");
+        return '<div class="tk-drawer-day"><b>' + slashMD(d.date) + ' ' + weekdayOf(d.date) + '</b><span>' + escHtml(names) + '</span></div>';
+      }).join("");
+    }else{
+      drawerBtn.hidden = true;
+      drawerEl.hidden = true;
+    }
+  }
+
+  function renderStatic(){
+    var cls = COUNTDOWN_CLASSES.find(function(c){ return c.id === appState.classId; }) || COUNTDOWN_CLASSES[0];
+    if(!cls) return;
+    var now = getNow();
+    var m = computeClassMetrics(cls, now, appState.gradIso);
+    currentMetrics = m;
+
+    renderClassPills();
+    document.getElementById("clsNameBadge").textContent = "2026级 · " + cls.full;
+    document.getElementById("clsRhythmBadge").textContent = cls.rhythm;
+
+    var toggleBtn = document.getElementById("modeToggle");
+    if(appState.primaryMode === "blocks"){
+      toggleBtn.textContent = "切换为按天数";
+      document.getElementById("primaryNum").textContent = String(m.remBlocks);
+      document.getElementById("primaryUnit").textContent = cls.unit;
+      document.getElementById("secondaryStat").innerHTML = "共 <b>" + m.remDays + "</b> 个同窗上课日";
+    }else{
+      toggleBtn.textContent = "切换为按轮次";
+      document.getElementById("primaryNum").textContent = String(m.remDays);
+      document.getElementById("primaryUnit").textContent = "个上课日";
+      document.getElementById("secondaryStat").innerHTML = "含 <b>" + m.remBlocks + "</b> " + escHtml(cls.unit);
+    }
+
+    document.getElementById("reunionKicker").textContent = m.remDays > 0 ? "你与你的同学还能见" : "研一全班必修相聚";
+    document.getElementById("statDone").innerHTML = m.doneBlocks + " <small>" + escHtml(cls.unit) + " · " + m.doneDays + "天</small>";
+    document.getElementById("statFallRem").innerHTML = m.fallRemBlocks + " <small>" + escHtml(cls.unit) + " · " + m.fallRemDays + "天</small>";
+    document.getElementById("statSpringRem").innerHTML = m.springRemBlocks + " <small>" + escHtml(cls.unit) + " · " + m.springRemDays + "天</small>";
+
+    renderMatrix(m);
+    renderTicketStatic(m);
+
+    // Coursework progress
+    var fallPct = m.fall.totalSessions ? (m.fall.doneSessions / m.fall.totalSessions * 100) : 0;
+    var springPct = m.spring.totalSessions ? (m.spring.doneSessions / m.spring.totalSessions * 100) : 0;
+    document.getElementById("progTotalBadge").textContent = "两学期必修";
+    document.getElementById("progPct").textContent = m.sessionPct.toFixed(1) + "%";
+    document.getElementById("progSessions").textContent = m.doneSessions + " / " + m.totalSessions + " 节已修";
+    document.getElementById("progBar").style.width = m.sessionPct.toFixed(1) + "%";
+
+    document.getElementById("fallBarLabel").textContent = fallPct.toFixed(0) + "% (" + m.fall.doneSessions + "/" + m.fall.totalSessions + ")";
+    document.getElementById("fallBar").style.width = fallPct.toFixed(1) + "%";
+    document.getElementById("springBarLabel").textContent = springPct.toFixed(0) + "% (" + m.spring.doneSessions + "/" + m.spring.totalSessions + ")";
+    document.getElementById("springBar").style.width = springPct.toFixed(1) + "%";
+
+    document.getElementById("tabFall").classList.toggle("on", appState.semTab === "fall");
+    document.getElementById("tabSpring").classList.toggle("on", appState.semTab === "spring");
+    renderCourseList(m);
+    renderGraduation(m);
+  }
+
+  function renderTick(){
+    var now = getNow();
+    var todayIso = fmtDate(now);
+    document.getElementById("liveClock").textContent =
+      todayIso.replace(/-/g,".") + " " + weekdayOf(todayIso) + " · " +
+      pad2(now.getHours()) + ":" + pad2(now.getMinutes()) + ":" + pad2(now.getSeconds());
+
+    if(!currentMetrics || currentMetrics.todayIso !== todayIso){
+      renderStatic();
+    }
+    var m = currentMetrics;
+    if(!m) return;
+
+    var nowMs = now.getTime();
+    if(m.targetMs && nowMs > m.targetMs){
+      renderStatic();
+      m = currentMetrics;
+    }
+
+    var tkClock = document.getElementById("tkClock");
+    if(m.stateType === "IN_CLASS"){
+      var diff = Math.max(0, m.targetMs - nowMs);
+      var mins = Math.floor(diff / 60000);
+      var secs = Math.floor((diff % 60000) / 1000);
+      tkClock.innerHTML = pad2(mins) + "<small>分</small>" + pad2(secs) + "<small>秒后下课</small>";
+    }else if(m.stateType === "TODAY_UPCOMING" || m.stateType === "UPCOMING" || m.stateType === "COURSES_DONE"){
+      var diff2 = Math.max(0, m.targetMs - nowMs);
+      var d = Math.floor(diff2 / 86400000);
+      var h = Math.floor((diff2 % 86400000) / 3600000);
+      var mn = Math.floor((diff2 % 3600000) / 60000);
+      var sc = Math.floor((diff2 % 60000) / 1000);
+      if(d > 0){
+        tkClock.innerHTML = d + "<small>天</small> " + pad2(h) + ":" + pad2(mn) + ":" + pad2(sc);
+      }else{
+        tkClock.innerHTML = pad2(h) + ":" + pad2(mn) + ":" + pad2(sc);
+      }
+    }else{
+      tkClock.innerHTML = "第 " + Math.max(1, Math.abs(m.gradDays)) + "<small>天</small>";
+    }
+  }
+
+  // Event bindings
+  document.getElementById("modeToggle").onclick = function(){
+    appState.primaryMode = appState.primaryMode === "blocks" ? "days" : "blocks";
+    lsSet(MODE_STORE_KEY, appState.primaryMode);
+    renderStatic();
+  };
+
+  document.getElementById("tabFall").onclick = function(){
+    appState.semTab = "fall";
+    renderStatic();
+  };
+  document.getElementById("tabSpring").onclick = function(){
+    appState.semTab = "spring";
+    renderStatic();
+  };
+
+  document.getElementById("tkDrawerBtn").onclick = function(){
+    appState.drawerOpen = !appState.drawerOpen;
+    if(currentMetrics) renderTicketStatic(currentMetrics);
+  };
+
+  document.getElementById("gradEditBtn").onclick = function(){
+    var ed = document.getElementById("gradEditor");
+    ed.hidden = !ed.hidden;
+  };
+  document.getElementById("gradSaveBtn").onclick = function(){
+    var val = document.getElementById("gradInput").value;
+    if(/^\d{4}-\d{2}-\d{2}$/.test(val)){
+      appState.gradIso = val;
+      lsSet(GRAD_STORE_KEY, val);
+      document.getElementById("gradEditor").hidden = true;
+      renderStatic();
+    }
+  };
+  document.getElementById("gradResetBtn").onclick = function(){
+    appState.gradIso = DEFAULT_GRAD_ISO;
+    lsDel(GRAD_STORE_KEY);
+    document.getElementById("gradEditor").hidden = true;
+    renderStatic();
+  };
+
+  document.getElementById("copyBtn").onclick = function(){
+    if(!currentMetrics) return;
+    var m = currentMetrics;
+    var nextLine = m.ticketDay
+      ? (shortMD(m.ticketDay.date) + "（" + weekdayOf(m.ticketDay.date) + "）" + m.ticketDay.items[0].ts + " " + m.ticketDay.items[0].name + (m.ticketDay.items[0].room ? " @ " + m.ticketDay.items[0].room : ""))
+      : "研一全班必修已收官";
+    var shareUrl = location.origin + "/countdown?class=" + encodeURIComponent(m.cls.id);
+    var txt = [
+      "【国科大26级MBA · " + m.cls.full + "】(" + m.todayIso + ")",
+      "必修进度：" + m.sessionPct.toFixed(1) + "%（" + m.doneSessions + "/" + m.totalSessions + " 节）",
+      "还能见同学：" + m.remBlocks + " " + m.cls.unit + " · " + m.remDays + " 个上课日",
+      "下次见面：" + nextLine,
+      "距毕业（" + m.gradIso + "）：" + Math.max(0, m.gradDays) + " 天",
+      "直达：" + shareUrl
+    ].join("\n");
+    var btn = document.getElementById("copyBtn");
+    var done = function(){
+      btn.classList.add("ok");
+      btn.textContent = "已复制战报";
+      setTimeout(function(){ btn.classList.remove("ok"); btn.textContent = "复制本班战报"; }, 1800);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done).catch(function(){ done(); });
+    }else{
+      var ta = document.createElement("textarea");
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); }catch(e){}
+      document.body.removeChild(ta);
+      done();
+    }
+  };
+
+  window.__MBA_COUNTDOWN__ = {
+    computeClassMetrics: computeClassMetrics,
+    getState: function(){ return appState; },
+    getMetrics: function(){ return currentMetrics; }
+  };
+
+  renderStatic();
+  renderTick();
+  setInterval(renderTick, 1000);
+})();
+</script>
+</body>
+</html>
