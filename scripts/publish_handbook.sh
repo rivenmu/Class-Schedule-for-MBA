@@ -14,5 +14,6 @@ if [ ! -f "$PDF" ]; then echo "找不到手册 PDF（页面「导出 PDF」会 4
 ssh "$HOST" "mkdir -p $DIR"
 scp "$SRC" "$HOST:$DIR/.index.html.tmp"
 scp "$PDF" "$HOST:$DIR/.handbook.pdf.tmp"
-ssh "$HOST" "mv $DIR/.index.html.tmp $DIR/index.html && mv $DIR/.handbook.pdf.tmp '$DIR/$(basename "$PDF")'"
+# 源文件在 SMB 挂载上都是 700，scp 会原样带过去，nginx 读不到就是 403，落地后统一 644。
+ssh "$HOST" "mv $DIR/.index.html.tmp $DIR/index.html && mv $DIR/.handbook.pdf.tmp '$DIR/$(basename "$PDF")' && chmod 644 $DIR/index.html '$DIR/$(basename "$PDF")'"
 echo "手册已发布: https://mba.rivenmu.cn:20001/accounting_study/handbook/ （含 $(basename "$PDF")）"
