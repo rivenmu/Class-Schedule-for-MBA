@@ -49,24 +49,13 @@
 - 云同步：课表与学习页共用 `localStorage` 的 `mba-id-token` / `mba-refresh-token`（新标签页、关浏览器都保持登录）；续期用公开的 `/api/auth/config` 取 issuer/clientId，再调 Logto `/token`，401 时先续期重试一次；不自己做 OIDC 跳转。
 - 登录会话：课表页 scope 含 `offline_access`，回调校验 `state`；打开页面若无令牌但本机登录过，`prompt=none` 静默登回；登出结束 Logto 会话，避免被静默登回。Logto 应用须开 `alwaysIssueRefreshToken`。
 - API（`api/`，Express）：先验 Logto ID Token，再校验 `organizations` 含 UCAS（`LOGTO_ORG_ID`），否则 403；`schemes`、`prefs`、`study` 都走同一道校验。`/api/prefs` 存登录后的跨设备偏好（目前只有 `{classId}`，4KB 上限、整份覆盖）。JWKS 用 Logto 的 `<issuer>/jwks`（`jwks_uri`），不要拼 `/.well-known/jwks.json`（Logto 是 404，会导致所有带 token 的接口 401）。
-- 数据库：`mba` 库，`db/001-schemes.sql`、`db/002-study.sql`、`db/003-prefs.sql`，复用 `iqair_db` 实例。**加表要手动执行对应 sql**（生产与 dev 各跑一次）。
+- 数据库：`mba` 库，`db/001-schemes.sql`、`db/002-study.sql`、`db/003-prefs.sql`，复用 `iqair_db` 实例。**加表要手动执行对应 sql**（上线时在生产执行）。
 - 手册：源文件在 `../会计期末考试资料/开卷考试极速快查手册.html`，用 `scripts/publish_handbook.sh` 原子发布。
 
-## 开发环境（ubuntu-dev · 2026-11-23）
-- 开发/测试在 **`10.0.0.4`**（`ubuntu-dev`），生产仍在 `10.0.0.2`；两边同代码、独立容器与库。
-  - 课表：`http://10.0.0.4:7899/MBA-Schedule.html`；学习区首页 `http://10.0.0.4:7899/`；接口健康 `http://10.0.0.4:7899/api/health`。
-  - 容器：`dev-mba-web`（nginx，对外 7899）、`dev-mba-api`（Express，内网 3000，不发布端口）。
-  - 库：`dev-iqair-db` 实例的 `mba` 库，用户 `mba_user`（与生产同一个库名，不同实例）。dev 库是**空结构、没有业务数据**；表来自 `db/001-schemes.sql` + `db/002-study.sql`（已于 2026-11-23 应用），**以后加表要手动重跑这两个文件**，没有自动迁移。
-- **远端操作**：`ssh rivenmu@10.0.0.4`；四个协作账号没有 root（只能 `sudo devctl`），重建 dev 栈由 rivenmu 执行。
-- **源码位置**：`/srv/local/dev/src/mba_class/mba_site`（Mac 推送，每 3 秒；同目录下 `web/` 是渲染产物，不是源码）。
-- **静态页要手动渲染**：源码里的占位符不能直接对外，改完源码必须跑一次
-  `bash /srv/local/dev/mba/render.sh`（把 `LOGTO_ISSUER`、`CLIENT_ID` 注入到 `/srv/local/dev/mba/web`）。
-  生产对应的是 `deploy.sh`，**dev 不要跑 `deploy.sh`**（它会 `git pull` 并改写服务器 `.env`）。
-- **dev 的 nginx 配置是单独的**：`/srv/local/dev/mba/nginx.conf`，用 `resolver 127.0.0.11` + 变量 `proxy_pass`，这样 api 容器重建换 IP 后不会 502。生产的 `nginx.conf` 仍是静态解析，两者不要互相覆盖。
-- **Logto**：应用 `k6js5d0fjavi80ivthb8y`，`redirectUri = 当前 origin + "/MBA-Schedule.html"`（不是 `/callback`）。dev 已登记 `http://10.0.0.4:7899/MBA-Schedule.html` 与 `/`，登出回调也已补。
-- **局域网 http 不是安全上下文**：`crypto.subtle` 为 `undefined`，页面内置纯 JS `sha256js()` 兜底算 PKCE；改登录逻辑时不要退回到只用 `crypto.subtle`，否则用 `http://10.0.0.4:7899` 打开会弹「登录需要 https 访问」。
-- 同步状态看 `http://10.0.0.4:8083/` 页脚「最后同步」；红了先查 Mac 上 `~/bin/dev-push-loop.sh`。
-- 跨系统拓扑以 [`../../platform/docs/开发环境_ubuntu-dev.md`](../../platform/docs/开发环境_ubuntu-dev.md) 为权威。
+## 开发环境（2026-12-03 更新）
+- `10.0.0.4` 上的 `dev-mba`（`dev-mba-web` / `dev-mba-api`）、`/srv/local/dev/mba/` 与 NAS 源码同步已于 2026-12-03 全部下线删除（见 [`../../platform/docs/开发环境_ubuntu-dev.md`](../../platform/docs/开发环境_ubuntu-dev.md)）。**严禁再往 `10.0.0.4` 推送/同步代码、渲染或尝试重启 `dev-mba`**。
+- **本机开发与验证**：直接在本机改源码并通过单文件打开或运行测试套件（`cd tests && npx playwright test`、`cd api && npm test`）验证；上线时推 `origin` 与 `server` 后在 `10.0.0.2` 执行 `bash deploy.sh`。
+- **局域网 HTTP 兼容要求（保留）**：局域网 `http://` 不是安全上下文，`crypto.subtle` 为 `undefined`，`MBA-Schedule.html` 内置纯 JS `sha256js()` 兜底算 PKCE；改登录逻辑时不要退回到只用 `crypto.subtle`。
 
 ## 部署
 - 站点结构：`/` 学习区首页（`home/index.html`）→ `/schedule` 课表、`/accounting_study` 会计练习、`/countdown` 同窗进度、`/reports` 报告（`/dialectics` 是报告条目，路由不动）；旧 `/study/` 301。各页共用冷白+亮蓝 token、自托管字体、logo 与同一套顶栏（`partials/site_shell.*`），规范见 `docs/design-system.md`。
