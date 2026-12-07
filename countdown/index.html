@@ -263,33 +263,12 @@ button{font-family:inherit;cursor:pointer}
 .bar-fill{height:100%;border-radius:var(--r-full);background:var(--primary);transition:width .3s ease}
 .bar-fill.teal{background:var(--success)}
 
-.sem-bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.sem-bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:0}
 .sem-box{background:var(--surface2);border-radius:var(--r-md);padding:10px 12px}
 .sem-box-top{display:flex;justify-content:space-between;font-size:12px;font-weight:600;margin-bottom:6px}
 .sem-box-top span{color:var(--text2)}
 .sem-box-top b{font-family:var(--num);color:var(--text)}
 .sem-box .bar-track{height:6px;margin-bottom:0}
-
-.seg-tabs{display:inline-flex;gap:4px;background:var(--surface2);padding:3px;border-radius:var(--r-full);margin-bottom:10px}
-.seg-tab{
-  border:0;background:transparent;color:var(--text2);font-size:12px;font-weight:600;
-  padding:5px 12px;border-radius:var(--r-full);min-height:28px;
-}
-.seg-tab.on{background:var(--surface);color:var(--text);box-shadow:0 2px 6px rgba(13,32,84,.08)}
-
-.course-list{display:flex;flex-direction:column;gap:8px;max-height:310px;overflow-y:auto;padding-right:2px}
-.crow{
-  display:grid;grid-template-columns:minmax(0,1fr) 90px 56px;align-items:center;gap:10px;
-  padding:8px 10px;border-radius:var(--r-sm);background:var(--bg);border:1px solid var(--border);
-}
-.crow-name{min-width:0}
-.crow-name b{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.crow-name span{display:block;font-size:11px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.crow .bar-track{height:6px;margin:0}
-.crow-st{font-family:var(--num);font-size:11.5px;font-weight:700;text-align:right;white-space:nowrap}
-.crow-st.done{color:var(--success)}
-.crow-st.run{color:var(--primary)}
-.crow-st.wait{color:var(--text3)}
 
 /* ---------- graduation card ---------- */
 .grad-big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px}
@@ -300,7 +279,7 @@ button{font-family:inherit;cursor:pointer}
 .timeline-box{margin:10px 0 18px}
 .tl-track{position:relative;height:8px;border-radius:var(--r-full);background:var(--surface3);margin:14px 8px 10px}
 .tl-fill{height:100%;border-radius:var(--r-full);background:linear-gradient(90deg,var(--success) 0%,var(--primary) 100%)}
-.tl-nodes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:8px}
+.tl-nodes{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin-top:8px}
 .tl-node{text-align:center;font-size:11px;color:var(--text3)}
 .tl-node i{
   display:block;width:10px;height:10px;border-radius:50%;margin:0 auto 5px;
@@ -318,22 +297,6 @@ button{font-family:inherit;cursor:pointer}
 .cbox-val{font-family:var(--num);font-size:16px;font-weight:800;color:var(--text)}
 .cbox-sub{font-size:11.5px;color:var(--text2);margin-top:3px}
 
-.grad-edit{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
-  margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:12px;color:var(--text3);
-}
-.grad-edit-btn{
-  border:0;background:none;color:var(--primary);font-size:12px;font-weight:600;padding:2px 4px;
-}
-.grad-editor{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.grad-editor input{
-  font-family:var(--num);font-size:12px;border:1px solid var(--border2);
-  border-radius:var(--r-xs);padding:4px 8px;color:var(--text);background:var(--surface);
-}
-.grad-editor button{
-  border:1px solid var(--border2);background:var(--surface);color:var(--text2);
-  font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:var(--r-xs);
-}
 
 .foot{
   max-width:1200px;margin:28px auto 0;padding:18px 22px 0;
@@ -352,7 +315,6 @@ button{font-family:inherit;cursor:pointer}
   .reunion-stats{gap:8px}
   .reunion-stats.n4{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
   .sem-bars,.contrast-grid{grid-template-columns:1fr}
-  .crow{grid-template-columns:minmax(0,1fr) 68px 50px;gap:8px}
 }
 @media(max-width:380px){
   .mday{width:22px;height:22px;font-size:10px}
@@ -446,7 +408,7 @@ button{font-family:inherit;cursor:pointer}
     <a class="sh-brand brand" href="/" title="返回 MBA 学习区首页">
       <span class="sh-logo" aria-hidden="true"></span>
       <span class="sh-name">MBA 学习区</span>
-      <span class="badge">v0.10.2</span>
+      <span class="badge">v0.10.3</span>
       <span class="sh-page">同窗进度</span>
     </a>
     <nav class="sh-nav" aria-label="站点导航">
@@ -739,7 +701,7 @@ button{font-family:inherit;cursor:pointer}
     <div class="class-pills" id="classPills" role="tablist" aria-label="选择班级"></div>
     <div class="util-bar">
       <span class="clock-pill" id="liveClock">--</span>
-      <button type="button" class="copy-btn" id="copyBtn">复制本班战报</button>
+      <button type="button" class="copy-btn" id="copyBtn">复制本班数据</button>
     </div>
   </section>
 
@@ -812,9 +774,6 @@ button{font-family:inherit;cursor:pointer}
       <div class="bar-track"><div class="bar-fill" id="progBar" style="width:0%"></div></div>
 
       <div class="sem-bars" id="semBars"></div>
-
-      <div class="seg-tabs" id="segTabs" role="tablist" aria-label="学期课程明细"></div>
-      <div class="course-list" id="courseList"></div>
     </div>
 
     <div class="card">
@@ -845,21 +804,12 @@ button{font-family:inherit;cursor:pointer}
         </div>
       </div>
 
-      <div class="grad-edit">
-        <span id="gradTargetText">默认按国科大 MBA 两年学制（2028-06-30）测算</span>
-        <button type="button" class="grad-edit-btn" id="gradEditBtn">调整毕业日</button>
-        <div class="grad-editor" id="gradEditor" hidden>
-          <input type="date" id="gradInput" value="2028-06-30" min="2027-06-01" max="2031-12-31">
-          <button type="button" id="gradSaveBtn">保存</button>
-          <button type="button" id="gradResetBtn">恢复默认</button>
-        </div>
-      </div>
     </div>
   </section>
 </main>
 
 <footer class="foot">
-  <span>RIVEN · MBA 学习区 · 同窗进度 <span>v0.10.2</span></span>
+  <span>RIVEN · MBA 学习区 · 同窗进度 <span>v0.10.3</span></span>
   <span><a href="/">学习区首页</a> · <a href="/schedule">课程表</a> · <a href="/accounting_study">会计练习</a></span>
 </footer>
 
@@ -882,7 +832,6 @@ const COUNTDOWN_CLASSES = [{"id":"quanji","short":"全集班","full":"全日制�
   var appState = {
     classId: resolveInitialClassId(),
     gradIso: resolveGradIso(),
-    semTab: "fall",
     primaryMode: lsGet(MODE_STORE_KEY) === "days" ? "days" : "blocks",
     selectedDate: null,
     drawerOpen: false
@@ -1301,44 +1250,6 @@ const COUNTDOWN_CLASSES = [{"id":"quanji","short":"全集班","full":"全日制�
       '<div class="dd-list">' + chips + '</div>';
   }
 
-  function renderCourseList(m){
-    var semObj = m.sems.find(function(s){ return s.key === appState.semTab; }) || m.sems[0];
-    var sorted = semObj.courseStats.slice().sort(function(a, b){
-      var rank = function(c){
-        if(!c.total) return 4;
-        if(c.done > 0 && c.done < c.total) return 0;
-        if(c.done === 0) return 1;
-        return 2;
-      };
-      return rank(a) - rank(b);
-    });
-    var listEl = document.getElementById("courseList");
-    listEl.innerHTML = sorted.map(function(c){
-      var pct = c.total ? Math.round(c.done / c.total * 100) : 0;
-      var fillCls = c.total && c.done === c.total ? "bar-fill teal" : "bar-fill";
-      var stCls = "wait", stText = "0/" + c.total;
-      if(!c.total){
-        stCls = "wait";
-        stText = (c.note && c.note.indexOf("在线") >= 0) ? "线上慕课" : "院系排期";
-      }else if(c.done === c.total){
-        stCls = "done"; stText = "已结课";
-      }else if(c.done > 0){
-        stCls = "run"; stText = c.done + "/" + c.total + " 节";
-      }else{
-        stText = "0/" + c.total + " 节";
-      }
-      var subBits = [];
-      if(c.teacher) subBits.push(c.teacher);
-      if(c.room) subBits.push(c.room);
-      if(c.note && !c.total) subBits.push(c.note);
-      return '<div class="crow">' +
-        '<div class="crow-name"><b>' + escHtml(c.name) + '</b><span>' + escHtml(subBits.join(" · ") || "必修课程") + '</span></div>' +
-        '<div class="bar-track"><div class="' + fillCls + '" style="width:' + pct + '%"></div></div>' +
-        '<div class="crow-st ' + stCls + '">' + stText + '</div>' +
-      '</div>';
-    }).join("");
-  }
-
   function renderGraduation(m){
     document.getElementById("gradDays").textContent = m.gradDays > 0 ? String(m.gradDays) : "0";
     var months = (Math.max(0, m.gradDays) / 30.4375).toFixed(1);
@@ -1356,7 +1267,6 @@ const COUNTDOWN_CLASSES = [{"id":"quanji","short":"全集班","full":"全日制�
       if(!s.lastDate) return;
       nodes.push({ label: (semN === 2 && i === semN - 1) ? "研一收官" : (s.key === "third" ? "必修收官" : s.label + "结课"), iso: s.lastDate });
     });
-    if(semN === 2) nodes.push({ label: "论文开题", iso: "2027-11-15" });
     nodes.push({ label: "毕业典礼", iso: m.gradIso });
     var foundNext = false;
     document.getElementById("tlNodes").innerHTML = nodes.map(function(n){
@@ -1372,11 +1282,6 @@ const COUNTDOWN_CLASSES = [{"id":"quanji","short":"全集班","full":"全日制�
     document.getElementById("lastClassLabel").textContent = m.sems.length > 2 ? "最后一次全班必修" : "研一最后一次全班必修";
     document.getElementById("lastClassRem").textContent = remToLast > 0 ? ("距那天还有 " + remToLast + " 天") : (remToLast === 0 ? "就是今天" : "已结束");
 
-    var isDefault = m.gradIso === DEFAULT_GRAD_ISO;
-    document.getElementById("gradTargetText").textContent = isDefault
-      ? "默认按国科大 MBA 两年学制（2028-06-30）测算"
-      : ("当前按自定义毕业日（" + m.gradIso + "）测算");
-    document.getElementById("gradInput").value = m.gradIso;
   }
 
   function renderTicketStatic(m){
@@ -1497,19 +1402,6 @@ const COUNTDOWN_CLASSES = [{"id":"quanji","short":"全集班","full":"全日制�
         + '</div>';
     }).join("");
 
-    if(!m.sems.some(function(s){ return s.key === appState.semTab; })) appState.semTab = m.sems[0].key;
-    var tabsEl = document.getElementById("segTabs");
-    tabsEl.innerHTML = m.sems.map(function(s){
-      var on = s.key === appState.semTab;
-      return '<button type="button" class="seg-tab' + (on ? ' on' : '') + '" role="tab" aria-selected="' + on + '" data-semt="' + s.key + '" id="tab-' + s.key + '">' + escHtml(s.label) + '</button>';
-    }).join("");
-    tabsEl.querySelectorAll(".seg-tab").forEach(function(btn){
-      btn.onclick = function(){
-        appState.semTab = btn.getAttribute("data-semt");
-        renderStatic();
-      };
-    });
-    renderCourseList(m);
     renderGraduation(m);
   }
 
@@ -1566,25 +1458,6 @@ const COUNTDOWN_CLASSES = [{"id":"quanji","short":"全集班","full":"全日制�
     if(currentMetrics) renderTicketStatic(currentMetrics);
   };
 
-  document.getElementById("gradEditBtn").onclick = function(){
-    var ed = document.getElementById("gradEditor");
-    ed.hidden = !ed.hidden;
-  };
-  document.getElementById("gradSaveBtn").onclick = function(){
-    var val = document.getElementById("gradInput").value;
-    if(/^\d{4}-\d{2}-\d{2}$/.test(val)){
-      appState.gradIso = val;
-      lsSet(GRAD_STORE_KEY, val);
-      document.getElementById("gradEditor").hidden = true;
-      renderStatic();
-    }
-  };
-  document.getElementById("gradResetBtn").onclick = function(){
-    appState.gradIso = DEFAULT_GRAD_ISO;
-    lsDel(GRAD_STORE_KEY);
-    document.getElementById("gradEditor").hidden = true;
-    renderStatic();
-  };
 
   document.getElementById("copyBtn").onclick = function(){
     if(!currentMetrics) return;
@@ -1604,8 +1477,8 @@ const COUNTDOWN_CLASSES = [{"id":"quanji","short":"全集班","full":"全日制�
     var btn = document.getElementById("copyBtn");
     var done = function(){
       btn.classList.add("ok");
-      btn.textContent = "已复制战报";
-      setTimeout(function(){ btn.classList.remove("ok"); btn.textContent = "复制本班战报"; }, 1800);
+      btn.textContent = "已复制数据";
+      setTimeout(function(){ btn.classList.remove("ok"); btn.textContent = "复制本班数据"; }, 1800);
     };
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(txt).then(done).catch(function(){ done(); });

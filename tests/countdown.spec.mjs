@@ -84,17 +84,20 @@ test.describe('countdown dashboard & homepage integration', () => {
 
     await page.goto(`${root}/countdown/index.html?class=feiji&now=2026-12-02T11:30:00`, { waitUntil: 'networkidle' });
     await expect(page.locator('.matrix-sem-head > span')).toHaveCount(3);
-    await expect(page.locator('#segTabs .seg-tab')).toHaveCount(3);
+    await expect(page.locator('#semBars .sem-box')).toHaveCount(3);
+    await expect(page.locator('#tlNodes .tl-node')).toHaveCount(5);
     await expect(page.locator('#reunionStats .rstat')).toHaveCount(4);
     await expect(page.locator('#progTotalBadge')).toHaveText('三学期必修');
     // 第三学期最后一轮全班必修：2026 秋课表 +364 天
     await expect(page.locator('#lastClassDate')).toHaveText('2027-12-05');
-    await page.locator('#segTabs .seg-tab').last().click();
-    await expect(page.locator('#courseList .crow')).toHaveCount(4);
+    // 12-03 精简：学期切换与课程明细、毕业日调整入口均已移除
+    await expect(page.locator('#courseList')).toHaveCount(0);
+    await expect(page.locator('#gradEditBtn')).toHaveCount(0);
 
     await page.goto(`${root}/countdown/index.html?class=quanji&now=2026-12-02T11:30:00`, { waitUntil: 'networkidle' });
     await expect(page.locator('.matrix-sem-head > span')).toHaveCount(2);
-    await expect(page.locator('#segTabs .seg-tab')).toHaveCount(2);
+    await expect(page.locator('#semBars .sem-box')).toHaveCount(2);
+    await expect(page.locator('#tlNodes .tl-node')).toHaveCount(4);
     await expect(page.locator('#reunionStats .rstat')).toHaveCount(3);
   });
 
