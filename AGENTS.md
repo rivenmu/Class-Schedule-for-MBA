@@ -42,7 +42,7 @@
 
 **判定顺序**：先比对例外表 1–7，命中则保持原名；全部未命中才套默认规则。若某名字命中例外、但明显是 AI 自己造的临时文件（`新建文件夹`、`未命名-2`、`111`），仍按默认规则重命名。
 
-> 本节与 `../../platform/AGENTS.md` 同名小节保持一致，冲突时以 platform 为准。
+> 本节与 `../platform/AGENTS.md` 同名小节保持一致，冲突时以 platform 为准。
 
 ## 学习页与 API
 - `/accounting_study`：MBA 会计三表练习，单文件 `study/index.html`，公开可看，进度默认只存浏览器；旧 `/study/` 301 过来。
@@ -50,10 +50,10 @@
 - 登录会话：课表页 scope 含 `offline_access`，回调校验 `state`；打开页面若无令牌但本机登录过，`prompt=none` 静默登回；登出结束 Logto 会话，避免被静默登回。Logto 应用须开 `alwaysIssueRefreshToken`。
 - API（`api/`，Express）：先验 Logto ID Token，再校验 `organizations` 含 UCAS（`LOGTO_ORG_ID`），否则 403；`schemes`、`prefs`、`study` 都走同一道校验。`/api/prefs` 存登录后的跨设备偏好（目前只有 `{classId}`，4KB 上限、整份覆盖）。JWKS 用 Logto 的 `<issuer>/jwks`（`jwks_uri`），不要拼 `/.well-known/jwks.json`（Logto 是 404，会导致所有带 token 的接口 401）。
 - 数据库：`mba` 库，`db/001-schemes.sql`、`db/002-study.sql`、`db/003-prefs.sql`，复用 `iqair_db` 实例。**加表要手动执行对应 sql**（上线时在生产执行）。
-- 手册：源文件在 `../会计期末考试资料/开卷考试极速快查手册.html`，用 `scripts/publish_handbook.sh` 原子发布。
+- 手册：源文件在 `~/riven/workspace/mba_study/会计期末考试资料/开卷考试极速快查手册.html`，用 `scripts/publish_handbook.sh` 原子发布。
 
 ## 开发环境（2026-12-03 更新）
-- `10.0.0.4` 上的 `dev-mba`（`dev-mba-web` / `dev-mba-api`）、`/srv/local/dev/mba/` 与 NAS 源码同步已于 2026-12-03 全部下线删除（见 [`../../platform/docs/开发环境_ubuntu-dev.md`](../../platform/docs/开发环境_ubuntu-dev.md)）。**严禁再往 `10.0.0.4` 推送/同步代码、渲染或尝试重启 `dev-mba`**。
+- `10.0.0.4` 上的 `dev-mba`（`dev-mba-web` / `dev-mba-api`）、`/srv/local/dev/mba/` 与 NAS 源码同步已于 2026-12-03 全部下线删除（见 [`../platform/docs/开发环境_ubuntu-dev.md`](../platform/docs/开发环境_ubuntu-dev.md)）。**严禁再往 `10.0.0.4` 推送/同步代码、渲染或尝试重启 `dev-mba`**。
 - **本机开发与验证**：直接在本机改源码并通过单文件打开或运行测试套件（`cd tests && npx playwright test`、`cd api && npm test`）验证；上线时推 `origin` 与 `server` 后在 `10.0.0.2` 执行 `bash deploy.sh`。
 - **局域网 HTTP 兼容要求（保留）**：局域网 `http://` 不是安全上下文，`crypto.subtle` 为 `undefined`，`MBA-Schedule.html` 内置纯 JS `sha256js()` 兜底算 PKCE；改登录逻辑时不要退回到只用 `crypto.subtle`。
 
@@ -72,5 +72,5 @@
 - 原始 PDF 已加入 `.gitignore`，不提交。
 - **不过度防御性编程**：只处理真会发生的失败（浏览器能力缺失、登录态过期、接口 401/403、存储写满）；不为「理论上可能」加兜底分支、静默重试、只调用一次的封装与预留参数。说不出「谁在什么情况下会触发」就不写；错误要暴露。
 - **复核要做，测试不凑数**：现有测试保持全绿（见上条）；新测试只加在改错会静默出错的地方（登录态续期、卡槽同步、冲突与打印分页），不给纯展示标记补断言。改完自己真打开三页看。
-- **网页砍掉解释性装饰**：不放标语、引导语、功能说明段、重复字段名与次要标签；靠布局、层级、留白让人看懂，不靠补文字。每个决定同时提升 UX、DX、AX 且不弄坏已有页面；必须解释的口径用 `<i>` 做行内小注，不另起段落。视觉细则见 [docs/design-system.md](docs/design-system.md)，总则见 [`../../platform/AGENTS.md`](../../platform/AGENTS.md)「工程与产出规范」。
-- **提交即留痕**：每次 commit 正文写清「做了什么 / 关键决策 / 验证结果 / 是否上线」，禁止单行提交；开工先 `git log -n 8 --stat` 看最近变更。本项目不设迭代记录文档；不落地代码的排查结论记 `mnemon` 或 [docs/deploy.md](docs/deploy.md)。总则见 [`../../platform/AGENTS.md`](../../platform/AGENTS.md)「工程与产出规范」第 5 条。
+- **网页砍掉解释性装饰**：不放标语、引导语、功能说明段、重复字段名与次要标签；靠布局、层级、留白让人看懂，不靠补文字。每个决定同时提升 UX、DX、AX 且不弄坏已有页面；必须解释的口径用 `<i>` 做行内小注，不另起段落。视觉细则见 [docs/design-system.md](docs/design-system.md)，总则见 [`../platform/AGENTS.md`](../platform/AGENTS.md)「工程与产出规范」。
+- **提交即留痕**：每次 commit 正文写清「做了什么 / 关键决策 / 验证结果 / 是否上线」，禁止单行提交；开工先 `git log -n 8 --stat` 看最近变更。本项目不设迭代记录文档；不落地代码的排查结论记 `mnemon` 或 [docs/deploy.md](docs/deploy.md)。总则见 [`../platform/AGENTS.md`](../platform/AGENTS.md)「工程与产出规范」第 5 条。
