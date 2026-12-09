@@ -1076,6 +1076,115 @@ html[data-palette="c"] .chapter-a .takeaway-bar .tb-msg{
 @media (max-width:900px){.palette-switch{display:none}}
 
 </style>
+<style id="data-mode">
+/* ============================================================
+   DATA MODE · 黑白数据版 + 无装饰数据标记
+   A 白底 / B 黑底 / C 黑封面白内容
+   ============================================================ */
+html[data-palette="a"]{
+  --paper-bg:#FFFFFF;--vp-paper:#FFFFFF;--vp-cover:#FFFFFF;
+  --vp-accent:#E03A2F;--vp-accent-cover:#E03A2F;--vp-dim:#8A8A8A;--vp-dim-cover:#8A8A8A;
+  --ch-bg:#FFFFFF;--ch-ink:#0B0B0B;--ch-dim:#8A8A8A;--ch-accent:#E03A2F;--ch-grid:rgba(11,11,11,.04);
+}
+html[data-palette="a"] .slide.paper{
+  --bg:#FFFFFF;--card:#FFFFFF;--card2:#F4F4F4;--line:#E6E6E6;
+  --ink:#0B0B0B;--sub:#5A5A5A;--dim:#8A8A8A;--b:#0B0B0B;--g:#C98A1E;--r:#E03A2F;--t:#5F7A6E;
+  background:#FFFFFF;color:#0B0B0B;
+}
+html[data-palette="a"] .slide.abyss{
+  background:#FFFFFF;
+  --bg:#FFFFFF;--card:#FFFFFF;--card2:#F4F4F4;--line:#E6E6E6;
+  --ink:#0B0B0B;--sub:#5A5A5A;--dim:#8A8A8A;--b:#0B0B0B;--g:#E03A2F;--r:#E03A2F;--t:#5F7A6E;
+}
+
+html[data-palette="b"]{
+  --paper-bg:#0A0B0D;--vp-paper:#0A0B0D;--vp-cover:#07080A;
+  --vp-accent:#FF4D3D;--vp-accent-cover:#F2B84B;--vp-dim:#8A8D8A;--vp-dim-cover:#8A8D8A;
+  --ch-bg:#0A0B0D;--ch-ink:#F2F3F0;--ch-dim:#8A8D8A;--ch-accent:#FF4D3D;--ch-grid:rgba(242,243,240,.04);
+}
+html[data-palette="b"] .slide.paper{
+  --bg:#0A0B0D;--card:rgba(20,22,25,.9);--card2:rgba(26,29,33,.9);--line:rgba(242,243,240,.14);
+  --ink:#F2F3F0;--sub:#A4A6A2;--dim:#6E716D;--b:#F2F3F0;--g:#F2B84B;--r:#FF4D3D;--t:#8FA39B;
+  background:#0A0B0D;color:#F2F3F0;
+}
+html[data-palette="b"] .slide.abyss{
+  background:radial-gradient(1100px 760px at 18% -8%,#17191D 0%,transparent 64%),
+    radial-gradient(900px 620px at 86% 96%,rgba(255,77,61,.07) 0%,transparent 62%),
+    linear-gradient(180deg,#0C0D10 0%,#07080A 100%);
+  --bg:#07080A;--card:rgba(22,25,29,.8);--card2:rgba(28,32,37,.85);--line:rgba(242,243,240,.14);
+  --ink:#F2F3F0;--sub:#A4A6A2;--dim:#6E716D;--b:#F2F3F0;--g:#F2B84B;--r:#FF4D3D;--t:#8FA39B;
+}
+html[data-palette="b"] .chapter-a .hd h2,
+html[data-palette="b"] .chapter-a .s02 .lbody h3,
+html[data-palette="b"] .chapter-a .takeaway-bar .tb-msg{
+  font-family:var(--serif);font-weight:700;letter-spacing:0;line-height:1.06;
+}
+html[data-palette="b"] .slide.paper .seg button[aria-pressed="true"]{color:#0A0B0D}
+html[data-palette="b"] .s03 .mcard.rev[data-k="1"] .pill,
+html[data-palette="b"] .s03 .mcard.rev[data-k="2"] .pill,
+html[data-palette="b"] .s03 .mcard.rev[data-k="3"] .pill{color:#0A0B0D}
+
+html[data-palette="c"]{
+  --paper-bg:#FFFFFF;--vp-paper:#FFFFFF;--vp-cover:#07080A;
+  --vp-accent:#E03A2F;--vp-accent-cover:#F2B84B;--vp-dim:#8A8A8A;--vp-dim-cover:#8A8D8A;
+  --ch-bg:#FFFFFF;--ch-ink:#0B0B0B;--ch-dim:#8A8A8A;--ch-accent:#E03A2F;--ch-grid:rgba(11,11,11,.04);
+}
+html[data-palette="c"] .slide.paper{
+  --bg:#FFFFFF;--card:#FFFFFF;--card2:#F4F4F4;--line:#E6E6E6;
+  --ink:#0B0B0B;--sub:#5A5A5A;--dim:#8A8A8A;--b:#0B0B0B;--g:#C98A1E;--r:#E03A2F;--t:#5F7A6E;
+  background:#FFFFFF;color:#0B0B0B;
+}
+html[data-palette="c"] .slide.abyss{
+  background:radial-gradient(1100px 760px at 18% -8%,#17191D 0%,transparent 64%),
+    radial-gradient(900px 620px at 86% 96%,rgba(255,77,61,.07) 0%,transparent 62%),
+    linear-gradient(180deg,#0C0D10 0%,#07080A 100%);
+  --bg:#07080A;--card:rgba(22,25,29,.8);--card2:rgba(28,32,37,.85);--line:rgba(242,243,240,.14);
+  --ink:#F2F3F0;--sub:#A4A6A2;--dim:#6E716D;--b:#F2F3F0;--g:#F2B84B;--r:#FF4D3D;--t:#8FA39B;
+}
+html[data-palette="c"] .slide.paper .seg button[aria-pressed="true"]{color:#fff}
+html[data-palette="c"] .s03 .mcard.rev .pill{color:#fff}
+html[data-palette="c"] .s03 .mcard.rev[data-k="1"] .pill{color:#0B0B0B}
+html[data-palette="a"] .s03 .mcard.rev[data-k="1"] .pill{color:#0B0B0B}
+
+html[data-palette="a"] .s04 .ccard[data-id="dji"] .chero b,
+html[data-palette="b"] .s04 .ccard[data-id="dji"] .chero b,
+html[data-palette="c"] .s04 .ccard[data-id="dji"] .chero b{color:var(--ink)!important}
+
+/* 去装饰：网格、水印、纸张顶光、下滑提示、卡片阴影 */
+.chapter-a .chapter-track{background-image:none!important}
+.chapter-a .chapter-track::before,.chapter-a .chapter-track::after{display:none!important}
+.chapter-mark{display:none!important}
+.pan-hint{display:none!important}
+.slide.paper::before,.slide.abyss::before{display:none!important}
+#s01Line path[stroke-width="8"]{display:none!important}
+#s01Line path[fill="url(#s01Area)"]{display:none!important}
+#s04PrevSvg path[fill-opacity],#s04Cases .spark path[fill-opacity]{display:none!important}
+.s02 .hyg-detail .src{
+  background:transparent!important;border:0!important;border-top:1px solid var(--line)!important;
+  border-radius:0!important;box-shadow:none!important;padding:10px 0!important;
+}
+
+/* 柱状条带 → 1px 基线 + 数据点 */
+.chapter-a .s04 .brow .track{
+  height:1px!important;background:var(--line)!important;border-radius:0!important;overflow:visible!important;
+}
+.chapter-a .s04 .brow .fill{
+  height:1px!important;border-radius:0!important;position:relative;
+}
+.chapter-a .s04 .brow .fill::after{
+  content:"";position:absolute;right:0;top:50%;width:7px;height:7px;border-radius:50%;
+  background:inherit;transform:translate(50%,-50%);
+}
+.chapter-a .s02 .trk{
+  height:1px!important;background:var(--line)!important;border-radius:0!important;overflow:visible!important;
+}
+.chapter-a .s02 .trk i{height:1px!important;border-radius:0!important;position:relative}
+.chapter-a .s02 .trk i::after{
+  content:"";position:absolute;right:0;top:50%;width:6px;height:6px;border-radius:50%;
+  background:inherit;transform:translate(50%,-50%);
+}
+
+</style>
 </head>
 <body>
 <div class="deck-viewport" id="viewport">
