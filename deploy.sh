@@ -43,6 +43,8 @@ cp reports/index.html web/reports/index.html
 mkdir -p web/decision_report
 cp decision_report/index.html web/decision_report/index.html
 cp decision_report/handcard.html web/decision_report/handcard.html
+# 主题 A 滚动样板（评审用，确认后再并入主课件）
+cp decision_report/theme_a.html web/decision_report/theme_a.html
 
 # 站点图标与自托管字体（nginx 直接服务）
 cp favicon.svg web/favicon.svg
