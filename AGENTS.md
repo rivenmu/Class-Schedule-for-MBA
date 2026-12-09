@@ -8,7 +8,7 @@
 **统一通栏**：`partials/site_shell.{html,css,js}` 是唯一来源，`scripts/sync_site_shell.py` 注入五个页面的 `SHELL_*` 标记区间（产物仍是单文件）。改通栏只改 partials，不要直接改页面里标记区间的内容；账号胶囊 `#loginBtn/#userChip` 与在线人数也由 shell 统一渲染。
 
 ## 当前版本
-`v0.11.2` — 展示于 `MBA-Schedule.html` 标题徽章与页脚，代码内 `const VERSION = "v0.11.2"`，`README` 标题区同步。
+`v0.11.3` — 展示于 `MBA-Schedule.html` 标题徽章与页脚，代码内 `const VERSION = "v0.11.3"`，`README` 标题区同步。
 
 ## 发版规则（强制）
 - 每次更新自动升 **小版本**：`v0.10.1` → `v0.10.2` … 以此类推，无需询问。

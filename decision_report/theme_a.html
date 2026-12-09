@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-palette="a">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -922,6 +922,160 @@ body::-webkit-scrollbar{width:0}
 }
 
 </style>
+<style id="palette-css">
+/* ============================================================
+   PALETTE SYSTEM · 三套配色（A 财经纸感 / B 石印 / C 墨朱）
+   ============================================================ */
+html[data-palette="a"]{
+  --paper-bg:#F6F1E7;
+  --vp-paper:#F6F1E7; --vp-cover:#14110D;
+  --vp-accent:#1F4E5A; --vp-accent-cover:#C9A227;
+  --vp-dim:#857C6E; --vp-dim-cover:#8C8171;
+  --ch-bg:#F6F1E7; --ch-ink:#171512; --ch-dim:#857C6E;
+  --ch-accent:#1F4E5A; --ch-grid:rgba(23,21,18,.035);
+}
+html[data-palette="b"]{
+  --paper-bg:#ECEAE3;
+  --vp-paper:#ECEAE3; --vp-cover:#101010;
+  --vp-accent:#1F3A6E; --vp-accent-cover:#B5432E;
+  --vp-dim:#7E7A70; --vp-dim-cover:#8C8880;
+  --ch-bg:#ECEAE3; --ch-ink:#141414; --ch-dim:#7E7A70;
+  --ch-accent:#1F3A6E; --ch-grid:rgba(20,20,20,.035);
+}
+html[data-palette="c"]{
+  --paper-bg:#14161A;
+  --vp-paper:#14161A; --vp-cover:#0B0C0E;
+  --vp-accent:#8FB0A6; --vp-accent-cover:#D7A85A;
+  --vp-dim:#8B857A; --vp-dim-cover:#8B857A;
+  --ch-bg:#14161A; --ch-ink:#EDE6D8; --ch-dim:#8B857A;
+  --ch-accent:#8FB0A6; --ch-grid:rgba(237,230,216,.03);
+}
+
+/* A · 财经纸感：奶油纸 + 墨 + 石榴红 + 墨绿 + 黄铜 */
+html[data-palette="a"] .slide.paper{
+  --bg:#F6F1E7; --card:#FBF7EF; --card2:#EEE7D9; --line:#DCD3C3;
+  --ink:#171512; --sub:#5C554A; --dim:#857C6E;
+  --b:#1F4E5A; --g:#9A6B2F; --r:#8E2F35; --t:#3F6B57;
+  background:#F6F1E7; color:#171512;
+}
+html[data-palette="a"] .slide.abyss{
+  background:
+    radial-gradient(1100px 760px at 18% -8%,#2A2118 0%,transparent 64%),
+    radial-gradient(900px 620px at 86% 96%,rgba(201,162,39,.10) 0%,transparent 62%),
+    linear-gradient(180deg,#16120D 0%,#0E0B08 100%);
+  --bg:#14110D; --card:rgba(30,24,18,.72); --card2:rgba(38,30,22,.8); --line:rgba(244,239,228,.16);
+  --ink:#F4EFE4; --sub:#B8AE9C; --dim:#8C8171;
+  --b:#D8C7A8; --g:#C9A227; --r:#D98A7A; --t:#8FA98F;
+}
+
+/* B · 石印：冷石灰 + 墨 + 钴蓝 + 朱砂 */
+html[data-palette="b"] .slide.paper{
+  --bg:#ECEAE3; --card:#F4F2EC; --card2:#E3E0D7; --line:#D1CDC3;
+  --ink:#141414; --sub:#54524C; --dim:#7E7A70;
+  --b:#1F3A6E; --g:#B07D2B; --r:#B5432E; --t:#3E5C4B;
+  background:#ECEAE3; color:#141414;
+}
+html[data-palette="b"] .slide.abyss{
+  background:
+    radial-gradient(1100px 760px at 18% -8%,#1C1C1C 0%,transparent 64%),
+    radial-gradient(900px 620px at 86% 96%,rgba(31,58,110,.12) 0%,transparent 62%),
+    linear-gradient(180deg,#121212 0%,#0A0A0A 100%);
+  --bg:#101010; --card:rgba(24,24,24,.75); --card2:rgba(32,32,32,.8); --line:rgba(240,237,229,.16);
+  --ink:#F0EDE5; --sub:#B8B4AA; --dim:#8C8880;
+  --b:#7D9BC9; --g:#D0A45A; --r:#E0735C; --t:#8FA98F;
+}
+
+/* C · 夜航：深墨底 + 骨白 + 铜绿 + 琥珀 + 余烬 */
+html[data-palette="c"] .slide.paper{
+  --bg:#14161A; --card:rgba(25,28,33,.88); --card2:rgba(32,36,42,.92); --line:rgba(237,230,216,.14);
+  --ink:#EDE6D8; --sub:#A8A093; --dim:#7D776D;
+  --b:#8FB0A6; --g:#D7A85A; --r:#D9765F; --t:#8FA98F;
+  background:#14161A; color:#EDE6D8;
+}
+html[data-palette="c"] .slide.abyss{
+  background:
+    radial-gradient(1100px 760px at 18% -8%,#1C2326 0%,transparent 64%),
+    radial-gradient(900px 620px at 86% 96%,rgba(143,176,166,.10) 0%,transparent 62%),
+    linear-gradient(180deg,#0D0F12 0%,#08090B 100%);
+  --bg:#0B0C0E; --card:rgba(22,26,30,.78); --card2:rgba(30,35,40,.85); --line:rgba(237,230,216,.15);
+  --ink:#F2ECDC; --sub:#B8AE9C; --dim:#8C8171;
+  --b:#8FB0A6; --g:#D7A85A; --r:#E08A73; --t:#8FA98F;
+}
+
+/* C 深色纸不需要冷白顶光 */
+html[data-palette="c"] .slide.paper::before{display:none}
+html[data-palette="c"] .chapter-a .chapter-track::before{display:none}
+
+/* 长卷表面：纸色、网格、章节条、进度、水印 */
+html[data-palette] .chapter-a .chapter-pin{background:var(--ch-bg)}
+html[data-palette] .chapter-a .chapter-track{
+  background-image:
+    linear-gradient(var(--ch-grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--ch-grid) 1px,transparent 1px);
+}
+html[data-palette] .chapter-a .chapter-track::after{background:color-mix(in srgb,var(--ch-ink) 7%,transparent)}
+html[data-palette] .chapter-mark{color:color-mix(in srgb,var(--ch-ink) 2%,transparent)}
+html[data-palette] .chapter-bar{color:var(--ch-dim);background:var(--ch-bg)}
+html[data-palette] .chapter-bar .cb-theme{color:var(--ch-ink)}
+html[data-palette] .chapter-rule{background:color-mix(in srgb,var(--ch-ink) 10%,transparent)}
+html[data-palette] .chapter-rule i{background:var(--ch-accent)}
+html[data-palette] .pan-hint{color:var(--ch-dim)}
+html[data-palette] .pan-hint b{color:var(--ch-accent)}
+
+/* hover / selected 用主题色，不再用固定蓝 */
+html[data-palette] .chapter-a .s02 .lrow:hover,
+html[data-palette] .chapter-a .s03 .mcard:hover,
+html[data-palette] .chapter-a .s04 .brow:hover,
+html[data-palette] .chapter-a .s04 .ccard:hover,
+html[data-palette] .chapter-a .s04 .ccard.on{background:color-mix(in srgb,var(--b) 4%,transparent)}
+html[data-palette] .chapter-a .s03 .mcard:hover{border-color:color-mix(in srgb,var(--b) 40%,transparent)}
+html[data-palette] .chapter-a .s03 .mcard.sel{background:color-mix(in srgb,var(--g) 8%,transparent)}
+
+/* 总览 / B 占位 */
+html[data-palette] .ov-thumb.paper{
+  background:var(--ch-bg);border-color:color-mix(in srgb,var(--ch-ink) 10%,transparent);
+}
+html[data-palette] .ov-thumb.paper .cap{
+  background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--ch-bg) 94%,transparent));
+  color:var(--ch-ink);
+}
+html[data-palette] .placeholder{background:var(--ch-bg)}
+html[data-palette] .placeholder h2{color:var(--ch-ink)}
+html[data-palette] .placeholder p{color:var(--ch-dim)}
+html[data-palette] .placeholder button{background:var(--ch-accent);border-color:var(--ch-accent);color:var(--ch-bg)}
+html[data-palette="c"] .slide.paper .seg button[aria-pressed="true"]{color:#14161A}
+html[data-palette="c"] .slide.paper .s03 .mcard.rev .pill{color:#14161A}
+
+/* A/C 用宋体标题，B 保持无衬线 */
+html[data-palette="a"] .chapter-a .hd h2,
+html[data-palette="c"] .chapter-a .hd h2{
+  font-family:var(--serif);font-weight:700;letter-spacing:-.02em;line-height:1.06;
+}
+html[data-palette="a"] .chapter-a .s02 .lbody h3,
+html[data-palette="c"] .chapter-a .s02 .lbody h3{
+  font-family:var(--serif);font-weight:700;letter-spacing:0;line-height:1.25;
+}
+html[data-palette="a"] .chapter-a .takeaway-bar .tb-msg,
+html[data-palette="c"] .chapter-a .takeaway-bar .tb-msg{
+  font-family:var(--serif);font-weight:700;letter-spacing:0;
+}
+
+/* 评审用配色切换（页面 chrome，不写进幻灯片） */
+.palette-switch{
+  position:fixed;left:12px;top:50%;transform:translateY(-50%);z-index:2100;
+  display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border-radius:12px;
+  background:#14110D;color:#F4EFE4;font-family:var(--mono);font-size:10px;letter-spacing:.12em;
+  box-shadow:0 12px 30px rgba(0,0,0,.22);
+}
+.palette-switch span{padding:4px 0;opacity:.65}
+.palette-switch button{
+  appearance:none;border:0;background:transparent;color:inherit;font:inherit;
+  width:26px;height:24px;border-radius:7px;cursor:pointer;
+}
+.palette-switch button.on{background:#F4EFE4;color:#14110D;font-weight:700}
+@media (max-width:900px){.palette-switch{display:none}}
+
+</style>
 </head>
 <body>
 <div class="deck-viewport" id="viewport">
@@ -1570,12 +1724,12 @@ body::-webkit-scrollbar{width:0}
 
     const defs = S('defs', {}, svg);
     const sg = S('linearGradient', { id: 's01Grad', x1: '0', y1: '0', x2: '1', y2: '0' }, defs);
-    S('stop', { offset: '0', 'stop-color': '#58A6FF' }, sg);
-    S('stop', { offset: '.55', 'stop-color': '#2DD4BF' }, sg);
-    S('stop', { offset: '1', 'stop-color': '#F5B742' }, sg);
+    S('stop', { offset: '0', 'stop-color': 'var(--b)' }, sg);
+    S('stop', { offset: '.55', 'stop-color': 'var(--t)' }, sg);
+    S('stop', { offset: '1', 'stop-color': 'var(--g)' }, sg);
     const ag = S('linearGradient', { id: 's01Area', x1: '0', y1: '0', x2: '0', y2: '1' }, defs);
-    S('stop', { offset: '0', 'stop-color': '#58A6FF', 'stop-opacity': '.26' }, ag);
-    S('stop', { offset: '1', 'stop-color': '#58A6FF', 'stop-opacity': '0' }, ag);
+    S('stop', { offset: '0', 'stop-color': 'var(--b)', 'stop-opacity': '.26' }, ag);
+    S('stop', { offset: '1', 'stop-color': 'var(--b)', 'stop-opacity': '0' }, ag);
 
     for (let k = 0; k <= 2; k++) {
       const y = TOP + (BOT - TOP) * k / 2;
@@ -1587,10 +1741,10 @@ body::-webkit-scrollbar{width:0}
     const line = S('path', { d, fill: 'none', stroke: 'url(#s01Grad)', 'stroke-width': 2.8, 'stroke-linejoin': 'round' }, svg);
 
     const markers = [
-      { w: '2024-10-21', label: '24 双11抢跑 15.3亿', col: '#58A6FF' },
-      { w: '2025-06-16', label: '25 618 11.4亿', col: '#2DD4BF' },
-      { w: '2025-10-20', label: '峰值周 17.27亿（国补+双11）', col: '#F5B742' },
-      { w: '2026-11-09', label: '26 双11 13.07亿', col: '#FB7185' },
+      { w: '2024-10-21', label: '24 双11抢跑 15.3亿', col: 'var(--b)' },
+      { w: '2025-06-16', label: '25 618 11.4亿', col: 'var(--t)' },
+      { w: '2025-10-20', label: '峰值周 17.27亿（国补+双11）', col: 'var(--g)' },
+      { w: '2026-11-09', label: '26 双11 13.07亿', col: 'var(--r)' },
     ];
     const dots = markers.map(m => {
       const idx = WEEKS.indexOf(m.w);
@@ -2837,11 +2991,11 @@ body::-webkit-scrollbar{width:0}
 
   function setTheme(ch) {
     const dark = ch.dataset.ch === 'cover';
-    document.documentElement.style.setProperty('--vp-bg', dark ? '#080E1E' : '#F7F8FA');
-    document.body.style.background = dark ? '#080E1E' : '#F7F8FA';
-    $('#pageno').style.color = dark ? '#7486A3' : '#6D7583';
-    $('#prog').style.background = dark ? '#F5B742' : '#2563EB';
-    $$('.nav-edge').forEach(b => { b.style.color = dark ? '#7486A3' : '#6D7583'; });
+    document.documentElement.style.setProperty('--vp-bg', dark ? 'var(--vp-cover)' : 'var(--vp-paper)');
+    document.body.style.background = dark ? 'var(--vp-cover)' : 'var(--vp-paper)';
+    $('#pageno').style.color = dark ? 'var(--vp-dim-cover)' : 'var(--vp-dim)';
+    $('#prog').style.background = dark ? 'var(--vp-accent-cover)' : 'var(--vp-accent)';
+    $$('.nav-edge').forEach(b => { b.style.color = dark ? 'var(--vp-dim-cover)' : 'var(--vp-dim)'; });
   }
 
   function activate(i) {
@@ -3024,6 +3178,11 @@ body::-webkit-scrollbar{width:0}
   });
   $('.ov-top h2').textContent = '主题 A 样板 · 5 屏总览';
   $('#hint').innerHTML = '<span><kbd>↓</kbd> 主题内横移</span><span><kbd>↑</kbd><kbd>↓</kbd> 换主题</span><span><kbd>←</kbd><kbd>→</kbd> 单屏</span><span><kbd>1</kbd>–<kbd>5</kbd> 直达</span><span><kbd>O</kbd> 总览</span><span><kbd>F</kbd> 全屏</span>';
+  const paletteNames = ['a', 'b', 'c'];
+  const urlPalette = new URLSearchParams(location.search).get('palette');
+  const initialPalette = paletteNames.includes(urlPalette) ? urlPalette : 'a';
+  document.documentElement.dataset.palette = initialPalette;
+
   window.scrollTo(0, 0);
   layout();
   activate(0);
@@ -3032,6 +3191,18 @@ body::-webkit-scrollbar{width:0}
   rotate.className = 'rotate-hint';
   rotate.innerHTML = '<i></i><span>请横屏观看 · 16:9 演示</span>';
   document.body.appendChild(rotate);
+  const paletteSwitch = document.createElement('div');
+  paletteSwitch.className = 'palette-switch';
+  paletteSwitch.innerHTML = '<span>配色</span>' + paletteNames.map(p => `<button type="button" data-p="${p}">${p.toUpperCase()}</button>`).join('');
+  document.body.appendChild(paletteSwitch);
+  function setPalette(p) {
+    document.documentElement.dataset.palette = p;
+    paletteSwitch.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.p === p));
+    if (order[cur]) setTheme(order[cur].ch);
+  }
+  paletteSwitch.querySelectorAll('button').forEach(b => b.addEventListener('click', () => setPalette(b.dataset.p)));
+  setPalette(initialPalette);
+
   window.__deck = { go, chapters, slides: order.map(o => o.slide), data: D };
 
 })();
