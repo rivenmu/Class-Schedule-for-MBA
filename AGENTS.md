@@ -8,7 +8,7 @@
 **统一通栏**：`partials/site_shell.{html,css,js}` 是唯一来源，`scripts/sync_site_shell.py` 注入五个页面的 `SHELL_*` 标记区间（产物仍是单文件）。改通栏只改 partials，不要直接改页面里标记区间的内容；账号胶囊 `#loginBtn/#userChip` 与在线人数也由 shell 统一渲染。
 
 ## 当前版本
-`v0.10.3` — 展示于 `MBA-Schedule.html` 标题徽章与页脚，代码内 `const VERSION = "v0.10.3"`，`README` 标题区同步。
+`v0.11.0` — 展示于 `MBA-Schedule.html` 标题徽章与页脚，代码内 `const VERSION = "v0.11.0"`，`README` 标题区同步。
 
 ## 发版规则（强制）
 - 每次更新自动升 **小版本**：`v0.10.1` → `v0.10.2` … 以此类推，无需询问。
@@ -67,7 +67,7 @@
 - 回滚：Lucky 指回 `7900` 静态站（文件保留一周）。
 
 ## 约定
-- 单文件交付，直接双击可用；测试 `cd tests && npx playwright test` 保持 `145` 项通过，API 单测 `cd api && npm test`。
+- 单文件交付，直接双击可用；测试 `cd tests && npx playwright test` 保持 `148` 项通过，API 单测 `cd api && npm test`。
 - 通栏/页面一致性：`python3 scripts/sync_site_shell.py --check`；token 一致：`python3 scripts/check_tokens.py`；字体：`python3 scripts/embed_fonts.py --check`；同窗数据：`node scripts/sync_countdown_data.mjs --check`。
 - 原始 PDF 已加入 `.gitignore`，不提交。
 - **不过度防御性编程**：只处理真会发生的失败（浏览器能力缺失、登录态过期、接口 401/403、存储写满）；不为「理论上可能」加兜底分支、静默重试、只调用一次的封装与预留参数。说不出「谁在什么情况下会触发」就不写；错误要暴露。

@@ -36,3 +36,7 @@ test-results/
 
 # 本地工具配置
 .qoder/
+
+# Python
+__pycache__/
+*.pyc

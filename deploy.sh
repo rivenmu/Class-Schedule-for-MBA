@@ -39,6 +39,11 @@ cp countdown/index.html web/countdown/index.html
 mkdir -p web/reports
 cp reports/index.html web/reports/index.html
 
+# 数据模型与决策交互课件: /decision_report（演示页 + A4 手卡）
+mkdir -p web/decision_report
+cp decision_report/index.html web/decision_report/index.html
+cp decision_report/handcard.html web/decision_report/handcard.html
+
 # 站点图标与自托管字体（nginx 直接服务）
 cp favicon.svg web/favicon.svg
 rm -rf web/assets

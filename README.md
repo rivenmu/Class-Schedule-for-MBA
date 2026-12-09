@@ -1,4 +1,4 @@
-# 📅 MBA 课程预选表 · 可视化日历 `v0.10.3`
+# 📅 MBA 课程预选表 · 可视化日历 `v0.11.0`
 
 > 个人业余整理 · 仅供直观了解选课冲突与学分测算参考 · 见页内免责声明
 
@@ -6,7 +6,7 @@
 
 点击下方链接下载 HTML 到本地，浏览器双击即可打开使用（单文件、无需安装、可离线运行）：
 
-- **七班合一 · 2026 秋季 / 2027 春夏 / 非集班 2027 秋**（含全集班 / 综合班 / 非全日制集中班 / 人工智能与应用班 / 数字化转型与数字化创业班 / 脱产班 / 金融班 一键切换）：[MBA-Schedule.html](https://raw.githubusercontent.com/rivenmu/Class-Schedule-for-MBA/master/MBA-Schedule.html) `v0.10.3`
+- **七班合一 · 2026 秋季 / 2027 春夏 / 非集班 2027 秋**（含全集班 / 综合班 / 非全日制集中班 / 人工智能与应用班 / 数字化转型与数字化创业班 / 脱产班 / 金融班 一键切换）：[MBA-Schedule.html](https://raw.githubusercontent.com/rivenmu/Class-Schedule-for-MBA/master/MBA-Schedule.html) `v0.11.0`
 
 > 💡 如果浏览器直接显示源码，请右键 →「另存为」下载后再打开。
 
@@ -17,7 +17,7 @@
 - 会计练习：`https://mba.rivenmu.cn:20001/accounting_study`
 - 开卷手册：`https://mba.rivenmu.cn:20001/accounting_study/handbook/`
 - 同窗进度：`https://mba.rivenmu.cn:20001/countdown`
-- 报告（二级菜单）：`https://mba.rivenmu.cn:20001/reports`（辩证法 PPT 仍是 `/dialectics`）
+- 报告（二级菜单）：`https://mba.rivenmu.cn:20001/reports`（辩证法 PPT `/dialectics`、数据模型与决策 PPT `/decision_report`）
 
 ## 功能简介
 
@@ -57,11 +57,12 @@ cd tests && npm install && npx playwright install chromium && npx playwright tes
 Class-Schedule-for-MBA/
 ├── README.md                       # 本文件
 ├── .gitignore                      # 已忽略所有 *.pdf 原表及 .playwright-mcp/
-├── MBA-Schedule.html               # 七班合一主版本 v0.10.3 冷白视觉（单文件，直接双击可用）
+├── MBA-Schedule.html               # 七班合一主版本 v0.11.0 冷白视觉（单文件，直接双击可用）
 ├── assets/                         # 自托管字体、logo、favicon 源
 ├── home/index.html                 # 学习区首页（课表 + 会计 + 辩证法 + 同窗进度）
 ├── countdown/index.html            # 同窗进度（课业进度、见面次数、重逢与毕业倒计时）
-├── reports/index.html              # 报告二级菜单（辩证法 PPT 等入口，/dialectics 路由不变）
+├── reports/index.html              # 报告二级菜单（辩证法 PPT、数据模型与决策 PPT 等入口）
+├── decision_report/                # 数据模型与决策交互课件（/decision_report + A4 手卡 + 纯标准库管线）
 ├── partials/                       # 统一通栏唯一来源（site_shell.html/css/js）
 ├── scripts/sync_site_shell.py      # 把通栏渲染进五个页面的 SHELL_* 区间（--check 校验漂移）
 ├── study/index.html                # 会计三表练习（部署为 /accounting_study）
