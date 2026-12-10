@@ -24,7 +24,7 @@
    语义色四规则：蓝=主结构 / 金=结论与异常 / 红=下滑 / 青=正向与耗材
    ============================================================ */
 :root{
-  --paper-bg:#F7F8FA;
+  --paper-bg:#FFFFFF;
   --sans:"Inter","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
   --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","Noto Serif CJK SC","SimSun",Georgia,serif;
   --mono:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;
@@ -33,12 +33,29 @@
   --r-pill:999px; --r-panel:24px; --r-block:16px; --r-chip:10px; --r-bar:3px;
   --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px; --sp-7:48px; --sp-8:64px;
   --sw-1:1px; --sw-2:2px; --sw-3:2.8px;
-  --sh-hair:0 1px 0 rgba(15,23,42,.02);
-  --sh-panel:0 1px 0 rgba(15,23,42,.02),0 30px 60px -38px rgba(15,23,42,.26);
-  --vp-bg:#080E1E;
+  --sh-hair:0 1px 0 rgba(11,13,19,.03);
+  --sh-panel:0 1px 0 rgba(11,13,19,.03),0 30px 60px -38px rgba(11,13,19,.22);
+  --vp-bg:#0B0C0E;
+  /* 2026-12-09 青春色令牌 */
+  --b:#4D6BFE;
+  --r:#FF6900;
+  --t:#06B6D4;
+  --g:#A65A00;
+  --amber:#FFB020;
+  --pink:#F43F85;
+  --violet:#8B5CF6;
+  --green:#10B981;
+  --safe-orange:#C2410C;
+  --safe-pink:#BE185D;
+  --safe-cyan:#0E7490;
+  --safe-violet:#6D28D9;
+  --safe-amber:#A65A00;
+  --safe-green:#047857;
+  --safe-blue:#3B54D6;
+  --safe-blue-dk:#8AA0FF;
 }
 *{box-sizing:border-box}
-html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#080E1E}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--vp-bg)}
 body{font-family:var(--sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 button{font-family:inherit}
 b,em,i,.num{font-variant-numeric:tabular-nums}
@@ -84,14 +101,11 @@ i{font-style:normal}
    深空：封面与终章；冷白：中间 9 页内容
    ============================================================ */
 .slide.abyss{
-  background:
-    radial-gradient(1100px 760px at 18% -8%,#182B52 0%,transparent 64%),
-    radial-gradient(900px 620px at 86% 96%,rgba(45,212,191,.1) 0%,transparent 62%),
-    linear-gradient(180deg,#080E1E 0%,#04070F 100%);
-  color:#F8FAFC;
-  --bg:#080E1E;--card:rgba(17,26,50,.72);--card2:rgba(24,35,65,.8);--line:rgba(148,163,184,.2);
-  --ink:#F8FAFC;--sub:#A7B7D0;--dim:#7486A3;
-  --b:#5BA7FF;--g:#F5B742;--r:#FB7185;--t:#2DD4BF;
+  background:#0B0C0E;
+  color:#F5F7FA;
+  --bg:#0B0C0E;--card:rgba(24,27,33,.72);--card2:rgba(32,35,42,.8);--line:rgba(255,255,255,.14);
+  --ink:#F5F7FA;--sub:#A8AEB8;--dim:#7C838C;
+  --b:#4D6BFE;--g:#FFB020;--r:#FF6900;--t:#06B6D4;
 }
 .slide.abyss::before{
   content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
@@ -101,10 +115,10 @@ i{font-style:normal}
   mask-image:radial-gradient(ellipse at 50% 42%,#000 16%,transparent 74%);
 }
 .slide.paper{
-  background:var(--paper-bg);color:#0F1115;
-  --bg:#F7F8FA;--card:#FFFFFF;--card2:#F0F2F6;--line:#E9ECF2;
-  --ink:#0F1115;--sub:#515866;--dim:#6D7583;
-  --b:#2563EB;--g:#B45309;--r:#DC2626;--t:#0E7490;
+  background:var(--paper-bg);color:#0B0D13;
+  --bg:#FFFFFF;--card:#FFFFFF;--card2:#F5F6F8;--line:#E4E7EE;
+  --ink:#0B0D13;--sub:#4E555B;--dim:#6F767D;
+  --b:#4D6BFE;--g:#A65A00;--r:#FF6900;--t:#06B6D4;
 }
 .slide.paper::before{
   content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
@@ -156,7 +170,7 @@ i{font-style:normal}
   font-size:var(--fs-body);font-weight:700;padding:6px var(--sp-3);color:var(--sub);line-height:1.3;transition:color .18s,background .18s}
 .seg button[aria-pressed="true"]{background:var(--b);color:#fff}
 .seg.lg button{font-size:var(--fs-body);padding:var(--sp-2) var(--sp-5)}
-.abyss .seg button[aria-pressed="true"]{color:#080E1E}
+.abyss .seg button[aria-pressed="true"]{color:#0B0C0E}
 
 .btn:focus-visible,.seg button:focus-visible,.slide:focus-visible,.cta:focus-visible{outline:2px solid var(--b);outline-offset:3px}
 
@@ -187,7 +201,7 @@ svg{display:block;min-width:0;min-height:0}
 
 /* ---------- 十字准星浮标 ---------- */
 .x-tip{position:fixed;z-index:1650;pointer-events:none;padding:var(--sp-2) var(--sp-3);border-radius:var(--r-chip);
-  background:rgba(8,14,28,.94);color:#F8FAFC;border:var(--sw-1) solid rgba(148,163,184,.32);
+  background:rgba(11,12,14,.94);color:#F5F7FA;border:var(--sw-1) solid rgba(255,255,255,.16);
   font-family:var(--mono);font-size:var(--fs-micro);font-weight:600;white-space:nowrap;
   opacity:0;transform:translate(-50%,-115%);transition:opacity .12s}
 .x-tip.on{opacity:1}
@@ -279,7 +293,7 @@ svg{display:block;min-width:0;min-height:0}
   transition:border-color .16s,background .16s,transform .16s,box-shadow .16s;
 }
 .s03 .mcard:hover{border-color:color-mix(in srgb,var(--b) 34%,transparent);transform:translateY(-2px)}
-.s03 .mcard.sel{border-color:var(--g);background:rgba(245,183,66,.12);box-shadow:0 0 0 2px color-mix(in srgb,var(--g) 36%,transparent)}
+.s03 .mcard.sel{border-color:var(--g);background:rgba(255,176,32,.12);box-shadow:0 0 0 2px color-mix(in srgb,var(--g) 36%,transparent)}
 .s03 .mcard.rev{cursor:default;transform:none}
 .s03 .mcard.err{animation:s03Shake .32s ease;border-color:var(--r)}
 .s03 .mcard.pop{animation:s03Pop .45s cubic-bezier(.22,1,.36,1)}
@@ -615,11 +629,11 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .s11 .ditem p{margin:0;font-size:var(--fs-body);line-height:1.6;color:var(--sub)}
 .s11 .foot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-5);margin-top:var(--sp-4)}
 .s11 .foot .note{font-family:var(--mono);font-size:var(--fs-micro);color:var(--dim)}
-.s11 .scrim{position:absolute;inset:0;z-index:7;background:rgba(15,23,42,.38);opacity:0;pointer-events:none;transition:opacity .35s}
+.s11 .scrim{position:absolute;inset:0;z-index:7;background:rgba(11,13,19,.4);opacity:0;pointer-events:none;transition:opacity .35s}
 .s11 .scrim.on{opacity:1;pointer-events:auto}
 .s11 .drawer{position:absolute;left:0;right:0;bottom:0;height:640px;background:var(--card);visibility:hidden;pointer-events:none;
   border-top:var(--sw-1) solid var(--line);border-radius:var(--r-panel) var(--r-panel) 0 0;
-  box-shadow:0 -18px 50px rgba(15,23,42,.18);transform:translateY(102%);
+  box-shadow:0 -18px 50px rgba(11,13,19,.18);transform:translateY(102%);
   transition:transform .5s cubic-bezier(.2,.9,.2,1);z-index:8;display:flex;flex-direction:column;padding:var(--sp-5) var(--sp-7)}
 .s11 .drawer.on{transform:none;visibility:visible;pointer-events:auto}
 .s11 .drawer .dh{flex:none;display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--sp-3)}
@@ -633,54 +647,54 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .s11 .drawer ul,.s11 .drawer ol{padding-left:18px;margin:var(--sp-2) 0}
 
 /* 终章深色下的按钮与抽屉 */
-.abyss .btn.solid{color:#06101F}
-.s11.abyss .scrim{background:rgba(2,5,12,.62)}
-.s11.abyss .drawer{background:#0A1122;box-shadow:0 -30px 70px rgba(0,0,0,.55);border-top-color:rgba(148,163,184,.22)}
-.s11.abyss .ditem{border-color:rgba(148,163,184,.18)}
+.abyss .btn.solid{color:#0B0C0E}
+.s11.abyss .scrim{background:rgba(0,0,0,.62)}
+.s11.abyss .drawer{background:#101218;box-shadow:0 -30px 70px rgba(0,0,0,.55);border-top-color:rgba(255,255,255,.14)}
+.s11.abyss .ditem{border-color:rgba(255,255,255,.12)}
 
 /* ============================================================
    舞台 chrome
    ============================================================ */
-.overview{position:fixed;inset:0;z-index:1500;background:rgba(8,12,24,.94);backdrop-filter:blur(8px);display:none;padding:38px}
+.overview{position:fixed;inset:0;z-index:1500;background:rgba(11,12,14,.94);backdrop-filter:blur(8px);display:none;padding:38px}
 .overview.on{display:block}
 .ov-inner{height:100%;overflow:auto;max-width:1720px;margin:0 auto}
-.ov-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--sp-4);color:#E8EFFA}
+.ov-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--sp-4);color:#F5F7FA}
 .ov-top h2{font-family:var(--sans);font-size:var(--fs-num);font-weight:800;letter-spacing:-.03em}
 .ov-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.ov-thumb{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border:var(--sw-1) solid #24324A;border-radius:var(--r-block);
-  background:#080E1E;cursor:pointer;padding:0;transition:border-color .18s,transform .18s}
-.ov-thumb:hover{border-color:#58A6FF;transform:translateY(-2px)}
-.ov-thumb.cur{border-color:#F5B742}
+.ov-thumb{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border:var(--sw-1) solid #2A2D34;border-radius:var(--r-block);
+  background:#0B0C0E;cursor:pointer;padding:0;transition:border-color .18s,transform .18s}
+.ov-thumb:hover{border-color:#4D6BFE;transform:translateY(-2px)}
+.ov-thumb.cur{border-color:#FFB020}
 .ov-thumb .mini{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;pointer-events:none}
 .ov-thumb .mini .slide{position:absolute!important;inset:0;width:1920px;height:1080px;visibility:visible!important;
   opacity:1!important;pointer-events:none!important;transition:none!important;transform:none!important;filter:none!important;display:flex!important}
 .ov-thumb .mini .st1,.ov-thumb .mini .st2,.ov-thumb .mini .st3,.ov-thumb .mini .st4,.ov-thumb .mini .takeaway-bar{opacity:1!important;transform:none!important}
-.ov-thumb .cap{position:absolute;left:0;right:0;bottom:0;padding:6px 10px;background:linear-gradient(180deg,transparent,rgba(4,8,18,.9));
-  color:#E8EFFA;font-size:var(--fs-micro);font-weight:700;text-align:left;z-index:3}
+.ov-thumb .cap{position:absolute;left:0;right:0;bottom:0;padding:6px 10px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.9));
+  color:#F5F7FA;font-size:var(--fs-micro);font-weight:700;text-align:left;z-index:3}
 .progress{position:fixed;left:0;top:0;height:2px;width:100%;z-index:1300;pointer-events:none}
-.progress i{display:block;height:100%;width:0;background:#2563EB;transition:width .4s ease,background .5s}
+.progress i{display:block;height:100%;width:0;background:var(--b);transition:width .4s ease,background .5s}
 .pageno{position:absolute;left:22px;bottom:24px;z-index:6;font-family:var(--mono);font-size:var(--fs-micro);
-  color:#475569;pointer-events:none;transition:color .4s}
+  color:#6F767D;pointer-events:none;transition:color .4s}
 .pageno b{font-size:var(--fs-body);font-weight:800}
 .pageno em{font-style:normal;opacity:.5;margin:0 2px}
 .hint{position:fixed;left:50%;bottom:88px;transform:translate(-50%,8px);z-index:1400;display:flex;gap:var(--sp-4);
-  padding:var(--sp-2) var(--sp-4);border-radius:var(--r-chip);background:rgba(8,14,28,.92);
-  border:var(--sw-1) solid rgba(148,163,184,.28);color:#CBD5E1;font-family:var(--mono);font-size:var(--fs-micro);
+  padding:var(--sp-2) var(--sp-4);border-radius:var(--r-chip);background:rgba(11,12,14,.92);
+  border:var(--sw-1) solid rgba(255,255,255,.16);color:#D3D7DE;font-family:var(--mono);font-size:var(--fs-micro);
   opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;white-space:nowrap}
 .hint.on{opacity:1;transform:translate(-50%,0)}
 .hint kbd{font-family:inherit;border:var(--sw-1) solid currentColor;border-radius:var(--r-bar);padding:0 var(--sp-1);font-size:var(--fs-micro);opacity:.8}
 .nav-edge{position:fixed;top:50%;transform:translateY(-50%);z-index:1290;width:48px;height:48px;border-radius:50%;
-  border:var(--sw-1) solid rgba(148,163,184,.18);background:transparent;color:#64748B;
+  border:var(--sw-1) solid rgba(255,255,255,.16);background:transparent;color:#6F767D;
   display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:.12;transition:.25s}
-.nav-edge:hover{opacity:.85;border-color:rgba(148,163,184,.5)}
+.nav-edge:hover{opacity:.85;border-color:rgba(255,255,255,.4)}
 .nav-edge.l{left:14px} .nav-edge.r{right:14px}
 .nav-edge svg{width:20px;height:20px;fill:currentColor}
 .laser{position:fixed;left:0;top:0;z-index:1600;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;
-  background:#FF2D2D;box-shadow:0 0 0 4px rgba(255,45,45,.25),0 0 22px 6px rgba(255,45,45,.55);pointer-events:none;display:none}
+  background:#FF6900;box-shadow:0 0 0 4px rgba(255,105,0,.25),0 0 22px 6px rgba(255,105,0,.55);pointer-events:none;display:none}
 body.laser-on .laser{display:block}
 body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
 .toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,8px);z-index:1700;padding:var(--sp-2) var(--sp-4);
-  border-radius:var(--r-chip);background:rgba(8,14,28,.94);border:var(--sw-1) solid rgba(148,163,184,.3);
+  border-radius:var(--r-chip);background:rgba(11,12,14,.94);border:var(--sw-1) solid rgba(255,255,255,.16);
   color:#fff;font-size:var(--fs-micro);font-weight:700;opacity:0;pointer-events:none;transition:.25s}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
@@ -701,10 +715,117 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
   .progress,.pageno,.hint,.nav-edge,.overview,.laser,.toast,.x-tip,.s11 .scrim{display:none!important}
   .s11 .drawer{display:none!important}
 }
+/* ============================================================
+   青春色覆盖层（2026-12-09）—— 只换颜色，不动结构 / 字号 / 动效
+   ============================================================ */
+#youth-palette{
+  --paper-bg:#FFFFFF;--vp-bg:#0B0C0E;
+  --b:#4D6BFE;--r:#FF6900;--t:#06B6D4;--g:#A65A00;
+  --amber:#FFB020;--pink:#F43F85;--violet:#8B5CF6;--green:#10B981;
+  --safe-orange:#C2410C;--safe-pink:#BE185D;--safe-cyan:#0E7490;
+  --safe-violet:#6D28D9;--safe-amber:#A65A00;--safe-green:#047857;
+  --safe-blue:#3B54D6;--safe-blue-dk:#8AA0FF;
+}
+#youth-palette .slide.paper{
+  background:#FFFFFF;color:var(--ink);
+  --bg:#FFFFFF;--card:#FFFFFF;--card2:#F5F6F8;--line:#E4E7EE;
+  --ink:#0B0D13;--sub:#4E555B;--dim:#6F767D;
+  --b:#4D6BFE;--g:#A65A00;--r:#FF6900;--t:#06B6D4;
+}
+#youth-palette .slide.abyss{
+  background:#0B0C0E;color:#F5F7FA;
+  --bg:#0B0C0E;--card:rgba(24,27,33,.72);--card2:rgba(32,35,42,.8);--line:rgba(255,255,255,.14);
+  --ink:#F5F7FA;--sub:#A8AEB8;--dim:#7C838C;
+  --b:#4D6BFE;--g:#FFB020;--r:#FF6900;--t:#06B6D4;
+}
+/* 结论色：亮琥珀只做色块，小字用同色系深色 */
+#youth-palette .ct.gold::before{background:var(--amber)}
+#youth-palette .paper .btn.gold{color:var(--b);border-color:color-mix(in srgb,var(--b) 42%,transparent);background:color-mix(in srgb,var(--b) 7%,transparent)}
+#youth-palette .paper .btn.gold:hover{background:color-mix(in srgb,var(--b) 16%,transparent)}
+
+/* S01 封面：黑底、696.7 琥珀、脉冲线钴蓝，其余退墨/灰 */
+#youth-palette .s01 h1 .hl{color:var(--ink)}
+#youth-palette .s01 .anchors i{color:var(--dim)}
+#youth-palette .s01 .cta{color:var(--ink);border-bottom-color:rgba(245,247,250,.4)}
+
+/* S03 连线：连对绿、错配粉、选中琥珀 */
+#youth-palette .s03 .cnt.ok{color:var(--safe-green)}
+#youth-palette .s03 .mcard .case{color:var(--safe-green)}
+#youth-palette .s03 .mcard.err{border-color:var(--pink)}
+#youth-palette .s03 .mcard.sel{border-color:var(--amber);box-shadow:0 0 0 2px color-mix(in srgb,var(--amber) 36%,transparent)}
+
+/* S04 逆势案例：UWANT 绿、彩虹粉，跌幅小字用安全橙 */
+#youth-palette .s04 .rlabel{color:var(--safe-cyan)}
+#youth-palette .s04 .ccard[data-id="uwant"]{border-left-color:var(--green)}
+#youth-palette .s04 .ccard[data-id="rainbow"]{border-left-color:var(--pink)}
+#youth-palette .s04 .ccard[data-id="uwant"].on{border-color:color-mix(in srgb,var(--green) 46%,transparent);border-left-color:var(--green)}
+#youth-palette .s04 .ccard[data-id="rainbow"].on{border-color:color-mix(in srgb,var(--pink) 46%,transparent);border-left-color:var(--pink)}
+#youth-palette .s04 .ccard[data-id="uwant"] .chero b{color:var(--safe-green)}
+#youth-palette .s04 .ccard[data-id="rainbow"] .chero b{color:var(--safe-pink)}
+
+/* S05 大促悖论：同款降价青、均价上涨橙、高客单结构钴蓝 */
+#youth-palette .s05 .pre-lock .pair .pv span,
+#youth-palette .s05 .pre-lock .pair .vs{color:var(--sub)}
+#youth-palette .s05 .cut-row .pct{color:var(--safe-cyan)}
+#youth-palette .s05 .l1-bar i{background:var(--dim)}
+#youth-palette .s05 .l1-bar.g i{background:var(--b)}
+#youth-palette .s05 .t5row .rk,#youth-palette .s05 .t5row .s{color:var(--ink)}
+#youth-palette .s05 .asp-box .jump{color:var(--safe-orange)}
+#youth-palette .s05 .pre-lock .q,#youth-palette .s05 .pre-lock .skel-mark{color:var(--b)}
+
+/* S06 国补：跌幅小字安全橙 */
+#youth-palette .s06 .dbvals em{color:var(--safe-orange)}
+#youth-palette .s06 .callout b{color:var(--safe-orange)}
+
+/* S07 集中度：TOP5 标签琥珀，结论小字安全琥珀 */
+#youth-palette .s07 .c-g{fill:var(--amber)}
+#youth-palette .s09 .lb.ink{fill:#000}
+#youth-palette .s07 #s07RibLbl,
+#youth-palette .s07 #s07BlineStat{color:var(--sub)}
+#youth-palette .s07 .t3card .r{color:var(--safe-amber)}
+
+/* S08 空净：彩蛋用琥珀，告警小字安全琥珀 */
+#youth-palette .s08 .ncbar .warn{color:var(--safe-amber)}
+
+/* S10 沙盘：三个人设同色系钴蓝描边；对策条琥珀 */
+#youth-palette .s10 .pst{color:var(--b);border-color:color-mix(in srgb,var(--b) 36%,transparent);background:color-mix(in srgb,var(--b) 7%,transparent)}
+#youth-palette .s10 .pst:hover{background:color-mix(in srgb,var(--b) 14%,transparent)}
+#youth-palette .s10 .pst[aria-pressed="true"]{background:var(--b);border-color:var(--b);color:#fff}
+#youth-palette .s10 .compbar i:nth-child(2){background:var(--pink)}
+#youth-palette .s10 .rule{border-left-color:var(--amber)}
+#youth-palette .s10 .rule b{color:var(--safe-amber)}
+
+/* S11 收束：quote 退灰，三条决策钴蓝 / 橙 / 青 */
+#youth-palette .s11 .quote .qm{color:var(--dim)}
+#youth-palette .s11 .ditem:nth-child(1) .dn{color:var(--b)}
+#youth-palette .s11 .ditem:nth-child(2) .dn{color:var(--r)}
+#youth-palette .s11 .ditem:nth-child(3) .dn{color:var(--t)}
+
+/* 白底钴蓝小字 → --safe-blue；黑底钴蓝小字 → --safe-blue-dk
+   #4D6BFE 只留给图表填充 / 描边 / 大数字 */
+#youth-palette .paper .hd .kick,
+#youth-palette .paper.s02 .src .n em,
+#youth-palette .paper.s06 .dbvals b,
+#youth-palette .paper.s08 .qnow,
+#youth-palette .paper.s10 .slip .h b{color:var(--safe-blue)}
+#youth-palette .abyss.s01 .kicker,
+#youth-palette .abyss.s11 .drawer h4{color:var(--safe-blue-dk)}
+#youth-palette .paper .btn:not(.solid){color:var(--safe-blue);border-color:color-mix(in srgb,var(--safe-blue) 42%,transparent)}
+#youth-palette .paper .btn.gold{color:var(--safe-blue);border-color:color-mix(in srgb,var(--safe-blue) 42%,transparent);background:color-mix(in srgb,var(--safe-blue) 7%,transparent)}
+#youth-palette .paper .btn.gold:hover{background:color-mix(in srgb,var(--safe-blue) 16%,transparent)}
+#youth-palette .paper .btn.solid,
+#youth-palette .abyss .btn.solid{background:var(--safe-blue);border-color:var(--safe-blue);color:#fff}
+#youth-palette .paper .btn[aria-pressed="true"],
+#youth-palette .paper .seg button[aria-pressed="true"]{background:var(--safe-blue);border-color:var(--safe-blue);color:#fff}
+#youth-palette .abyss .seg button[aria-pressed="true"]{background:var(--safe-blue);color:#fff}
+#youth-palette .abyss .btn:not(.solid){color:var(--safe-blue-dk);border-color:color-mix(in srgb,var(--safe-blue-dk) 42%,transparent)}
+#youth-palette .s10 .pst{color:var(--safe-blue);border-color:color-mix(in srgb,var(--safe-blue) 36%,transparent);background:color-mix(in srgb,var(--safe-blue) 7%,transparent)}
+#youth-palette .s10 .pst:hover{background:color-mix(in srgb,var(--safe-blue) 14%,transparent)}
+#youth-palette .s10 .pst[aria-pressed="true"]{background:var(--safe-blue);border-color:var(--safe-blue);color:#fff}
 
 </style>
 </head>
-<body>
+<body id="youth-palette">
 <div class="deck-viewport" id="viewport">
 <div class="deck-stage" id="stage">
 
@@ -754,8 +875,8 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
         <div class="lbody"><h3>平均跌一成四，底下冰火两重天</h3>
           <p>暖风机与电热毯一年少卖 11.6 亿拖垮均值；同一年，大疆 ROMO 跨界扫地机翻倍、UWANT 靠除螨仪逆势涨 58.5%。</p></div>
         <div class="lmini">
-          <div class="mm"><span>暖风机+电热毯</span><i class="trk"><i style="width:100%;background:var(--r)"></i></i><b style="color:var(--r)">-11.6 亿</b></div>
-          <div class="mm"><span>大疆 ROMO</span><i class="trk"><i style="width:62%;background:var(--t)"></i></i><b style="color:var(--t)">+122%</b></div>
+          <div class="mm"><span>暖风机+电热毯</span><i class="trk"><i style="width:100%;background:var(--r)"></i></i><b style="color:var(--safe-orange)">-11.6 亿</b></div>
+          <div class="mm"><span>大疆 ROMO</span><i class="trk"><i style="width:62%;background:var(--b)"></i></i><b style="color:var(--safe-blue)">+122%</b></div>
         </div>
       </article>
       <article class="lrow">
@@ -764,8 +885,8 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
         <div class="lbody"><h3>同款降价促销，行业均价反涨七成</h3>
           <p>2026 双11 超过六成同款确实降价，全行业单件成交均价却从 238 涨到 404 元——大促不是便宜场，是大件收割场。</p></div>
         <div class="lmini">
-          <div class="mm"><span>同款实付中位</span><i class="trk"><i style="width:8%;background:var(--t)"></i></i><b style="color:var(--t)">-1.93%</b></div>
-          <div class="mm"><span>行业单件均价</span><i class="trk"><i style="width:100%;background:var(--g)"></i></i><b style="color:var(--g)">+69.9%</b></div>
+          <div class="mm"><span>同款实付中位</span><i class="trk"><i style="width:8%;background:var(--t)"></i></i><b style="color:var(--safe-cyan)">-1.93%</b></div>
+          <div class="mm"><span>行业单件均价</span><i class="trk"><i style="width:100%;background:var(--r)"></i></i><b style="color:var(--safe-orange)">+69.9%</b></div>
         </div>
       </article>
       <article class="lrow">
@@ -774,8 +895,8 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
         <div class="lbody"><h3>退补后卖主机全跌，卖耗材四季收租</h3>
           <p>国补断崖后 618 首超双11；靠天吃饭的取暖器波动高达 0.77，配套滤芯耗材波动仅 0.24 且逆势正增长 +11.7%。</p></div>
         <div class="lmini">
-          <div class="mm"><span>强季节盘</span><i class="trk"><i style="width:100%;background:var(--r)"></i></i><b style="color:var(--r)">0.77</b></div>
-          <div class="mm"><span>纯耗材盘</span><i class="trk"><i style="width:31%;background:var(--t)"></i></i><b style="color:var(--t)">0.24</b></div>
+          <div class="mm"><span>强季节盘</span><i class="trk"><i style="width:100%;background:var(--r)"></i></i><b style="color:var(--safe-orange)">0.77</b></div>
+          <div class="mm"><span>纯耗材盘</span><i class="trk"><i style="width:31%;background:var(--t)"></i></i><b style="color:var(--safe-cyan)">0.24</b></div>
         </div>
       </article>
     </div>
@@ -835,7 +956,7 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
       <h2>少卖 46.9 亿：传统取暖塌方，新刚需黑马暴涨</h2>
       <div class="scope">左表：生活电器 108 子类（Y2 vs Y1 亿元） · 右卡：TOP100 真实品牌/单品</div>
     </div>
-    <div class="side"><span>Y2 总变化</span><b style="color:var(--r)">-46.89 亿</b></div>
+    <div class="side"><span>Y2 总变化</span><b style="color:var(--safe-orange)">-46.89 亿</b></div>
   </header>
   <div class="bd">
     <div class="main">
@@ -902,9 +1023,9 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
           <div class="q">?</div>
           <h3>超过六成同款在降价，<br>全行业「单件成交均价」却从 238 涨到 404 元</h3>
           <div class="pair">
-            <div class="pv"><span>同款实付中位数</span><b style="color:var(--t)">-1.93%</b></div>
+            <div class="pv"><span>同款实付中位数</span><b style="color:var(--safe-cyan)">-1.93%</b></div>
             <div class="vs">vs</div>
-            <div class="pv"><span>行业单件成交均价</span><b style="color:var(--g)">+69.9%</b></div>
+            <div class="pv"><span>行业单件成交均价</span><b style="color:var(--safe-orange)">+69.9%</b></div>
           </div>
           <button class="btn gold" id="s05Btn" type="button" style="font-size:var(--fs-body);padding:var(--sp-3) var(--sp-6)">两步拆穿结构真相</button>
         </div>
@@ -917,7 +1038,7 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
               <span class="scope-inline">扫地机器人 + 洗地机 + 吸尘器</span>
             </div>
             <div class="l1-row"><span>平时常规周</span><span class="l1-bar"><i id="s05L1a"></i></span><span class="v" id="s05L1aV">30.0%</span></div>
-            <div class="l1-row"><span>大促周</span><span class="l1-bar g"><i id="s05L1b"></i></span><span class="v" id="s05L1bV" style="color:var(--g)">41.7%</span></div>
+            <div class="l1-row"><span>大促周</span><span class="l1-bar g"><i id="s05L1b"></i></span><span class="v" id="s05L1bV" style="color:var(--safe-blue)">41.7%</span></div>
           </div>
           <div class="top5-wrap">
             <div class="ct" style="margin:0">原因二：2026-11-09 全网 TOP5 清一色 4 千+ 旗舰扫地机</div>
@@ -994,7 +1115,7 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
       <h2>集中度从 3.4% 翻到 8.6%，真正稳赚的是滤芯和耗材</h2>
       <div class="scope">左右分表：左＝单周 TOP100 占比 · 右＝112 周全类目主机 vs 耗材同比</div>
     </div>
-    <div class="side"><span>纯耗材类目 · 同比</span><b style="color:var(--t)">+11.7%</b></div>
+    <div class="side"><span>纯耗材类目 · 同比</span><b style="color:var(--safe-cyan)">+11.7%</b></div>
   </header>
   <div class="bd">
     <div class="main">
@@ -1037,7 +1158,7 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
       <h2>雾霾退场，空气净化器为什么还是最抗跌？</h2>
       <div class="scope">顶栏&amp;左图：空净全类目（48.34 亿） · 右图：空净 TOP100 家用样本（覆盖 69.1%，多标签）</div>
     </div>
-    <div class="side"><span>Y2 全年同比</span><b style="color:var(--t)">-4.17%</b></div>
+    <div class="side"><span>Y2 全年同比</span><b style="color:var(--safe-cyan)">-4.17%</b></div>
   </header>
   <div class="bd">
     <div class="stats st2">
@@ -1054,7 +1175,7 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
       <div class="mod pane">
         <div class="phead">
           <div class="ct teal" style="margin:0">9 季度购买理由迁移</div>
-          <span class="mono" style="font-size:var(--fs-micro);font-weight:700;color:var(--b)" id="s08Q">—</span>
+          <span class="mono" style="font-size:var(--fs-micro);font-weight:700;color:var(--safe-blue)" id="s08Q">—</span>
         </div>
         <div class="kpis" id="s08Kpis"></div>
         <div class="scenes"><svg id="s08Scenes" aria-label="6大需求场景9季度渗透率"></svg></div>
@@ -1143,17 +1264,17 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
         <div class="slip">
           <div class="h"><span>1. 强季节盘（暖风机/风扇/电热毯）</span><b id="s10W1">30%</b></div>
           <input type="range" id="s10S1" min="0" max="100" step="5" value="30" aria-label="强季节盘预算权重">
-          <div class="f">单盘实测：波动 0.77 · 谷底 0.15× · 同比 <span style="color:var(--r)">-26.1%</span></div>
+          <div class="f">单盘实测：波动 0.77 · 谷底 0.15× · 同比 <span style="color:var(--safe-orange)">-26.1%</span></div>
         </div>
         <div class="slip">
           <div class="h"><span>2. 大促主机盘（扫地机/洗地机）</span><b id="s10W2">40%</b></div>
           <input type="range" id="s10S2" min="0" max="100" step="5" value="40" aria-label="大促主机盘预算权重">
-          <div class="f">单盘实测：波动 0.66 · 谷底 0.40× · 同比 <span style="color:var(--r)">-11.8%</span></div>
+          <div class="f">单盘实测：波动 0.66 · 谷底 0.40× · 同比 <span style="color:var(--safe-orange)">-11.8%</span></div>
         </div>
         <div class="slip">
           <div class="h"><span>3. 稳态耗材盘（扫/洗地机配件耗材）</span><b id="s10W3">30%</b></div>
           <input type="range" id="s10S3" min="0" max="100" step="5" value="30" aria-label="稳态耗材盘预算权重">
-          <div class="f">单盘实测：波动 0.24 · 谷底 0.66× · 同比 <span style="color:var(--t)">+11.7%</span></div>
+          <div class="f">单盘实测：波动 0.24 · 谷底 0.66× · 同比 <span style="color:var(--safe-cyan)">+11.7%</span></div>
         </div>
         <button class="btn gold rules-btn" id="s10RulesBtn" type="button">展开 3 条真实经营对策</button>
       </div>
@@ -1351,12 +1472,12 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
 
     const defs = S('defs', {}, svg);
     const sg = S('linearGradient', { id: 's01Grad', x1: '0', y1: '0', x2: '1', y2: '0' }, defs);
-    S('stop', { offset: '0', 'stop-color': '#58A6FF' }, sg);
-    S('stop', { offset: '.55', 'stop-color': '#2DD4BF' }, sg);
-    S('stop', { offset: '1', 'stop-color': '#F5B742' }, sg);
+    S('stop', { offset: '0', 'stop-color': '#4D6BFE' }, sg);
+    S('stop', { offset: '.55', 'stop-color': '#6E86FF' }, sg);
+    S('stop', { offset: '1', 'stop-color': '#A9B7FF' }, sg);
     const ag = S('linearGradient', { id: 's01Area', x1: '0', y1: '0', x2: '0', y2: '1' }, defs);
-    S('stop', { offset: '0', 'stop-color': '#58A6FF', 'stop-opacity': '.26' }, ag);
-    S('stop', { offset: '1', 'stop-color': '#58A6FF', 'stop-opacity': '0' }, ag);
+    S('stop', { offset: '0', 'stop-color': '#4D6BFE', 'stop-opacity': '.26' }, ag);
+    S('stop', { offset: '1', 'stop-color': '#4D6BFE', 'stop-opacity': '0' }, ag);
 
     for (let k = 0; k <= 2; k++) {
       const y = TOP + (BOT - TOP) * k / 2;
@@ -1368,10 +1489,10 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
     const line = S('path', { d, fill: 'none', stroke: 'url(#s01Grad)', 'stroke-width': 2.8, 'stroke-linejoin': 'round' }, svg);
 
     const markers = [
-      { w: '2024-10-21', label: '24 双11抢跑 15.3亿', col: '#58A6FF' },
-      { w: '2025-06-16', label: '25 618 11.4亿', col: '#2DD4BF' },
-      { w: '2025-10-20', label: '峰值周 17.27亿（国补+双11）', col: '#F5B742' },
-      { w: '2026-11-09', label: '26 双11 13.07亿', col: '#FB7185' },
+      { w: '2024-10-21', label: '24 双11抢跑 15.3亿', col: 'var(--b)' },
+      { w: '2025-06-16', label: '25 618 11.4亿', col: 'var(--t)' },
+      { w: '2025-10-20', label: '峰值周 17.27亿（国补+双11）', col: 'var(--ink)' },
+      { w: '2026-11-09', label: '26 双11 13.07亿', col: 'var(--pink)' },
     ];
     const dots = markers.map(m => {
       const idx = WEEKS.indexOf(m.w);
@@ -1381,7 +1502,7 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
       S('line', { x1: cx, y1: cy - 8, x2: cx, y2: cy - 20, stroke: m.col, 'stroke-width': 1, opacity: .75 }, g);
       S('circle', { cx, cy, r: 5, fill: m.col, stroke: 'var(--bg)', 'stroke-width': 2 }, g);
       T(g, cx, clamp(cy - 28, 18, BOT - 8), m.label, 'tk', {
-        'text-anchor': idx > 95 ? 'end' : 'middle', fill: m.col, 'font-weight': '700'
+        'text-anchor': idx > 95 ? 'end' : 'middle', fill: 'var(--ink)', 'font-weight': '700'
       });
       return g;
     }).filter(Boolean);
@@ -1389,8 +1510,8 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
     T(svg, L, BOT + 32, '第 1 周 · ' + WEEKS[0], 'tk');
     T(svg, R, BOT + 32, '第 112 周 · ' + WEEKS[111], 'tk', { 'text-anchor': 'end' });
 
-    const cross = S('line', { x1: 0, y1: TOP, x2: 0, y2: BOT, stroke: 'var(--g)', 'stroke-width': 1.4, 'stroke-dasharray': '4 4', opacity: 0 }, svg);
-    const cDot = S('circle', { cx: 0, cy: 0, r: 5, fill: 'var(--g)', stroke: 'var(--bg)', 'stroke-width': 2, opacity: 0 }, svg);
+    const cross = S('line', { x1: 0, y1: TOP, x2: 0, y2: BOT, stroke: 'var(--ink)', 'stroke-width': 1.4, 'stroke-dasharray': '4 4', opacity: 0 }, svg);
+    const cDot = S('circle', { cx: 0, cy: 0, r: 5, fill: 'var(--ink)', stroke: 'var(--bg)', 'stroke-width': 2, opacity: 0 }, svg);
     const hit = S('rect', { x: L, y: TOP - 20, width: R - L, height: BOT - TOP + 24, fill: 'transparent', style: 'cursor:crosshair' }, svg);
     hit.addEventListener('pointermove', e => {
       const r = svg.getBoundingClientRect();
@@ -1456,7 +1577,8 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
     const L = 64, R = w - 32, TOP = 40, BOT = h - 72;
     const items = D.s03_blind.items;
     const codes = ['A', 'B', 'C', 'D'];
-    const cols = ['var(--r)', 'var(--g)', 'var(--t)', 'var(--b)'];
+    const cols = ['var(--r)', 'var(--pink)', 'var(--t)', 'var(--b)'];
+    const txtCols = ['var(--safe-orange)', 'var(--safe-pink)', 'var(--safe-cyan)', 'var(--safe-blue)'];
     const ymax = 30, yScale = v => Math.pow(v, 0.70), yMaxS = yScale(ymax);
     const xf = i => L + (R - L) * i / 111;
     const yf = v => BOT - (BOT - TOP) * yScale(v) / yMaxS;
@@ -1479,8 +1601,8 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
       const i = WEEKS.indexOf(lm.w);
       if (i < 0) return;
       const x = xf(i), ty = BOT + (lm.row ? 46 : 24);
-      S('line', { x1: x, y1: TOP, x2: x, y2: ty - 14, stroke: 'rgba(148,163,184,.28)', 'stroke-width': 1, 'stroke-dasharray': '3 4' }, svg);
-      T(svg, x, ty, lm.lbl, 'tk', { 'text-anchor': 'middle', fill: '#CBD5E1' });
+      S('line', { x1: x, y1: TOP, x2: x, y2: ty - 14, stroke: 'var(--line)', 'stroke-width': 1, 'stroke-dasharray': '3 4' }, svg);
+      T(svg, x, ty, lm.lbl, 'tk', { 'text-anchor': 'middle', fill: 'var(--dim)' });
     });
 
     const paths = items.map((it, k) => {
@@ -1491,12 +1613,12 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
       }, g);
       const px = xf(it.peak_idx), py = yf(it.peak_mult);
       T(g, px, Math.max(TOP + 14, py - 12), codes[k], 'tk', {
-        'text-anchor': it.peak_idx > 96 ? 'end' : 'middle', fill: cols[k], 'font-weight': '800', 'font-size': '18'
+        'text-anchor': it.peak_idx > 96 ? 'end' : 'middle', fill: txtCols[k], 'font-weight': '800', 'font-size': '18'
       });
       const beacon = S('g', { style: 'opacity:0;transition:opacity .35s ease' }, g);
       S('line', { x1: px, y1: py, x2: px, y2: BOT, stroke: cols[k], 'stroke-width': 1.4, 'stroke-dasharray': '4 3', opacity: .78 }, beacon);
       S('circle', { cx: px, cy: py, r: 6, fill: cols[k], stroke: 'var(--bg)', 'stroke-width': 2 }, beacon);
-      const tag = T(beacon, px, Math.max(TOP + 16, py - 26), '', 'tk', { 'text-anchor': it.peak_idx > 96 ? 'end' : 'middle', fill: cols[k], 'font-weight': '800' });
+      const tag = T(beacon, px, Math.max(TOP + 16, py - 26), '', 'tk', { 'text-anchor': it.peak_idx > 96 ? 'end' : 'middle', fill: txtCols[k], 'font-weight': '800' });
       return { g, p, beacon, tag, it, k };
     });
 
@@ -1514,7 +1636,7 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
     const lCards = items.map((it, k) => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'mcard'; b.dataset.k = k;
-      b.innerHTML = `<div class="top"><span class="ttl" style="color:${cols[k]}"><span class="dot"></span>曲线 ${codes[k]}</span><span class="pill">待连线</span></div>
+      b.innerHTML = `<div class="top"><span class="ttl" style="color:${txtCols[k]}"><span class="dot"></span>曲线 ${codes[k]}</span><span class="pill">待连线</span></div>
         <div class="sub">${it.clue_timing} · 同比 <b>${pc(it.yoy, 1)}</b></div>
         <div class="case"></div><span class="anch"></span>`;
       b.querySelector('.dot').style.background = cols[k];
@@ -1594,8 +1716,8 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
       });
       lc.querySelector('.anch').style.background = cols[k];
       rc.querySelector('.anch').style.background = cols[k];
-      const lp = lc.querySelector('.pill'); lp.textContent = `峰值 ${nf(it.peak_mult, 1)}×`; lp.style.background = cols[k];
-      const rp = rc.querySelector('.pill'); rp.textContent = `✓ ${codes[k]}`; rp.style.background = cols[k];
+      const lp = lc.querySelector('.pill'); lp.textContent = `峰值 ${nf(it.peak_mult, 1)}×`; lp.style.background = txtCols[k];
+      const rp = rc.querySelector('.pill'); rp.textContent = `✓ ${codes[k]}`; rp.style.background = txtCols[k];
       rc.querySelector('.case').textContent = it.case_title;
       po.tag.textContent = `${it.name} ${nf(it.peak_mult, 1)}×`;
       po.beacon.style.opacity = '1';
@@ -1653,10 +1775,11 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
         b.type = 'button';
         b.className = 'brow' + (activeItem && activeItem.id === x.id ? ' on' : '');
         const pct = Math.abs(isDrop ? x.delta_yi : x.yoy) / maxAbs * 100;
-        const col = isDrop ? 'var(--r)' : 'var(--t)';
+        const col = isDrop ? 'var(--r)' : 'var(--b)';
+        const tcol = isDrop ? 'var(--safe-orange)' : 'var(--safe-blue)';
         b.innerHTML = `<span class="nm">${x.id}</span>
           <span class="track"><i class="fill" style="width:${pct.toFixed(1)}%;background:${col}"></i></span>
-          <span class="val" style="color:${col}">${x.delta_yi >= 0 ? '+' : ''}${nf(x.delta_yi, 2)}亿 (${pc(x.yoy, 1)})</span>`;
+          <span class="val" style="color:${tcol}">${x.delta_yi >= 0 ? '+' : ''}${nf(x.delta_yi, 2)}亿 (${pc(x.yoy, 1)})</span>`;
         b.addEventListener('click', () => {
           activeItem = x;
           $$('.brow', listEl).forEach((el, k) => el.classList.toggle('on', k === idx));
@@ -1681,7 +1804,7 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
         $$('.ccard', casesEl).forEach(el => el.classList.remove('on'));
         $$('.brow', listEl).forEach(el => el.classList.remove('on'));
         b.classList.add('on');
-        const col = c.id === 'uwant' ? 'var(--t)' : c.id === 'rainbow' ? 'var(--r)' : 'var(--b)';
+        const col = c.id === 'uwant' ? 'var(--green)' : c.id === 'rainbow' ? 'var(--pink)' : 'var(--b)';
         drawPreview(c.title + '：Y1 vs Y2 周销额', c.y1_52w, c.y2_52w, col);
       });
       casesEl.appendChild(b);
@@ -1724,14 +1847,14 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
         $$('#s04Mode button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
         activeItem = (mode === 'drops' ? cal.drops : cal.grows)[0];
         renderBars();
-        const col = mode === 'drops' ? 'var(--r)' : 'var(--t)';
+        const col = mode === 'drops' ? 'var(--r)' : 'var(--b)';
         drawPreview(activeItem.id + '：Y1 vs Y2 52 周走势', activeItem.y1_52w, activeItem.y2_52w, col);
       });
     });
 
     function enter() {
       renderBars();
-      const col = mode === 'drops' ? 'var(--r)' : 'var(--t)';
+      const col = mode === 'drops' ? 'var(--r)' : 'var(--b)';
       drawPreview(activeItem.id + '：Y1 vs Y2 52 周走势', activeItem.y1_52w, activeItem.y2_52w, col);
     }
     function reset() {
@@ -1778,7 +1901,7 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
       const bw = (R - L) / lad.length * .52;
       const rect = S('rect', {
         x: xf(i) - bw / 2, y: yf(p.asp), width: bw, height: BOT - yf(p.asp), rx: 3,
-        class: i === 0 ? 'c-b' : 'c-g', 'fill-opacity': .9
+        class: i === 0 ? 'c-b' : 'c-r', 'fill-opacity': .9
       }, svg);
       rect.style.transformOrigin = `${xf(i)}px ${BOT}px`;
       T(svg, xf(i), yf(p.asp) - 10, nf(p.asp, 0) + ' 元', 'tk ink', { 'text-anchor': 'middle', 'font-weight': '800', 'font-size': '18' });
@@ -1833,8 +1956,8 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
     const yf = v => BOT - (BOT - TOP) * v / max;
     const defs = S('defs', {}, svg);
     const grad = S('linearGradient', { id: 's06Bar', x1: '0', y1: '0', x2: '0', y2: '1' }, defs);
-    S('stop', { offset: '0', 'stop-color': '#6EA8FF' }, grad);
-    S('stop', { offset: '1', 'stop-color': '#1A5FD0' }, grad);
+    S('stop', { offset: '0', 'stop-color': '#7A90FF' }, grad);
+    S('stop', { offset: '1', 'stop-color': '#4D6BFE' }, grad);
     const mk = S('marker', { id: 's06Arrow', viewBox: '0 0 10 10', refX: '8', refY: '5', markerWidth: '6', markerHeight: '6', orient: 'auto' }, defs);
     S('path', { d: 'M0,0L10,5L0,10Z', fill: 'var(--r)' }, mk);
     const cp = S('clipPath', { id: 's06Cp' }, defs);
@@ -1846,7 +1969,7 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
     const gLbl = S('g', { 'clip-path': 'url(#s06Cp)' }, svg);
     const gDots = S('g', { 'clip-path': 'url(#s06Cp)' }, svg);
     const gArrow = S('g', {}, svg);
-    const lineC = S('path', { fill: 'none', class: 's-g', 'stroke-width': 2.8, 'stroke-linejoin': 'round' }, gL);
+    const lineC = S('path', { fill: 'none', class: 's-t', 'stroke-width': 2.8, 'stroke-linejoin': 'round' }, gL);
     const bEls = q.map((p, i) => ({
       rect: S('rect', { rx: 3, style: 'transition:fill-opacity .35s' }, gB),
       cap: T(gB, 0, 0, '', 'tk', { 'text-anchor': 'middle', fill: '#FFFFFF', 'font-weight': '800' }),
@@ -1858,17 +1981,17 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
       lineC.style.strokeDasharray = 'none';
       const bw = (R - L) / (dom[1] - dom[0]) * .44;
       const bandX1 = clamp(xf(2.5), L, R), bandX2 = clamp(xf(5.5), L, R);
-      S('rect', { x: bandX1, y: TOP - 28, width: Math.max(0, bandX2 - bandX1), height: BOT - TOP + 56, fill: 'rgba(220,38,38,.055)' }, gBand);
-      if (bandX2 - bandX1 > 120) T(gBand, (bandX1 + bandX2) / 2, TOP - 10, '退潮区', 'tk', { 'text-anchor': 'middle', fill: 'var(--r)', 'font-weight': '700' });
+      S('rect', { x: bandX1, y: TOP - 28, width: Math.max(0, bandX2 - bandX1), height: BOT - TOP + 56, fill: 'rgba(255,105,0,.06)' }, gBand);
+      if (bandX2 - bandX1 > 120) T(gBand, (bandX1 + bandX2) / 2, TOP - 10, '退潮区', 'tk', { 'text-anchor': 'middle', fill: 'var(--safe-orange)', 'font-weight': '700' });
       bEls.forEach((b, i) => {
         const hh = BOT - yf(b.p.strict_pct), cx = xf(i);
         b.rect.setAttribute('x', cx - bw / 2); b.rect.setAttribute('y', yf(b.p.strict_pct));
         b.rect.setAttribute('width', Math.max(6, bw)); b.rect.setAttribute('height', hh);
-        b.rect.setAttribute('fill', i === 5 ? 'var(--r)' : i === 3 ? 'var(--g)' : 'url(#s06Bar)');
+        b.rect.setAttribute('fill', i === 5 ? 'var(--r)' : 'url(#s06Bar)');
         const inside = hh >= 34;
         b.cap.setAttribute('x', cx);
         b.cap.setAttribute('y', i === 3 ? yf(b.p.strict_pct) + 46 : i === 8 ? Math.min(yf(b.p.strict_pct), yf(b.p.broad_pct)) - 14 : inside ? yf(b.p.strict_pct) + 22 : yf(b.p.strict_pct) - 10);
-        b.cap.style.fill = inside ? '#FFFFFF' : 'var(--ink)';
+        b.cap.style.fill = '#000';
         b.cap.textContent = (i === 0 || i === 3 || i === 5 || i === q.length - 1) ? nf(b.p.strict_pct, i === 5 || i === 8 ? 2 : 1) + '%' : '';
         if (i >= dom[0] - 0.1 && i <= dom[1] + 0.1) {
           T(gLbl, cx, BOT + 28, b.p.q, 'lb ink', { 'text-anchor': 'middle', 'font-size': '13' });
@@ -1878,8 +2001,8 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
       lineC.setAttribute('d', polyPath(q.map(x => x.broad_pct), xf, yf));
       q.forEach((p, i) => {
         if (i >= dom[0] - 0.1 && i <= dom[1] + 0.1) {
-          S('circle', { cx: xf(i), cy: yf(p.broad_pct), r: 4, fill: 'var(--g)', stroke: 'var(--bg)', 'stroke-width': 2 }, gDots);
-          if (i === 3 || i === 5) T(gDots, xf(i) + (i === 5 ? 10 : 0), yf(p.broad_pct) - 12, nf(p.broad_pct, 1) + '%', 'tk', { 'text-anchor': i === 5 ? 'start' : 'middle', fill: 'var(--g)', 'font-weight': '700' });
+          S('circle', { cx: xf(i), cy: yf(p.broad_pct), r: 4, fill: 'var(--t)', stroke: 'var(--bg)', 'stroke-width': 2 }, gDots);
+          if (i === 3 || i === 5) T(gDots, xf(i) + (i === 5 ? 10 : 0), yf(p.broad_pct) - 12, nf(p.broad_pct, 1) + '%', 'tk', { 'text-anchor': i === 5 ? 'start' : 'middle', fill: 'var(--safe-cyan)', 'font-weight': '700' });
         }
       });
       [0, 20, 40, 60].forEach(v => {
@@ -1889,7 +2012,7 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
       const ax2 = xf(5);
       if (ax2 >= L && ax2 <= R) {
         S('line', { x1: ax2, y1: yf(50.7), x2: ax2, y2: yf(3.38) - 8, stroke: 'var(--r)', 'stroke-width': 1.4, 'stroke-dasharray': '4 3', 'marker-end': 'url(#s06Arrow)' }, gArrow);
-        T(gArrow, ax2 + 12, (yf(50.7) + yf(3.38)) / 2, '−47.3pp', 'tk', { 'fill': 'var(--r)', 'font-weight': '800', 'font-size': '18' });
+        T(gArrow, ax2 + 12, (yf(50.7) + yf(3.38)) / 2, '−47.3pp', 'tk', { 'fill': 'var(--safe-orange)', 'font-weight': '800', 'font-size': '18' });
       }
     }
     draw();
@@ -1913,15 +2036,15 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
         $('#s06FestBody').innerHTML = `<table class="fest-tbl">
           <thead><tr><th>大促窗口</th><th>2024</th><th>2025</th><th>2026</th></tr></thead>
           <tbody>
-            <tr><td>双11（5周）</td><td>${nf(f.double11_yi['2024'], 2)}</td><td style="color:var(--r)">${nf(f.double11_yi['2025'], 2)}</td><td style="color:var(--r)">${nf(f.double11_yi['2026'], 2)}</td></tr>
-            <tr><td>618（6周）</td><td class="mut">—</td><td>${nf(f.p618_yi['2025'], 2)}</td><td style="color:var(--b)">${nf(f.p618_yi['2026'], 2)}</td></tr>
+            <tr><td>双11（5周）</td><td>${nf(f.double11_yi['2024'], 2)}</td><td style="color:var(--safe-orange)">${nf(f.double11_yi['2025'], 2)}</td><td style="color:var(--safe-orange)">${nf(f.double11_yi['2026'], 2)}</td></tr>
+            <tr><td>618（6周）</td><td class="mut">—</td><td>${nf(f.p618_yi['2025'], 2)}</td><td style="color:var(--safe-green)">${nf(f.p618_yi['2026'], 2)}</td></tr>
           </tbody></table>
-          <div class="fest-note">亿元。2026 年 618 首次反超双11 <b style="color:var(--b)">+6.19 亿</b>。</div>`;
+          <div class="fest-note">亿元。2026 年 618 首次反超双11 <b style="color:var(--safe-green)">+6.19 亿</b>。</div>`;
       } else {
         $('#s06FestHead').textContent = '10 月抢跑红利退潮（-35.5%）';
         $('#s06FestBody').innerHTML = `<table class="fest-tbl">
           <thead><tr><th>年份</th><th>10月预售峰</th><th>双11正日子周</th><th>差额</th></tr></thead>
-          <tbody>${pre.map(p => `<tr><td>${p.year} 年</td><td style="color:${p.year === '2026' ? 'var(--r)' : 'var(--g)'}">${nf(p.oct_yi, 2)}亿</td><td>${nf(p.d11_yi, 2)}亿</td><td style="color:${p.oct_yi > p.d11_yi ? 'var(--g)' : 'var(--r)'}">${p.oct_yi - p.d11_yi >= 0 ? '+' : ''}${nf(p.oct_yi - p.d11_yi, 2)}亿</td></tr>`).join('')}</tbody></table>
+          <tbody>${pre.map(p => `<tr><td>${p.year} 年</td><td style="color:${p.year === '2026' ? 'var(--safe-pink)' : 'var(--ink)'}">${nf(p.oct_yi, 2)}亿</td><td>${nf(p.d11_yi, 2)}亿</td><td style="color:${p.oct_yi > p.d11_yi ? 'var(--safe-amber)' : 'var(--safe-pink)'}">${p.oct_yi - p.d11_yi >= 0 ? '+' : ''}${nf(p.oct_yi - p.d11_yi, 2)}亿</td></tr>`).join('')}</tbody></table>
           <div class="fest-note">2025 年 10 月抢跑国补高达 <b>17.27 亿</b>，断补后暴跌回 <b>11.14 亿</b>。</div>`;
       }
     }
@@ -1990,7 +2113,7 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
     });
     const bars = metrics.map(([key, label], i) => {
       const p0 = P.double11, hh = BOT - yf(p0[key]), bw = (R - L) / 4 * .46;
-      const rect = S('rect', { x: xf(i) - bw / 2, y: yf(p0[key]), width: bw, height: hh, rx: 3, class: i === 0 ? 'c-g' : i === 3 ? 'c-t' : 'c-b', 'fill-opacity': .9 }, svg);
+      const rect = S('rect', { x: xf(i) - bw / 2, y: yf(p0[key]), width: bw, height: hh, rx: 3, class: i === 0 ? 'c-g' : 'c-b', 'fill-opacity': .9 }, svg);
       const val = T(svg, xf(i), yf(p0[key]) - 12, nf(p0[key], 2) + '%', 'tk ink', { 'text-anchor': 'middle', 'font-size': '18', 'font-weight': '800' });
       T(svg, xf(i), BOT + 28, label, 'lb ink', { 'text-anchor': 'middle', 'font-size': '18' });
       return { rect, val, key };
@@ -2089,11 +2212,12 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
     const apLine = S('path', { d: polyPath(arr, xf, yf), fill: 'none', class: 's-t', 'stroke-width': 2.8 }, svg);
     const mean = arr.reduce((s, v) => s + v, 0) / 112;
     S('line', { x1: L, y1: yf(mean), x2: R, y2: yf(mean), class: 's-b', 'stroke-dasharray': '5 5', 'stroke-width': 1.4 }, svg);
-    T(svg, R - 4, TOP + 10, `112周均线 ${nf(mean, 0)} 万元/周`, 'tk', { 'text-anchor': 'end', fill: 'var(--b)', 'font-weight': '700' });
+    T(svg, R - 4, TOP + 10, `112周均线 ${nf(mean, 0)} 万元/周`, 'tk', { 'text-anchor': 'end', fill: 'var(--safe-blue)', 'font-weight': '700' });
     T(svg, L, BOT + 26, WEEKS[0], 'tk'); T(svg, R, BOT + 26, WEEKS[111], 'tk', { 'text-anchor': 'end' });
 
     const q = a.quarters, KEYS = ['除甲醛', '宠物/猫毛', '母婴/过敏', '二手烟', '雾霾/PM2.5', '加湿一体机'];
-    const COL = { '除甲醛': 'var(--b)', '宠物/猫毛': 'var(--g)', '母婴/过敏': 'var(--t)', '二手烟': '#94A3B8', '雾霾/PM2.5': '#64748B', '加湿一体机': '#B8C2D0' };
+    const COL = { '除甲醛': 'var(--b)', '宠物/猫毛': 'var(--pink)', '母婴/过敏': 'var(--t)', '二手烟': 'var(--r)', '雾霾/PM2.5': '#AEB5BD', '加湿一体机': '#C9CED6' };
+    const COLT = { '除甲醛': 'var(--safe-blue)', '宠物/猫毛': 'var(--safe-pink)', '母婴/过敏': 'var(--safe-cyan)', '二手烟': 'var(--safe-orange)', '雾霾/PM2.5': 'var(--dim)', '加湿一体机': 'var(--dim)' };
     $('#s08Kpis').innerHTML = KEYS.map(k => `<span class="kpi"><span class="dot" style="background:${COL[k]}"></span>${k} <b>${nf(q[0][k], 1)}%</b></span>`).join('');
     const sc = $('#s08Scenes'), { w: sw, h: sh } = fit(sc);
     const SL = 64, SR = sw - 156, ST = 24, SB = sh - 52;
@@ -2117,7 +2241,7 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
       for (let i = items.length - 2; i >= 0; i--) items[i].ly = Math.min(items[i].ly, items[i + 1].ly - gap);
       items.forEach(it => {
         S('line', { x1: SR, y1: it.y, x2: SR + 8, y2: it.ly, stroke: COL[it.k], 'stroke-width': 1, opacity: .5 }, sc);
-        T(sc, SR + 12, it.ly + 4, it.k, 'tk', { fill: COL[it.k], 'font-weight': '700' });
+        T(sc, SR + 12, it.ly + 4, it.k, 'tk', { fill: COLT[it.k], 'font-weight': '700' });
       });
     })();
 
@@ -2155,7 +2279,7 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
       ['千元以下台数占', nf(sm0.u1k_vol_share, 1) + '%', 'var(--ink)'],
       ['千元以下金额仅占', nf(sm0.u1k_gmv_share, 1) + '%', 'var(--ink)'],
       ['3千+ 金额贡献', nf(sm0.ge3k_gmv_share, 1) + '%', 'var(--ink)'],
-      ['霍尼韦尔 8千+ 同比', pc(sm0.hw_8k_yoy, 1), 'var(--g)'],
+      ['霍尼韦尔 8千+ 同比', pc(sm0.hw_8k_yoy, 1), 'var(--safe-violet)'],
     ].map(([k, v, c]) => `<div class="ro"><div class="k">${k}</div><div class="v" style="color:${c}">${v}</div></div>`).join('');
     const bSvg = $('#s09Bars'), { w, h } = fit(bSvg);
     const L = 72, R = w - 32, TOP = 40, BOT = h - 120;
@@ -2177,7 +2301,7 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
       T(gBars, R, TOP - 14, '柱下细条 = 同比涨跌（±35% 满格）', 'tk', { 'text-anchor': 'end', fill: 'var(--dim)' });
       tiers.forEach((t, i) => {
         const v = vals[i], yT = v >= 0 ? yf(v) : y0, hh = Math.max(2, Math.abs(yf(v) - y0));
-        const cls = isYoy ? (v >= 0 ? 'c-b' : 'c-r') : (i < 2 ? 'c-t' : i >= 4 ? 'c-g' : 'c-b');
+        const cls = isYoy ? (v >= 0 ? 'c-b' : 'c-r') : (mode === 'gmv' ? 'c-r' : 'c-b');
         const r = S('rect', { x: xf(i) - bw / 2, y: yT, width: bw, height: hh, rx: 3, class: cls, 'fill-opacity': .9 }, gBars);
         if (animated) {
           r.style.transformOrigin = `${xf(i)}px ${y0}px`; r.style.transform = 'scaleY(0)';
@@ -2189,7 +2313,7 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
         const yoy = t.yoy, len = Math.abs(yoy) / 35 * (bw / 2), yR = BOT + 16;
         S('line', { x1: xf(i), y1: yR - 4, x2: xf(i), y2: yR + 10, stroke: 'var(--line)', 'stroke-width': 1 }, gBars);
         S('rect', { x: yoy >= 0 ? xf(i) : xf(i) - len, y: yR, width: Math.max(2, len), height: 6, rx: 3, fill: yoy >= 0 ? 'var(--t)' : 'var(--r)', 'fill-opacity': .75 }, gBars);
-        T(gBars, xf(i), BOT + 40, (yoy >= 0 ? '+' : '') + nf(yoy, 1) + '%', 'tk', { 'text-anchor': 'middle', fill: yoy >= 0 ? 'var(--t)' : 'var(--r)', 'font-weight': '700' });
+        T(gBars, xf(i), BOT + 40, (yoy >= 0 ? '+' : '') + nf(yoy, 1) + '%', 'tk', { 'text-anchor': 'middle', fill: yoy >= 0 ? 'var(--safe-cyan)' : 'var(--safe-orange)', 'font-weight': '700' });
       });
     }
     drawBars(false);
@@ -2233,10 +2357,10 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
     }
     const bubEls = bs.map(b => {
       const cx = bxf(b.asp), cy = byf(b.yoy), r = clamp(10 + Math.sqrt(b.gmv_wan) * .17, 10, 44);
-      const col = b.group === '顶奢专业' ? 'var(--g)' : b.yoy >= 0 ? 'var(--b)' : 'var(--r)';
+      const col = b.group === '顶奢专业' ? 'var(--amber)' : b.yoy >= 0 ? 'var(--b)' : 'var(--r)';
       const g = S('g', { style: 'cursor:pointer;transition:opacity .25s' }, bubSvg);
       const circle = S('circle', { cx, cy, r, fill: col, 'fill-opacity': .2, stroke: col, 'stroke-width': 2 }, g);
-      const ring = S('circle', { cx, cy, r: r + 5, fill: 'none', stroke: 'var(--g)', 'stroke-width': 3, opacity: 0, style: 'transition:opacity .18s' }, g);
+      const ring = S('circle', { cx, cy, r: r + 5, fill: 'none', stroke: 'var(--amber)', 'stroke-width': 3, opacity: 0, style: 'transition:opacity .18s' }, g);
       g.addEventListener('click', () => focusBrand(b.name));
       return { g, circle, ring, b, cx, cy, r, col };
     });
@@ -2257,7 +2381,8 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
     const bcards = keyBrands.map(nm => bs.find(x => x.name === nm)).filter(Boolean).map(b => {
       const el = document.createElement('button');
       el.type = 'button'; el.className = 'bcard'; el.dataset.name = b.name;
-      const col = b.yoy >= 0 ? 'var(--t)' : 'var(--r)';
+      const BRAND_COL = { '霍尼韦尔': 'var(--safe-violet)', '美的': 'var(--safe-green)', '树新风': 'var(--safe-cyan)', '小米/米家': 'var(--dim)', '戴森': 'var(--safe-pink)', '顶奢专业阵营(8000+)': 'var(--safe-amber)' };
+      const col = BRAND_COL[b.name] || (b.yoy >= 0 ? 'var(--safe-cyan)' : 'var(--safe-orange)');
       el.innerHTML = `<div class="h"><span>${b.name}</span><em style="color:${col}">${pc(b.yoy, 1)} · ${nf(b.asp, 0)}元</em></div>
         <div class="d">${b.note || ''}</div>`;
       el.addEventListener('click', () => focusBrand(b.name));
@@ -2308,7 +2433,7 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
     const L = 64, R = w - 24, TOP = 32, BOT = h - 48;
     const MAX = 3.2;
     const gAx = S('g', {}, svg);
-    S('path', { d: polyPath(P.base_52w, i => L + (R - L) * i / 51, v => BOT - (BOT - TOP) * v / MAX), fill: 'none', stroke: 'rgba(148,163,184,.48)', 'stroke-width': 2, 'stroke-dasharray': '6 5' }, svg);
+    S('path', { d: polyPath(P.base_52w, i => L + (R - L) * i / 51, v => BOT - (BOT - TOP) * v / MAX), fill: 'none', stroke: 'rgba(11,13,19,.3)', 'stroke-width': 2, 'stroke-dasharray': '6 5' }, svg);
     const area = S('path', { class: 'c-t', 'fill-opacity': .11 }, svg);
     const line = S('path', { fill: 'none', class: 's-t', 'stroke-width': 2.8, 'stroke-linejoin': 'round' }, svg);
     T(svg, R, TOP + 14, '银虚线＝全行业原始大盘 · 青实线＝当前三盘加权组合', 'tk', { 'text-anchor': 'end' });
@@ -2342,12 +2467,11 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
       [0, 13, 26, 39, 51].forEach(i => T(gAx, xf(i), BOT + 26, P.week_labels[i], 'tk', { 'text-anchor': 'middle' }));
       line.setAttribute('d', polyPath(res.wave, xf, yf));
       area.setAttribute('d', polyPath(res.wave, xf, yf) + `L${xf(51)},${BOT}L${L},${BOT}Z`);
-      const col = res.cv < .38 ? 'var(--t)' : res.cv < .52 ? 'var(--b)' : 'var(--r)';
+      const colT = res.cv < .38 ? 'var(--safe-cyan)' : res.cv < .52 ? 'var(--b)' : 'var(--safe-orange)';
       const lbl = res.cv < .38 ? '极稳收租' : res.cv < .52 ? '相对均衡' : '过山车高危';
-      line.style.stroke = col; area.style.fill = col;
-      $('#s10Rating').textContent = lbl; $('#s10Rating').style.color = col;
+      $('#s10Rating').textContent = lbl; $('#s10Rating').style.color = colT;
       $('#s10RatingS').textContent = `波动指数 ${nf(res.cv, 2)}（越低越稳）`;
-      $('#s10Yoy').textContent = pc(res.yoy, 1); $('#s10Yoy').style.color = res.yoy >= 0 ? 'var(--t)' : 'var(--r)';
+      $('#s10Yoy').textContent = pc(res.yoy, 1); $('#s10Yoy').style.color = res.yoy >= 0 ? 'var(--safe-cyan)' : 'var(--safe-orange)';
       $('#s10Peak').textContent = nf(res.peak, 2) + '×'; $('#s10PeakS').textContent = res.pkW + ' 周';
       $('#s10Trough').textContent = nf(res.trough, 2) + '×'; $('#s10TroughS').textContent = res.trW + ' 周';
       $('#s10Needle').style.left = clamp(res.cv / .8 * 100, 1, 99) + '%';
@@ -2430,10 +2554,10 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
   function applyTheme(i) {
     const s = slides[i];
     const isAbyss = s.classList.contains('abyss');
-    document.documentElement.style.setProperty('--vp-bg', isAbyss ? '#080E1E' : '#F7F8FA');
-    $('#prog').style.background = isAbyss ? '#F5B742' : '#2563EB';
-    $('#pageno').style.color = isAbyss ? '#7486A3' : '#6D7583';
-    const edgeColor = isAbyss ? '#7486A3' : '#6D7583';
+    document.documentElement.style.setProperty('--vp-bg', isAbyss ? '#0B0C0E' : '#FFFFFF');
+    $('#prog').style.background = '#4D6BFE';
+    $('#pageno').style.color = isAbyss ? '#7C838C' : '#6F767D';
+    const edgeColor = isAbyss ? '#7C838C' : '#6F767D';
     $$('.nav-edge').forEach(b => { b.style.color = edgeColor; });
   }
 

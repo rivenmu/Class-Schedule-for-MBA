@@ -1216,6 +1216,94 @@ html[data-palette="c"] .s04 .ccard[data-id="dji"] .chero b{color:var(--ink)!impo
 }
 
 </style>
+<style id="vibrant-palette">
+/* ============================================================
+   YOUTH / HORMONE PALETTE
+   黑封面 + 白内容；钴蓝/橙/粉/青/紫/琥珀/绿全部上场。
+   亮色只给线、点、大数字；小字用同色系深色；结论用深琥珀。
+   ============================================================ */
+html[data-palette="a"]{
+  --paper-bg:#FFFFFF;
+  --vp-paper:#FFFFFF; --vp-cover:#0B0C0E;
+  --vp-accent:#4D6BFE; --vp-accent-cover:#FFB020;
+  --vp-dim:#6F767D; --vp-dim-cover:#9AA0A8;
+  --ch-bg:#FFFFFF; --ch-ink:#0B0D13; --ch-dim:#6F767D;
+  --ch-accent:#4D6BFE; --ch-grid:transparent;
+  --sh-hair:none; --sh-panel:none;
+}
+html[data-palette="a"] .slide.paper{
+  --bg:#FFFFFF; --card:#FFFFFF; --card2:#F5F6F8; --line:#E4E7EE;
+  --ink:#0B0D13; --sub:#4E555B; --dim:#6F767D;
+  --b:#4D6BFE; --g:#F43F85; --r:#FF6900; --t:#06B6D4;
+  --pink:#F43F85; --violet:#8B5CF6; --green:#10B981;
+  --amber:#FFB020; --amber-text:#A65A00;
+  --r-text:#C2410C; --g-text:#BE185D; --t-text:#0E7490; --b-text:#4D6BFE;
+  --green-text:#047857; --violet-text:#6D28D9;
+  background:#FFFFFF; color:#0B0D13;
+}
+html[data-palette="a"] .slide.abyss{
+  background:#0B0C0E; color:#F5F7FA;
+  --bg:#0B0C0E; --card:#15171B; --card2:#1B1E23; --line:#2E3338;
+  --ink:#F5F7FA; --sub:#A9B0BA; --dim:#7C848C;
+  --b:#A9B8FF; --g:#FFB020; --r:#F43F85; --t:#22D3EE;
+  --pink:#F43F85; --violet:#8B5CF6; --green:#10B981;
+  --amber:#FFB020; --amber-text:#FFD27A;
+  --r-text:#FF9ABF; --g-text:#FFE08A; --t-text:#8CEBFA; --b-text:#C9D3FF;
+  --green-text:#7DE3B7; --violet-text:#C4B5FD;
+}
+html[data-palette="a"] .chapter-cover .chapter-pin{background:#0B0C0E}
+html[data-palette="a"] .chapter-a .chapter-pin{background:#FFFFFF}
+html[data-palette="a"] .chapter-bar{background:#FFFFFF;color:var(--ch-dim)}
+html[data-palette="a"] .chapter-bar .cb-theme{color:var(--ch-ink)}
+html[data-palette="a"] .chapter-rule{background:rgba(11,13,19,.10)}
+html[data-palette="a"] .chapter-rule i{background:var(--ch-accent)}
+html[data-palette="a"] .placeholder{background:#FFFFFF}
+html[data-palette="a"] .placeholder .ph-k{color:var(--b)}
+html[data-palette="a"] .placeholder h2{color:var(--ink)}
+html[data-palette="a"] .placeholder p{color:var(--dim)}
+html[data-palette="a"] .placeholder button{background:var(--b);border-color:var(--b);color:#FFFFFF}
+html[data-palette="a"] .ov-thumb.paper{background:#FFFFFF;border-color:rgba(11,13,19,.12)}
+html[data-palette="a"] .ov-thumb.paper .cap{color:var(--ch-ink)}
+
+/* S02：四个大数字各占一色，小字回墨 */
+html[data-palette="a"] .s02 .lrow:nth-child(1) .lnum b{color:var(--b)!important}
+html[data-palette="a"] .s02 .lrow:nth-child(2) .lnum b{color:var(--g)!important}
+html[data-palette="a"] .s02 .lrow:nth-child(3) .lnum b{color:var(--t-text)!important}
+html[data-palette="a"] .s02 .side b{color:var(--r)!important}
+html[data-palette="a"] .s02 .mm b{color:var(--ink)!important}
+html[data-palette="a"] .s02 .so,
+html[data-palette="a"] .s03 .so,
+html[data-palette="a"] .s04 .so,
+html[data-palette="a"] .takeaway-bar .so{color:var(--amber-text)!important}
+
+/* S03：四条亮线 + 深色小标签 + 彩色圆点；药丸亮底 */
+html[data-palette="a"] #s03Chart text.tk[fill="var(--r)"]{fill:var(--r-text)}
+html[data-palette="a"] #s03Chart text.tk[fill="var(--g)"]{fill:var(--g-text)}
+html[data-palette="a"] #s03Chart text.tk[fill="var(--t)"]{fill:var(--t-text)}
+html[data-palette="a"] #s03Chart text.tk[fill="var(--b)"]{fill:var(--b-text)}
+html[data-palette="a"] .s03 .mcard .ttl{color:var(--ink)!important}
+html[data-palette="a"] .s03 .mcard[data-k="0"] .ttl .dot{background:var(--r)}
+html[data-palette="a"] .s03 .mcard[data-k="1"] .ttl .dot{background:var(--g)}
+html[data-palette="a"] .s03 .mcard[data-k="2"] .ttl .dot{background:var(--t)}
+html[data-palette="a"] .s03 .mcard[data-k="3"] .ttl .dot{background:var(--b)}
+html[data-palette="a"] .s03 .mcard.rev .pill{color:#0B0D13!important}
+html[data-palette="a"] .s03 .mcard.rev[data-k="3"] .pill{color:#FFFFFF!important}
+html[data-palette="a"] .s03 .mcard.sel{border-color:var(--b)!important;background:rgba(77,107,254,.06)!important}
+html[data-palette="a"] .s03 .btn.gold{color:var(--amber-text)!important;border-color:rgba(255,176,32,.55)!important;background:transparent!important}
+html[data-palette="a"] .s03 .btn.gold:hover{background:rgba(255,176,32,.10)!important}
+
+/* S04：DJI 钴蓝 / Uwant 绿 / Rainbow 粉；条形值回墨，点仍亮 */
+html[data-palette="a"] .s04 .side b{color:var(--r)!important}
+html[data-palette="a"] .s04 .ccard[data-id="dji"] .chero b{color:var(--b)!important}
+html[data-palette="a"] .s04 .ccard[data-id="uwant"] .chero b{color:var(--green-text)!important}
+html[data-palette="a"] .s04 .ccard[data-id="rainbow"] .chero b{color:var(--g-text)!important}
+html[data-palette="a"] .s04 .brow .v{color:var(--ink)!important}
+html[data-palette="a"] .s04 .ccard[data-id="dji"] .btag{color:var(--violet-text)!important;border-color:rgba(109,40,217,.28)!important}
+html[data-palette="a"] .s04 .ccard[data-id="uwant"] .btag{color:var(--green-text)!important;border-color:rgba(4,120,87,.28)!important}
+html[data-palette="a"] .s04 .ccard[data-id="rainbow"] .btag{color:var(--g-text)!important;border-color:rgba(190,24,93,.28)!important}
+html[data-palette="a"] .seg button[aria-pressed="true"]{background:var(--b);color:#FFFFFF}
+
+</style>
 </head>
 <body>
 <div class="deck-viewport" id="viewport">
@@ -1229,7 +1317,7 @@ html[data-palette="c"] .s04 .ccard[data-id="dji"] .chero b{color:var(--ink)!impo
       <span class="s01-date">2024-09-30 → 2026-11-16 · 112 周真实周表</span>
     </div>
     <div class="s01-head st2">
-      <h1>均值的谎言<span class="hl">：</span><br><em class="hero-num">696.7</em> 亿账本里的<br>4 个反常识结论</h1>
+      <h1>均值的谎言<span class="hl">：</span><br><em class="hero-num">696.7</em> 亿账本里的<br>4 个发现</h1>
       <div class="anchors">
         <div><b id="s01Weeks">112</b><span>连续自然周</span></div>
         <div><b id="s01Gmv">696.70</b><span>全盘总销售额 <i>亿元</i></span></div>
@@ -3318,10 +3406,7 @@ html[data-palette="c"] .s04 .ccard[data-id="dji"] .chero b{color:var(--ink)!impo
   });
   $('.ov-top h2').textContent = '主题 A 样板 · 5 屏总览';
   $('#hint').innerHTML = '<span><kbd>↓</kbd> 主题内横移</span><span><kbd>↑</kbd><kbd>↓</kbd> 换主题</span><span><kbd>←</kbd><kbd>→</kbd> 单屏</span><span><kbd>1</kbd>–<kbd>5</kbd> 直达</span><span><kbd>O</kbd> 总览</span><span><kbd>F</kbd> 全屏</span>';
-  const paletteNames = ['a', 'b', 'c'];
-  const urlPalette = new URLSearchParams(location.search).get('palette');
-  const initialPalette = paletteNames.includes(urlPalette) ? urlPalette : 'a';
-  document.documentElement.dataset.palette = initialPalette;
+  document.documentElement.dataset.palette = 'a';
 
   window.scrollTo(0, 0);
   layout();
@@ -3331,18 +3416,6 @@ html[data-palette="c"] .s04 .ccard[data-id="dji"] .chero b{color:var(--ink)!impo
   rotate.className = 'rotate-hint';
   rotate.innerHTML = '<i></i><span>请横屏观看 · 16:9 演示</span>';
   document.body.appendChild(rotate);
-  const paletteSwitch = document.createElement('div');
-  paletteSwitch.className = 'palette-switch';
-  paletteSwitch.innerHTML = '<span>配色</span>' + paletteNames.map(p => `<button type="button" data-p="${p}">${p.toUpperCase()}</button>`).join('');
-  document.body.appendChild(paletteSwitch);
-  function setPalette(p) {
-    document.documentElement.dataset.palette = p;
-    paletteSwitch.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.p === p));
-    if (order[cur]) setTheme(order[cur].ch);
-  }
-  paletteSwitch.querySelectorAll('button').forEach(b => b.addEventListener('click', () => setPalette(b.dataset.p)));
-  setPalette(initialPalette);
-
   window.__deck = { go, chapters, slides: order.map(o => o.slide), data: D };
 
 })();
