@@ -43,6 +43,8 @@ cp reports/index.html web/reports/index.html
 mkdir -p web/decision_report
 cp decision_report/index.html web/decision_report/index.html
 cp decision_report/handcard.html web/decision_report/handcard.html
+# 3D 增强版（并行路由 /decision_report/hybrid，原课件不动）
+cp decision_report/hybrid.html web/decision_report/hybrid.html
 # 主题 A 滚动样板（评审用，确认后再并入主课件）
 cp decision_report/theme_a.html web/decision_report/theme_a.html
 

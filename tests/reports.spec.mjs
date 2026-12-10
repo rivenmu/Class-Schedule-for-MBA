@@ -14,13 +14,16 @@ test.describe('reports hub', () => {
     page.on('pageerror', (e) => errs.push(String(e)));
     await page.goto(`${await root()}/reports/index.html`, { waitUntil: 'networkidle' });
 
-    await expect(page.locator('#reportList .report')).toHaveCount(2);
+    await expect(page.locator('#reportList .report')).toHaveCount(3);
     const card = page.locator('#reportList .report').first();
     await expect(card.locator('h2')).toHaveText('自然辩证法 PPT');
     await expect(card).toHaveAttribute('href', '/dialectics');
     const deck = page.locator('#reportList .report').nth(1);
     await expect(deck.locator('h2')).toHaveText('数据模型与决策 PPT');
     await expect(deck).toHaveAttribute('href', '/decision_report');
+    const hybrid = page.locator('#reportList .report').nth(2);
+    await expect(hybrid.locator('h2')).toHaveText('数据模型与决策 · 立体版');
+    await expect(hybrid).toHaveAttribute('href', '/decision_report/hybrid');
     // 通栏：报告高亮
     await expect(page.locator('.sh-nav a.on')).toContainText('报告');
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

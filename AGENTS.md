@@ -8,7 +8,7 @@
 **统一通栏**：`partials/site_shell.{html,css,js}` 是唯一来源，`scripts/sync_site_shell.py` 注入五个页面的 `SHELL_*` 标记区间（产物仍是单文件）。改通栏只改 partials，不要直接改页面里标记区间的内容；账号胶囊 `#loginBtn/#userChip` 与在线人数也由 shell 统一渲染。
 
 ## 当前版本
-`v0.11.7` — 展示于 `MBA-Schedule.html` 标题徽章与页脚，代码内 `const VERSION = "v0.11.7"`，`README` 标题区同步。
+`v0.11.8` — 展示于 `MBA-Schedule.html` 标题徽章与页脚，代码内 `const VERSION = "v0.11.8"`，`README` 标题区同步。
 
 ## 发版规则（强制）
 - 每次更新自动升 **小版本**：`v0.10.1` → `v0.10.2` … 以此类推，无需询问。
@@ -58,7 +58,8 @@
 - **局域网 HTTP 兼容要求（保留）**：局域网 `http://` 不是安全上下文，`crypto.subtle` 为 `undefined`，`MBA-Schedule.html` 内置纯 JS `sha256js()` 兜底算 PKCE；改登录逻辑时不要退回到只用 `crypto.subtle`。
 
 ## 部署
-- 站点结构：`/` 学习区首页（`home/index.html`）→ `/schedule` 课表、`/accounting_study` 会计练习、`/countdown` 同窗进度、`/reports` 报告（`/dialectics` 是报告条目，路由不动）；旧 `/study/` 301。各页共用冷白+亮蓝 token、自托管字体、logo 与同一套顶栏（`partials/site_shell.*`），规范见 `docs/design-system.md`。
+- 站点结构：`/` 学习区首页（`home/index.html`）→ `/schedule` 课表、`/accounting_study` 会计练习、`/countdown` 同窗进度、`/reports` 报告（`/dialectics` 是报告条目，路由不动）；旧 `/study/` 301。
+- 数据模型与决策课件：`/decision_report` 是平面交互版（`decision_report/index.html`，内容与交互基线）；`/decision_report/hybrid` 是并行的立体增强版（`decision_report/hybrid.html`，由 `cd decision_report/hybrid && node build.mjs` 从 plane 版注入 three.js 生成，改内容先改 index.html 再重跑构建）。各页共用冷白+亮蓝 token、自托管字体、logo 与同一套顶栏（`partials/site_shell.*`），规范见 `docs/design-system.md`。
 - 卡槽：游客本机（localStorage，最多 3 个），登录后云卡槽（`schemes`，最多 3 个）；所有用户先选卡槽，自动保存；登录后选云卡槽并自动云同步。
 - 在线：`/api/study/online` 合并课表+会计页，15 分钟窗口；通栏统一显示「学习区 N 人在线」（shell 取数）。
 - 登录：只有课表页做完整 PKCE；其他页的账号胶囊登录=跳 `/schedule?login=1&from=<当前页>` 再回来（Logto 只登记了 `/MBA-Schedule.html` 回调）。
