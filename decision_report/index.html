@@ -29,7 +29,7 @@
   --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","Noto Serif CJK SC","SimSun",Georgia,serif;
   --mono:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;
   --display:"Instrument Serif",Georgia,serif;
-  --fs-hero:112px; --fs-title:84px; --fs-h2:50px; --fs-num:32px; --fs-lead:24px; --fs-body:18px; --fs-micro:13px;
+  --fs-hero:122px; --fs-title:96px; --fs-h2:58px; --fs-num:32px; --fs-lead:24px; --fs-body:18px; --fs-micro:13px;
   --r-pill:999px; --r-panel:24px; --r-block:16px; --r-chip:10px; --r-bar:3px;
   --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px; --sp-7:48px; --sp-8:64px;
   --sw-1:1px; --sw-2:2px; --sw-3:2.8px;
@@ -133,7 +133,7 @@ i{font-style:normal}
 .hd .kick{display:flex;align-items:center;gap:var(--sp-2);font-family:var(--mono);
   font-size:var(--fs-micro);font-weight:700;letter-spacing:.16em;color:var(--b);text-transform:uppercase}
 .hd .kick::before{content:"";width:28px;height:var(--sw-1);background:var(--b);display:block;flex:none}
-.hd h2{font-family:var(--sans);font-size:var(--fs-h2);line-height:1.06;font-weight:800;
+.hd h2{font-family:var(--sans);font-size:var(--fs-h2);line-height:1.02;font-weight:900;
   letter-spacing:-.035em;margin:var(--sp-2) 0 0;color:var(--ink);white-space:nowrap}
 .hd .scope{font-family:var(--mono);font-size:var(--fs-micro);line-height:1.4;color:var(--dim);margin-top:var(--sp-3);letter-spacing:.01em}
 .hd .side{flex:none;text-align:right;padding-bottom:var(--sp-1)}
@@ -217,10 +217,10 @@ svg{display:block;min-width:0;min-height:0}
 .s01 .kicker::before{content:"";width:24px;height:var(--sw-1);background:var(--b);flex:none}
 .s01 .s01-date{font-family:var(--mono);font-size:var(--fs-micro);color:var(--dim);letter-spacing:.04em}
 .s01 .s01-head{display:grid;grid-template-columns:1fr auto;gap:var(--sp-7);align-items:end}
-.s01 h1{font-family:var(--sans);font-size:var(--fs-title);line-height:1.04;font-weight:800;letter-spacing:-.045em;
+.s01 h1{font-family:var(--sans);font-size:var(--fs-title);line-height:1.02;font-weight:900;letter-spacing:-.045em;
   margin:0;color:var(--ink)}
 .s01 h1 .hl{color:var(--g)}
-.s01 h1 .hero-num{font-family:var(--sans);font-style:normal;font-size:var(--fs-hero);font-weight:800;line-height:1;
+.s01 h1 .hero-num{font-family:var(--sans);font-style:normal;font-size:var(--fs-hero);font-weight:900;line-height:1;
   color:var(--g);letter-spacing:-.05em;margin-right:var(--sp-2)}
 .s01 .anchors{display:flex;flex-direction:column;gap:var(--sp-3);text-align:right;padding-bottom:var(--sp-1)}
 .s01 .anchors div{display:flex;align-items:baseline;justify-content:flex-end;gap:var(--sp-3)}
@@ -250,7 +250,7 @@ svg{display:block;min-width:0;min-height:0}
 .s02 .lidx b{font-family:var(--mono);font-size:var(--fs-micro);font-weight:700;color:var(--dim);letter-spacing:.1em}
 .s02 .lidx span{font-size:var(--fs-micro);color:var(--dim);white-space:nowrap}
 .s02 .lnum{display:flex;align-items:baseline;gap:var(--sp-2)}
-.s02 .lnum b{font-family:var(--sans);font-size:var(--fs-title);font-weight:800;line-height:1;letter-spacing:-.04em;color:var(--ink)}
+.s02 .lnum b{font-family:var(--sans);font-size:var(--fs-title);font-weight:900;line-height:1;letter-spacing:-.04em;color:var(--ink)}
 .s02 .lnum em{font-size:var(--fs-body);font-weight:700;color:var(--sub);letter-spacing:0;white-space:nowrap}
 .s02 .lbody h3{font-family:var(--sans);font-size:var(--fs-num);line-height:1.25;font-weight:800;letter-spacing:-.025em;margin:0 0 var(--sp-2);color:var(--ink)}
 .s02 .lbody p{font-size:var(--fs-body);line-height:1.65;color:var(--sub);margin:0;max-width:760px}
@@ -358,7 +358,7 @@ svg{display:block;min-width:0;min-height:0}
 .s04 .btag{flex:none;font-family:var(--mono);font-size:var(--fs-micro);font-weight:700;padding:2px var(--sp-2);
   border-radius:var(--r-chip);background:var(--card2);color:var(--sub)}
 .s04 .chero{display:flex;align-items:baseline;gap:var(--sp-3);flex-wrap:wrap}
-.s04 .chero b{font-family:var(--sans);font-size:var(--fs-title);font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--b)}
+.s04 .chero b{font-family:var(--sans);font-size:var(--fs-title);font-weight:900;letter-spacing:-.04em;line-height:1;color:var(--b)}
 .s04 .ccard[data-id="uwant"] .chero b{color:var(--t)}
 .s04 .ccard[data-id="rainbow"] .chero b{color:var(--r)}
 .s04 .ccard.sub .chero b{font-size:var(--fs-num)}
@@ -823,6 +823,7 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
 #youth-palette .s10 .pst:hover{background:color-mix(in srgb,var(--safe-blue) 14%,transparent)}
 #youth-palette .s10 .pst[aria-pressed="true"]{background:var(--safe-blue);border-color:var(--safe-blue);color:#fff}
 
+.num-cnt{font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body id="youth-palette">
@@ -1531,10 +1532,6 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
       drawStroke(line, 1100, 80);
       dots.forEach((d, k) => { d.style.opacity = '0'; setTimeout(() => { d.style.opacity = '1'; }, 420 + k * 140); });
       if (!seen) {
-        countUp($('#s01Weeks'), D.meta.weeks, 0, '', '', 550);
-        countUp($('#s01Gmv'), D.meta.total_gmv_yi, 2, '', '', 750);
-        countUp($('#s01Cats'), D.meta.cat_count, 0, '', '', 550);
-        countUp($('#s01Files'), D.meta.files_verified, 0, '', '', 450);
         seen = true;
       }
     }
@@ -1559,10 +1556,6 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
     let seen = false;
     function enter() {
       if (seen) return;
-      countUp($('#s02Drop'), D.meta.y2_yoy, 2, '', '%', 650);
-      countUp($('#s02P1'), 122, 0, '+', '', 650);
-      countUp($('#s02P2'), D.s05_simpson.y26_same_sku.asp_jump_pct, 1, '+', '', 700);
-      countUp($('#s02P3'), D.s10_sandbox.portfolio.buckets[2].cv, 2, '', '', 650);
       seen = true;
     }
     function reset() { det.classList.remove('on'); $('#s02DetailBtn').textContent = '查看 4 组原表核验'; }
@@ -2614,6 +2607,7 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
     $('#prog').style.width = ((i + 1) / slides.length * 100) + '%';
     $('#pageno').innerHTML = `<b>${String(i + 1).padStart(2, '0')}</b><em>/</em><span>${slides.length}</span>`;
     applyTheme(i);
+    window.__countUp && window.__countUp(i);
     hideTip();
     if ($('#overview').classList.contains('on')) syncOverview();
   }
@@ -2692,6 +2686,100 @@ body.laser-on .deck-stage,body.laser-on button,body.laser-on input{cursor:none}
   window.__deck = { go, reset: resetCur, slides, data: D };
 })();
 
+</script>
+
+<script>
+/* 翻页后所有数字从 0 起跳，2 秒到位（SVG 图内不参与，避免和画图打架） */
+(function () {
+  var DUR = 2000;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var RE = /([−-]?)(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?/g;
+
+  function fmt(v, dec, comma) {
+    var s = Math.abs(v).toFixed(dec);
+    if (comma) {
+      var p = s.split('.');
+      p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      s = p.join('.');
+    }
+    return (v < -1e-9 ? '−' : '') + s;
+  }
+
+  function prepare(slide) {
+    var walker = document.createTreeWalker(slide, NodeFilter.SHOW_TEXT, null);
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (tn) {
+      var el = tn.parentElement;
+      if (!el || el.closest('svg') || el.closest('.num-cnt') || el.closest('script,style')) return;
+      var text = tn.nodeValue || '';
+      var frag = null, last = 0, m;
+      RE.lastIndex = 0;
+      while ((m = RE.exec(text))) {
+        var prev = m.index > 0 ? text[m.index - 1] : '';
+        var next = text[RE.lastIndex] || '';
+        if (/[A-Za-z0-9.\-_/:]/.test(prev) || /[0-9\-/:]/.test(next)) continue;
+        var raw = m[2];
+        var dec = m[3] ? m[3].length - 1 : 0;
+        var val = parseFloat((m[1] && m[1] !== '' ? '-' : '') + raw.replace(/,/g, '') + (m[3] || ''));
+        if (!isFinite(val)) continue;
+        if (!m[3] && /^0\d/.test(raw)) continue;
+        if (!m[3] && /^\d{4}$/.test(raw) && val >= 1900 && val <= 2100) continue;
+        if (!m[3] && raw.replace(/,/g, '').length >= 8) continue;
+        if (!frag) frag = document.createDocumentFragment();
+        if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+        var sp = document.createElement('span');
+        sp.className = 'num-cnt';
+        sp.dataset.to = String(val);
+        sp.dataset.dec = String(dec);
+        sp.dataset.comma = raw.indexOf(',') >= 0 ? '1' : '';
+        sp.textContent = fmt(0, dec, sp.dataset.comma);
+        frag.appendChild(sp);
+        last = RE.lastIndex;
+      }
+      if (frag) {
+        if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+        tn.parentNode.replaceChild(frag, tn);
+      }
+    });
+    return slide.querySelectorAll('.num-cnt');
+  }
+
+  function run(slide) {
+    var spans = prepare(slide);
+    if (!spans.length) return;
+    if (slide.__cntRaf) cancelAnimationFrame(slide.__cntRaf);
+    for (var i = 0; i < spans.length; i++) {
+      spans[i].textContent = fmt(0, +spans[i].dataset.dec, spans[i].dataset.comma);
+    }
+    if (reduce) {
+      for (var j = 0; j < spans.length; j++) {
+        spans[j].textContent = fmt(+spans[j].dataset.to, +spans[j].dataset.dec, spans[j].dataset.comma);
+      }
+      return;
+    }
+    var t0 = performance.now();
+    function frame(now) {
+      var p = Math.min(1, (now - t0) / DUR);
+      var e = 1 - Math.pow(1 - p, 3);
+      for (var k = 0; k < spans.length; k++) {
+        var sp = spans[k];
+        sp.textContent = fmt(+sp.dataset.to * e, +sp.dataset.dec, sp.dataset.comma);
+      }
+      if (p < 1) slide.__cntRaf = requestAnimationFrame(frame);
+    }
+    slide.__cntRaf = requestAnimationFrame(frame);
+  }
+
+  window.__countUp = function (i) {
+    var s = document.querySelectorAll('.slide')[i];
+    if (!s) return;
+    setTimeout(function () { run(s); }, 130);
+  };
+
+  var active = document.querySelector('.slide.active');
+  if (active) window.__countUp([].indexOf.call(document.querySelectorAll('.slide'), active));
+})();
 </script>
 </body>
 </html>
