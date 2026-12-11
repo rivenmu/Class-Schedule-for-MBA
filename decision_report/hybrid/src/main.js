@@ -91,7 +91,7 @@ function start() {
       });
       const cv = makeLabel(`CV ${D.s08_ap_scenes.cv.toFixed(2)} · 最近 52 周`, '#A65A00');
       cv.pos = new THREE.Vector3(0, 2.0, 0.2);
-      cv.el.style.fontSize = '12px';
+      cv.el.style.fontSize = '13.5px';
       labels.push(cv);
     }
 
@@ -99,12 +99,12 @@ function start() {
       api.bars.forEach((b) => {
         const v = makeLabel(api.labelFor(b.tier), '#0B0D13');
         v.pos = new THREE.Vector3(b.mesh.position.x, b.h + 0.34, 0.5);
-        v.el.style.fontSize = '13px';
+        v.el.style.fontSize = '14px';
         labels.push(v);
         b.labelEl = v;
         const n = makeLabel(b.tier.label.replace('-', '–'), '#6B7280');
         n.pos = new THREE.Vector3(b.mesh.position.x, -0.38, 0.6);
-        n.el.style.fontSize = '11.5px';
+        n.el.style.fontSize = '13px';
         labels.push(n);
       });
     }
@@ -115,12 +115,12 @@ function start() {
         const l = makeLabel(names[k], ['#C2410C', '#3B54D6', '#0E7490'][k]);
         const v = tr.b.wave_52w[0];
         l.pos = new THREE.Vector3(-4.95, 0.55 + v * 0.82 + 0.95, tr.z);
-        l.el.style.fontSize = '12px';
+        l.el.style.fontSize = '13.5px';
         labels.push(l);
       });
       const c = makeLabel('组合现金流', '#A65A00');
       c.pos = new THREE.Vector3(-4.95, 2.75, 1.9);
-      c.el.style.fontSize = '12px';
+      c.el.style.fontSize = '13.5px';
       labels.push(c);
     }
 

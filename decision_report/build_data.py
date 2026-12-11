@@ -1454,9 +1454,9 @@ def main():
             "week_labels": [w[5:] for w in Y1],
             "buckets": p_buckets,
             "presets": [
-                {"id": "seasonal_gamble", "name": "看天吃饭赌徒", "w": [70, 20, 10]},
+                {"id": "seasonal_gamble", "name": "强季节高波", "w": [70, 20, 10]},
                 {"id": "promo_host", "name": "大促主机重仓", "w": [15, 70, 15]},
-                {"id": "steady_rent", "name": "稳健耗材收租", "w": [10, 25, 65]},
+                {"id": "steady_rent", "name": "耗材稳态复购", "w": [10, 25, 65]},
             ],
         },
     }
