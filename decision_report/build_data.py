@@ -1145,6 +1145,8 @@ def main():
                         "2026": safe_round(window_sum("2026-11-09", 5), 2)},
         "p618_yi": {"2025": safe_round(window_sum("2025-06-16", 6), 2),
                     "2026": safe_round(window_sum("2026-06-15", 6), 2)},
+        "p618_5w_yi": {"2025": safe_round(window_sum("2025-06-16", 5), 2),
+                       "2026": safe_round(window_sum("2026-06-15", 5), 2)},
         "window_weeks": {"双11": 5, "618": 6},
     }
     four = []
