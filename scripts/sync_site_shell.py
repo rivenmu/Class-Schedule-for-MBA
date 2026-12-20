@@ -23,6 +23,7 @@ NAV = [
     ("countdown", "同窗", "/countdown"),
     ("study", "会计", "/accounting_study"),
     ("reports", "报告", "/reports"),
+    ("calendar", "台历", "/calendar"),
 ]
 
 PAGES = [
@@ -31,6 +32,7 @@ PAGES = [
     ("countdown/index.html", {"page": "同窗进度", "nav": "countdown", "class_aware": True}),
     ("study/index.html", {"page": "会计练习", "nav": "study", "class_aware": False}),
     ("reports/index.html", {"page": "报告", "nav": "reports", "class_aware": False}),
+    ("calendar/index.html", {"page": "2027 台历", "nav": "calendar", "class_aware": False}),
 ]
 
 

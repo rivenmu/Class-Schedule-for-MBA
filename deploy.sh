@@ -39,6 +39,10 @@ cp countdown/index.html web/countdown/index.html
 mkdir -p web/reports
 cp reports/index.html web/reports/index.html
 
+# 2027 纪念台历: /calendar
+rm -rf web/calendar
+cp -R calendar web/calendar
+
 # 数据模型与决策交互课件: /decision_report（演示页 + A4 手卡）
 mkdir -p web/decision_report
 cp decision_report/index.html web/decision_report/index.html

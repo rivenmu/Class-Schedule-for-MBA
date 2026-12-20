@@ -1,0 +1,637 @@
+:root {
+  --page-w: 227mm;
+  --page-h: 120mm;
+  --bind-safe: 12mm;
+
+  --stand-navy: #141D2E;
+  --stand-navy-deep: #0B1220;
+  --sticky-sky: #189CE2;
+
+  --paper: #FCFDFE;
+  --paper-warm: #FAF8F4;
+  --ink-navy: #142B52;
+  --ink-body: #253A5C;
+  --ink-muted: #647794;
+  --ink-faint: #94A4BB;
+
+  --sky: #1B8CD8;
+  --sky-soft: #EDF5FC;
+  --sky-line: #B8DBF4;
+
+  --brick: #C44B31;
+  --brick-soft: #FDF1EE;
+  --brick-line: #EBC3B9;
+
+  --work-bg: #E7EEF5;
+  --work-ink: #3D4F68;
+
+  --font-display: 'Fraunces', 'Noto Serif SC', Georgia, serif;
+  --font-brush: 'Ma Shan Zheng', 'Noto Serif SC', serif;
+  --font-serif-cn: 'Noto Serif SC', 'Songti SC', serif;
+  --font-poetic: 'ZCOOL XiaoWei', 'Noto Serif SC', serif;
+  --font-num: 'Outfit', 'Noto Sans SC', sans-serif;
+  --font-ui: 'Noto Sans SC', -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-ui);
+  background: radial-gradient(circle at 20% 0%, #EAF1F8 0%, #DCE4EE 48%, #CFD8E5 100%);
+  color: var(--ink-navy);
+  min-height: 100vh;
+  padding-bottom: 56px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============ 屏幕端控制栏 + 快速跳页导航（打印自动隐藏） ============ */
+.toolbar {
+  position: sticky;
+  top: 60px;
+  z-index: 100;
+  background: rgba(20, 29, 46, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #F4F7FC;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 28px rgba(11, 18, 32, 0.22);
+}
+
+.toolbar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 24px 8px;
+}
+
+.toolbar-left { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+.toolbar-title { font-family: var(--font-serif-cn); font-size: 14.5px; font-weight: 600; letter-spacing: 0.04em; white-space: nowrap; }
+.toolbar-meta { font-family: var(--font-num); font-size: 11px; color: #9FB5D6; letter-spacing: 0.04em; white-space: nowrap; }
+.toolbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+.tb-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 6px 12px; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08); color: #EAF2FF;
+  font-family: var(--font-ui); font-size: 11.5px; font-weight: 500; cursor: pointer;
+  transition: background 0.18s ease, transform 0.12s ease;
+}
+.tb-btn:hover { background: rgba(255, 255, 255, 0.15); }
+.tb-btn:active { transform: scale(0.97); }
+.tb-btn.active { background: rgba(24, 156, 226, 0.28); border-color: rgba(95, 194, 245, 0.65); color: #FFFFFF; }
+.tb-btn-primary { background: linear-gradient(135deg, #1B8CD8 0%, #1572B8 100%); border-color: rgba(155, 217, 255, 0.5); color: #FFFFFF; font-weight: 600; }
+
+.toolbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 24px 9px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.toolbar-nav::-webkit-scrollbar { display: none; }
+
+.nav-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-family: var(--font-num);
+  font-size: 11px;
+  color: #BDD0EC;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.nav-pill:hover {
+  background: rgba(24, 156, 226, 0.34);
+  color: #FFFFFF;
+  border-color: rgba(114, 200, 248, 0.55);
+}
+
+/* ============ 屏幕展示舞台 ============ */
+.stage { display: flex; flex-direction: column; align-items: center; gap: 32px; padding: 28px 24px 20px; }
+.sheet-block { display: flex; flex-direction: column; align-items: center; gap: 9px; scroll-margin-top: 96px; }
+.sheet-label { width: var(--page-w); display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: #3D506E; padding: 0 2mm; }
+.sheet-label strong { font-family: var(--font-serif-cn); font-weight: 600; color: var(--ink-navy); letter-spacing: 0.04em; }
+.sheet-label span { font-family: var(--font-num); font-size: 11px; color: #617491; }
+
+.desk-rig { position: relative; display: flex; flex-direction: column; align-items: center; }
+.cal-page-wrap {
+  position: relative; z-index: 2; border-radius: 4.5mm;
+  box-shadow: 0 18px 40px rgba(15, 26, 46, 0.2), 0 3px 9px rgba(15, 26, 46, 0.1);
+}
+body.show-baseboard .cal-page-wrap {
+  padding: 0 2.5mm 4.5mm;
+  background: linear-gradient(180deg, #1E2A42 0%, var(--stand-navy) 100%);
+  border-radius: 5mm 5mm 2.5mm 2.5mm;
+  box-shadow: 0 18px 36px rgba(10, 16, 28, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.baseboard-tray { display: none; }
+body.show-baseboard .baseboard-tray {
+  display: flex; align-items: flex-end; justify-content: center; gap: 5.5mm;
+  width: calc(var(--page-w) + 5mm); padding: 3.5mm 6mm 5mm;
+  background: linear-gradient(180deg, #1B253A 0%, var(--stand-navy) 55%, var(--stand-navy-deep) 100%);
+  border-radius: 0 0 4.5mm 4.5mm;
+  transform: perspective(900px) rotateX(24deg); transform-origin: top center;
+  margin-top: -1.5mm; position: relative; z-index: 1;
+  box-shadow: 0 18px 28px rgba(9, 14, 24, 0.34);
+}
+
+.tray-sticky-blue {
+  width: 106mm; height: 18mm; border-radius: 1.8mm;
+  background: linear-gradient(160deg, #27AAF0 0%, var(--sticky-sky) 65%, #1184C5 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 2px 0 #0D6CA2, 0 4px 0 #0B5E8E, 0 6px 10px rgba(0,0,0,0.28);
+  position: relative;
+}
+.tray-sticky-blue::after {
+  content: "周计划便利贴 · 实景配色参考"; position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 6pt; letter-spacing: 0.14em; color: rgba(255, 255, 255, 0.72);
+}
+
+.tray-memo-white {
+  width: 96mm; height: 18mm; border-radius: 1.2mm;
+  background: repeating-linear-gradient(180deg, #FBFBFD 0, #FBFBFD 3.2mm, #DFE6F0 3.2mm, #DFE6F0 3.45mm);
+  box-shadow: 0 2px 0 #E1E7F0, 0 4px 0 #CFD8E4, 0 6px 10px rgba(0,0,0,0.26);
+  position: relative;
+}
+.tray-memo-white::after {
+  content: "横线便签本"; position: absolute; right: 3.5mm; bottom: 2mm;
+  font-size: 5.5pt; letter-spacing: 0.12em; color: rgba(20, 43, 82, 0.38);
+}
+
+/* ============ 台历单页严格 227 × 120 mm（22.7 × 12 cm） ============ */
+.cal-page {
+  width: var(--page-w); height: var(--page-h);
+  background: var(--paper); border-radius: 4.5mm; overflow: hidden;
+  position: relative; isolation: isolate;
+  page-break-after: always; break-after: page;
+}
+.cal-page:last-of-type { page-break-after: auto; break-after: auto; }
+
+.binding-guide { position: absolute; inset: 0 0 auto 0; height: var(--bind-safe); z-index: 50; pointer-events: none; opacity: 0; transition: opacity 0.2s ease; }
+body.show-guides .binding-guide { opacity: 1; }
+.binding-guide-line { position: absolute; left: 0; right: 0; bottom: 0; border-bottom: 0.3mm dashed rgba(24, 156, 226, 0.65); }
+.binding-guide-tag {
+  position: absolute; right: 4mm; bottom: 0.5mm;
+  font-family: var(--font-num); font-size: 4.5pt; font-weight: 600; letter-spacing: 0.08em;
+  color: rgba(24, 156, 226, 0.92); background: rgba(255, 255, 255, 0.78); padding: 0 1.4mm; border-radius: 1mm;
+}
+.binding-holes { position: absolute; left: 7mm; right: 7mm; top: 2.8mm; height: 4mm; display: flex; align-items: center; justify-content: space-between; }
+.binding-hole {
+  width: 3.1mm; height: 4mm; border-radius: 1.3mm;
+  background: rgba(11, 18, 32, 0.14); border: 0.25mm solid rgba(11, 18, 32, 0.28);
+  box-shadow: inset 0 0.4mm 0.8mm rgba(0, 0, 0, 0.24); position: relative;
+}
+body.show-baseboard .binding-hole::before {
+  content: ""; position: absolute; left: 50%; top: -4mm; width: 1.2mm; height: 6mm;
+  transform: translateX(-50%); border-radius: 1mm;
+  background: linear-gradient(90deg, #1E2533 0%, #4A5568 45%, #0D111A 100%);
+  box-shadow: 0 1mm 1.2mm rgba(0, 0, 0, 0.28);
+}
+
+/* ======================================================
+   第 01 页：封面
+   ====================================================== */
+.page-cover {
+  background: linear-gradient(180deg, #0C1C38 0%, #0E2346 30%, #E7A97C 82%, #F3CFA3 100%);
+  color: #FFFFFF;
+}
+.cover-bg {
+  position: absolute; left: 0; right: 0; top: -2.2mm; width: 100%; height: 113mm;
+  object-fit: cover; object-position: center 47%; display: block; z-index: 1;
+}
+.cover-dawn-blend {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 50mm;
+  background: linear-gradient(180deg, rgba(232,174,132,0) 0%, rgba(234,178,135,0.58) 38%, rgba(239,194,152,0.94) 68%, rgba(244,211,168,1) 100%);
+  pointer-events: none; z-index: 2;
+}
+.cover-vignette-top {
+  position: absolute; inset: 0 0 auto 0; height: 28mm;
+  background: linear-gradient(180deg, rgba(8,18,38,0.5) 0%, rgba(8,18,38,0) 100%);
+  pointer-events: none; z-index: 3;
+}
+.cover-logo-bar {
+  position: absolute; top: 15.2mm; left: 0; right: 0;
+  display: flex; align-items: center; justify-content: center; gap: 3.2mm; z-index: 6;
+}
+.cover-ucas-logo { height: 6.6mm; width: auto; display: block; object-fit: contain; }
+.cover-override-logo { height: 8.4mm; max-width: 108mm; width: auto; display: block; object-fit: contain; }
+.cover-logo-divider { width: 0.28mm; height: 5.2mm; background: rgba(255,255,255,0.58); }
+.cover-school-stack { display: flex; flex-direction: column; gap: 0.45mm; align-items: flex-start; line-height: 1.05; }
+.cover-school-name { font-family: var(--font-serif-cn); font-size: 8.6pt; font-weight: 600; letter-spacing: 0.14em; color: #FFFFFF; }
+.cover-school-en { font-family: var(--font-num); font-size: 4pt; font-weight: 500; letter-spacing: 0.06em; color: rgba(255,255,255,0.84); }
+
+.cover-edition-pill {
+  position: absolute; top: 76.5mm; left: 49.5%; transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: 3mm;
+  padding: 1.45mm 6.2mm 1.35mm; border-radius: 999px;
+  background: rgba(15, 29, 52, 0.74); border: 0.24mm solid rgba(255, 255, 255, 0.28);
+  z-index: 6; white-space: nowrap;
+}
+.cover-edition-dot { width: 1.6mm; height: 1.6mm; border-radius: 50%; background: #F4C38B; display: inline-block; }
+.cover-caption-cn { font-family: var(--font-serif-cn); font-size: 9.2pt; font-weight: 600; letter-spacing: 0.16em; color: #FFFDF8; }
+
+.cover-skyline-wrap {
+  position: absolute; left: 4.5mm; right: 4.5mm; bottom: 0; z-index: 4; pointer-events: none;
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 4mm;
+}
+.skyline-piece { height: 37mm; width: auto; object-fit: contain; object-position: center bottom; opacity: 0.72; display: block; flex-shrink: 0; }
+.cover-horizon-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 1.1mm; background: #122444; opacity: 0.55; z-index: 5; }
+
+/* ======================================================
+   第 02 页：首页背面（2027 丁未年全年总览 + 唯一署名 Design by Riven 穆琪）
+   ====================================================== */
+.page-annual {
+  background:
+    radial-gradient(circle at 96% 8%, rgba(27, 140, 216, 0.055) 0%, rgba(27, 140, 216, 0) 30%),
+    radial-gradient(circle at 4% 94%, rgba(196, 75, 49, 0.04) 0%, rgba(196, 75, 49, 0) 28%),
+    var(--paper);
+}
+.annual-head {
+  position: absolute; top: 14.5mm; left: 7.5mm; right: 7.5mm;
+  display: flex; align-items: center; justify-content: space-between;
+  padding-bottom: 1.7mm; border-bottom: 0.32mm solid rgba(20, 43, 82, 0.14); z-index: 4;
+}
+.annual-title-group { display: flex; align-items: baseline; gap: 2.2mm; }
+.annual-year { font-family: var(--font-display); font-size: 15.2pt; font-weight: 600; line-height: 0.9; color: var(--ink-navy); letter-spacing: -0.02em; }
+.annual-sep { width: 0.26mm; height: 4.2mm; background: rgba(20, 43, 82, 0.22); align-self: center; }
+.annual-cn { font-family: var(--font-serif-cn); font-size: 9.2pt; font-weight: 700; color: var(--ink-navy); letter-spacing: 0.1em; }
+.annual-en { font-family: var(--font-num); font-size: 4.6pt; font-weight: 600; letter-spacing: 0.2em; color: var(--sky); }
+.annual-brand-right { display: flex; align-items: center; gap: 2.2mm; }
+.annual-sem-logo { height: 6.4mm; width: auto; display: block; object-fit: contain; }
+.annual-grade-art { height: 4.4mm; width: auto; display: block; object-fit: contain; }
+
+.annual-grid {
+  position: absolute; left: 7.5mm; right: 7.5mm; top: 24mm; bottom: 9.8mm;
+  display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(2, 1fr);
+  gap: 2.2mm 3.4mm; z-index: 3;
+}
+.mini-month {
+  display: flex; flex-direction: column; padding: 1.3mm 1.6mm 1.1mm;
+  border-radius: 2.4mm; background: rgba(255, 255, 255, 0.85);
+  border: 0.22mm solid rgba(20, 43, 82, 0.08);
+}
+.mini-m-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  padding-bottom: 0.8mm; margin-bottom: 0.65mm; border-bottom: 0.2mm solid rgba(20, 43, 82, 0.1);
+}
+.mini-m-num { font-family: var(--font-display); font-size: 7.1pt; font-weight: 600; color: var(--ink-navy); line-height: 1; }
+.mini-m-name { font-family: var(--font-serif-cn); font-size: 5pt; font-weight: 600; color: var(--sky); letter-spacing: 0.04em; }
+.mini-wk {
+  display: grid; grid-template-columns: repeat(7, 1fr); text-align: center;
+  font-family: var(--font-ui); font-size: 3.8pt; font-weight: 600; color: var(--ink-faint); margin-bottom: 0.4mm;
+}
+.mini-wk span.wknd { color: rgba(196, 75, 49, 0.78); }
+.mini-days {
+  flex: 1; display: grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: repeat(6, 1fr);
+  align-items: center; text-align: center; gap: 0.12mm;
+}
+.mini-day {
+  font-family: var(--font-num); font-size: 4.7pt; font-weight: 500; line-height: 1;
+  color: var(--ink-body); border-radius: 0.85mm; padding: 0.4mm 0; font-variant-numeric: tabular-nums;
+}
+.mini-day.wknd { color: var(--brick); }
+.mini-day.rest { background: var(--brick-soft); color: var(--brick); font-weight: 700; }
+.mini-day.work { background: var(--work-bg); color: var(--work-ink); font-weight: 700; }
+
+.annual-footer {
+  position: absolute; left: 7.5mm; right: 7.5mm; bottom: 2.5mm; padding-top: 1.4mm;
+  border-top: 0.24mm solid rgba(20, 43, 82, 0.12);
+  display: flex; align-items: center; justify-content: space-between; gap: 4mm; z-index: 4;
+}
+.annual-footer-left {
+  display: inline-flex; align-items: center; gap: 3.4mm;
+  font-size: 4.5pt; color: var(--ink-muted); letter-spacing: 0.03em; white-space: nowrap;
+}
+.annual-footer-right {
+  display: inline-flex; align-items: center; gap: 2.5mm; flex-shrink: 0;
+}
+.annual-producer {
+  display: inline-flex; align-items: center; gap: 1.5mm;
+  font-family: var(--font-serif-cn); font-size: 6.1pt; font-weight: 600;
+  letter-spacing: 0.05em; color: #253A5C; white-space: nowrap;
+}
+.producer-bar {
+  width: 0.7mm; height: 3.2mm; border-radius: 1mm; background: var(--brick); display: inline-block; flex-shrink: 0;
+}
+.annual-credit-sep {
+  width: 0.24mm; height: 3.4mm; background: rgba(20, 43, 82, 0.24); flex-shrink: 0;
+}
+.annual-watermark {
+  height: 3.7mm; width: auto; display: block; object-fit: contain; flex-shrink: 0;
+}
+
+/* ======================================================
+   第 03..25 奇数页：月份正面（142.5 × 95 mm 3:2 照片舞台 + 右栏日历）
+   ====================================================== */
+.page-front {
+  background:
+    radial-gradient(circle at 96% 12%, rgba(27, 140, 216, 0.055) 0%, rgba(27, 140, 216, 0) 32%),
+    radial-gradient(circle at 5% 96%, rgba(196, 75, 49, 0.04) 0%, rgba(196, 75, 49, 0) 28%),
+    var(--paper);
+}
+.front-corner-arc {
+  position: absolute; right: -18mm; top: -18mm; width: 48mm; height: 48mm;
+  border-radius: 50%; border: 0.3mm solid rgba(27, 140, 216, 0.14); pointer-events: none;
+}
+.photo-halo {
+  position: absolute; left: 4.5mm; top: 15.5mm; width: 141mm; height: 94mm;
+  border-radius: 3.8mm; border: 0.28mm solid var(--sky-line);
+  background: linear-gradient(135deg, rgba(237, 245, 252, 0.68) 0%, rgba(253, 241, 238, 0.36) 100%);
+  pointer-events: none; z-index: 1;
+}
+.photo-stage {
+  position: absolute; left: 5.5mm; top: 14.6mm; width: 141mm; height: 94mm;
+  border-radius: 3.4mm; overflow: hidden; background: #E7EDF5;
+  border: 0.24mm solid rgba(20, 43, 82, 0.08); z-index: 2;
+  box-shadow: 0 2mm 6mm rgba(20, 43, 82, 0.1);
+}
+.photo-stage.stage-single img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo-stage.stage-single-contain {
+  padding: 3mm;
+  background: linear-gradient(180deg, #E8EFF7 0%, #F7F5F0 58%, #DDE5EE 100%);
+  display: flex; align-items: center; justify-content: center;
+}
+.photo-stage.stage-single-contain img {
+  width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 2mm;
+}
+
+/* 双图混排（8 月联合会：左 3:2 全体 + 右 2:3 主席团，均保持原比例零裁脸） */
+.photo-stage.stage-dual-mixed {
+  display: flex; align-items: center; justify-content: space-between; gap: 3.5mm;
+  padding: 3.5mm; background: linear-gradient(135deg, #F2F7FC 0%, #FAF7F4 100%);
+}
+.dm-card { display: flex; flex-direction: column; align-items: center; gap: 1.6mm; }
+.dm-card-wide { width: 88mm; flex-shrink: 0; }
+.dm-card-tall { width: 44mm; flex-shrink: 0; }
+.dm-img-box {
+  width: 100%; border-radius: 2.6mm; overflow: hidden; background: #E5EDF6;
+  border: 0.28mm solid rgba(20, 43, 82, 0.1);
+}
+.dm-card-wide .dm-img-box { aspect-ratio: 3 / 2; }
+.dm-card-tall .dm-img-box { aspect-ratio: 2 / 3; }
+.dm-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.stage-caption-pill {
+  font-family: var(--font-serif-cn); font-size: 5.2pt; font-weight: 600;
+  color: var(--ink-navy); letter-spacing: 0.08em;
+  background: rgba(255, 255, 255, 0.92); border: 0.22mm solid rgba(20, 43, 82, 0.12);
+  border-radius: 999px; padding: 0.6mm 2.8mm;
+}
+
+/* 双竖图并排 2:3 + 2:3（11 月英语协会 & 舞蹈协会：两张 2:3 原比例零裁切人物） */
+.photo-stage.stage-dual-portrait-23 {
+  display: flex; align-items: center; justify-content: center; gap: 8mm;
+  padding: 2.5mm 4mm; background: linear-gradient(135deg, #F2F7FC 0%, #FAF7F4 100%);
+}
+.dp23-card { width: 54mm; flex-shrink: 0; }
+.dp23-card .dm-img-box { aspect-ratio: 2 / 3; }
+
+/* 双横图错落排布（10 月篮协 & 乒羽：两张 4:3 原比例零裁切边角队员） */
+.photo-stage.stage-dual-stagger {
+  position: absolute; background: linear-gradient(135deg, #F2F7FC 0%, #FAF7F4 100%);
+}
+.ds-card {
+  position: absolute; width: 67mm; height: 50.25mm; border-radius: 2.6mm; overflow: hidden;
+  background: #E5EDF6; border: 0.35mm solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 1.4mm 4mm rgba(20, 43, 82, 0.12);
+}
+.ds-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ds-card-a { left: 2.5mm; top: 2.5mm; }
+.ds-card-b { right: 2.5mm; bottom: 2.5mm; }
+.ds-label { position: absolute; z-index: 4; }
+.ds-label-a { left: 4.5mm; top: 55.5mm; }
+.ds-label-b { right: 4.5mm; bottom: 55.5mm; }
+.ds-deco-ring {
+  position: absolute; left: 50%; top: 50%; width: 30mm; height: 30mm;
+  transform: translate(-50%, -50%); border-radius: 50%;
+  border: 0.3mm dashed rgba(27, 140, 216, 0.22); pointer-events: none;
+}
+
+/* 四图等宽横铺满框（备用模板） */
+.photo-stage.stage-quad-strip {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4mm;
+  background: #FFFFFF; padding: 0;
+}
+.qs-cell { width: 100%; height: 100%; overflow: hidden; background: #E5EDF6; }
+.qs-cell img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* 多图竖版组合（备用模板） */
+.photo-stage.stage-multi-dance {
+  display: flex; gap: 3mm; padding: 2mm;
+  background: linear-gradient(135deg, #F2F7FC 0%, #FAF7F4 100%);
+}
+.md-hero {
+  width: 60mm; height: 91mm; border-radius: 2.6mm; overflow: hidden;
+  background: #E5EDF6; flex-shrink: 0; border: 0.28mm solid rgba(20, 43, 82, 0.1);
+}
+.md-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.md-side { flex: 1; display: flex; flex-direction: column; gap: 3mm; min-width: 0; }
+.md-slot {
+  flex: 1; border-radius: 2.6mm; overflow: hidden; position: relative;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2mm;
+}
+.md-slot.has-photo { border: 0.28mm solid rgba(20, 43, 82, 0.1); background: #E5EDF6; }
+.md-slot.has-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.md-slot.is-empty {
+  background: rgba(255, 255, 255, 0.65);
+  border: 0.35mm dashed rgba(27, 140, 216, 0.38);
+  text-align: center; padding: 3mm;
+}
+.md-slot-icon { font-family: var(--font-num); font-size: 12pt; font-weight: 500; color: rgba(27, 140, 216, 0.45); line-height: 1; }
+.md-slot-label { font-family: var(--font-serif-cn); font-size: 6.2pt; font-weight: 600; color: var(--ink-body); letter-spacing: 0.08em; }
+.md-slot-hint { font-family: var(--font-num); font-size: 4.4pt; color: var(--ink-faint); letter-spacing: 0.04em; }
+
+.photo-corner-accent {
+  position: absolute; left: 140.3mm; top: 102.4mm; width: 7.2mm; height: 7.2mm;
+  border-right: 0.6mm solid rgba(196, 75, 49, 0.52); border-bottom: 0.6mm solid rgba(196, 75, 49, 0.52);
+  border-radius: 0 0 3.6mm 0; pointer-events: none; z-index: 3;
+}
+
+/* 弹性底栏：左下角班徽与上方照片轻微叠合（~1.8mm），不遮挡人物且底部居中匀称 */
+.front-bottom-bar {
+  position: absolute; left: 8mm; right: 79mm; bottom: 3.4mm; z-index: 6;
+  display: flex; align-items: center; justify-content: space-between; gap: 2.5mm;
+}
+.class-crest-pill {
+  display: inline-flex; align-items: center; gap: 1.8mm;
+  padding: 0.75mm 3.2mm 0.75mm 0.85mm;
+  background: rgba(255, 255, 255, 0.97); border: 0.26mm solid rgba(20, 43, 82, 0.15);
+  border-radius: 999px; box-shadow: 0 1mm 3mm rgba(20, 43, 82, 0.1);
+  flex-shrink: 0; max-width: 98mm;
+}
+.class-badge-ring {
+  width: 8mm; height: 8mm; border-radius: 50%; overflow: hidden;
+  background: #FFFFFF; border: 0.3mm solid rgba(27, 140, 216, 0.3);
+  flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+}
+.class-badge-ring img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.class-info { display: flex; flex-direction: column; gap: 0.15mm; line-height: 1.1; min-width: 0; }
+.class-name { font-family: var(--font-serif-cn); font-size: 8pt; font-weight: 700; color: var(--ink-navy); letter-spacing: 0.03em; white-space: nowrap; }
+.class-name.is-long { font-size: 6.4pt; letter-spacing: 0.01em; }
+.class-meta { font-family: var(--font-num); font-size: 4.3pt; font-weight: 600; letter-spacing: 0.1em; color: var(--sky); text-transform: uppercase; white-space: nowrap; }
+
+.photo-motto-inline { display: flex; align-items: center; gap: 1.6mm; flex-shrink: 0; }
+.motto-line-left { height: 0.28mm; width: 4.2mm; background: var(--brick-line); flex-shrink: 0; }
+.motto-text { font-family: var(--font-poetic); font-size: 7.4pt; color: var(--ink-body); letter-spacing: 0.09em; white-space: nowrap; }
+.photo-motto-inline.is-compact .motto-line-left { display: none; }
+.photo-motto-inline.is-compact .motto-text { font-size: 6.5pt; letter-spacing: 0.05em; }
+
+/* 右侧栏（69.5mm 宽）：官方蓝标放大 + 毛笔「2026级MBA」协调大小 + 月份 + 清晰无水印日历 */
+.calendar-panel { position: absolute; left: 152mm; right: 5.5mm; top: 14.6mm; bottom: 3.4mm; display: flex; flex-direction: column; z-index: 4; }
+.right-brand-lockup {
+  display: flex; align-items: center; justify-content: space-between; gap: 1.6mm;
+  padding-bottom: 1.8mm; border-bottom: 0.28mm solid rgba(20, 43, 82, 0.12);
+}
+.brand-logo-blue { height: 4.8mm; width: auto; display: block; object-fit: contain; }
+.front-override-logo { height: 6.9mm; max-width: 38.5mm; width: auto; display: block; object-fit: contain; flex-shrink: 0; }
+.front-grade-art { height: 4.5mm; max-width: 24.5mm; width: auto; display: block; object-fit: contain; flex-shrink: 0; }
+.brand-divider { width: 0.24mm; height: 3.4mm; background: rgba(20, 43, 82, 0.22); flex-shrink: 0; }
+.brand-school-cn { font-family: var(--font-serif-cn); font-size: 6.8pt; font-weight: 600; letter-spacing: 0.08em; color: var(--ink-navy); white-space: nowrap; }
+
+.month-head { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 2.1mm; padding-bottom: 1.6mm; }
+.month-head-left { display: flex; align-items: flex-end; gap: 2mm; }
+.month-hero-num { font-family: var(--font-display); font-size: 21pt; font-weight: 600; line-height: 0.85; color: var(--ink-navy); letter-spacing: -0.02em; }
+.month-name-stack { display: flex; flex-direction: column; gap: 0.35mm; padding-bottom: 0.25mm; }
+.month-cn { font-family: var(--font-serif-cn); font-size: 8.4pt; font-weight: 700; color: var(--ink-navy); line-height: 1; letter-spacing: 0.06em; white-space: nowrap; }
+.month-en { font-family: var(--font-num); font-size: 5pt; font-weight: 600; color: var(--sky); letter-spacing: 0.14em; line-height: 1; }
+.month-year-right { display: flex; flex-direction: column; align-items: flex-end; gap: 0.35mm; padding-bottom: 0.25mm; }
+.month-year-line { font-family: var(--font-num); font-size: 5.8pt; font-weight: 600; color: var(--sky); letter-spacing: 0.04em; line-height: 1; }
+.month-lunar-span { font-family: var(--font-ui); font-size: 4.2pt; font-weight: 500; color: var(--ink-muted); letter-spacing: 0.01em; line-height: 1; white-space: nowrap; }
+
+.weekdays-bar {
+  display: grid; grid-template-columns: repeat(7, 1fr); padding: 0.95mm 0;
+  background: var(--sky-soft); border: 0.22mm solid rgba(27, 140, 216, 0.14); border-radius: 999px; text-align: center;
+}
+.weekdays-bar span { font-family: var(--font-serif-cn); font-size: 5.6pt; font-weight: 600; color: var(--ink-navy); line-height: 1; }
+.weekdays-bar span.wknd { color: var(--brick); }
+
+.dates-grid { flex: 1; display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.45mm 0.3mm; margin-top: 1.2mm; align-items: center; }
+.date-cell { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; border-radius: 1.6mm; padding-top: 0.3mm; }
+.date-cell.is-holiday { background: var(--brick-soft); }
+.date-cell.is-work { background: rgba(231, 238, 245, 0.72); }
+.date-num { font-family: var(--font-num); font-size: 10.2pt; font-weight: 600; line-height: 1; color: var(--ink-navy); font-variant-numeric: tabular-nums; }
+.date-cell.is-wknd .date-num, .date-cell.is-holiday .date-num { color: var(--brick); }
+.date-cell.is-work .date-num { color: var(--work-ink); }
+.date-sub { margin-top: 0.5mm; font-family: var(--font-ui); font-size: 4.3pt; font-weight: 500; line-height: 1; color: var(--ink-muted); letter-spacing: -0.01em; white-space: nowrap; }
+.date-cell.is-term .date-sub { color: var(--sky); font-weight: 600; }
+.date-cell.is-festival .date-sub { color: var(--brick); font-weight: 600; }
+.date-cell.is-month-start .date-sub { color: var(--ink-navy); font-weight: 600; border-bottom: 0.28mm solid var(--sky); padding-bottom: 0.15mm; }
+
+.badge-tag {
+  position: absolute; top: 0.5mm; right: 0.55mm; width: 2.4mm; height: 2.4mm; border-radius: 0.7mm;
+  display: flex; align-items: center; justify-content: center; font-family: var(--font-ui); font-size: 3.5pt; font-weight: 600; line-height: 1; color: #FFFFFF;
+}
+.badge-tag.rest { background: var(--brick); }
+.badge-tag.work { background: #536680; }
+
+.cal-legend {
+  margin-top: 1mm; padding-top: 1.3mm; border-top: 0.24mm solid rgba(20, 43, 82, 0.1);
+  display: flex; align-items: center; justify-content: center; font-size: 4.4pt; color: var(--ink-muted); letter-spacing: 0.04em;
+}
+.legend-items { display: flex; align-items: center; gap: 5mm; }
+.legend-dot { display: inline-flex; align-items: center; gap: 0.7mm; }
+.legend-chip { width: 2mm; height: 2mm; border-radius: 0.55mm; display: inline-block; }
+.legend-chip.rest { background: var(--brick); }
+.legend-chip.work { background: #536680; }
+.legend-chip.term { background: var(--sky); border-radius: 50%; }
+
+/* ======================================================
+   第 04..26 偶数页：月份背面（奇偶交替：1/3 官方水彩地标 + 2/3 10行多人寄语）
+   ====================================================== */
+.page-back { background: var(--paper); }
+.back-art-panel {
+  position: absolute; left: 6mm; top: 14.6mm; width: 70mm; height: 99mm;
+  border-radius: 3.8mm; overflow: hidden; background: var(--paper-warm);
+  border: 0.28mm solid rgba(20, 43, 82, 0.12); display: flex; flex-direction: column; z-index: 3;
+}
+.back-art-top { display: flex; align-items: flex-end; justify-content: space-between; padding: 2.8mm 3.4mm 1.4mm; gap: 1.6mm; flex-shrink: 0; }
+.brush-month-group { display: flex; align-items: flex-start; gap: 1.1mm; flex-shrink: 0; }
+.brush-month-text { font-family: var(--font-brush); font-size: 24.5pt; line-height: 0.9; color: var(--ink-navy); letter-spacing: 0.03em; white-space: nowrap; }
+.brush-month-text.is-long { font-size: 18.5pt; }
+.brush-seal {
+  font-family: var(--font-serif-cn); font-size: 4.6pt; font-weight: 700; line-height: 1.15;
+  color: var(--brick); border: 0.28mm solid var(--brick); border-radius: 0.7mm;
+  padding: 0.45mm 0.7mm; writing-mode: vertical-rl; letter-spacing: 0.06em; margin-top: 1mm;
+}
+.back-landmark-tag { display: flex; flex-direction: column; align-items: flex-end; gap: 0.35mm; padding-bottom: 0.45mm; text-align: right; min-width: 0; }
+.landmark-en { font-family: var(--font-num); font-size: 4.2pt; font-weight: 600; letter-spacing: 0.15em; color: var(--sky); }
+.landmark-cn { font-family: var(--font-serif-cn); font-size: 5.2pt; font-weight: 600; color: var(--ink-body); letter-spacing: 0.03em; white-space: nowrap; }
+
+.back-art-frame { flex: 1; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; background: var(--paper-warm); }
+.back-art-frame img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
+.art-feather-top { position: absolute; inset: 0 0 auto 0; height: 5.5mm; background: linear-gradient(180deg, var(--paper-warm) 0%, rgba(250,248,244,0) 100%); pointer-events: none; }
+.art-feather-bottom { position: absolute; inset: auto 0 0 0; height: 5.5mm; background: linear-gradient(0deg, var(--paper-warm) 0%, rgba(250,248,244,0) 100%); pointer-events: none; }
+
+.back-art-quote { flex-shrink: 0; padding: 1.6mm 3.4mm 2.6mm; text-align: center; background: var(--paper-warm); }
+.quote-rule { width: 11mm; height: 0.3mm; background: var(--brick-line); margin: 0 auto 1.2mm; }
+.quote-text { font-family: var(--font-poetic); font-size: 7pt; line-height: 1.3; color: var(--ink-navy); letter-spacing: 0.06em; }
+
+.back-notes-panel {
+  position: absolute; left: 81.5mm; right: 7.5mm; top: 15mm; bottom: 5.5mm;
+  display: flex; flex-direction: column; z-index: 3;
+}
+.back-notes-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 2.2mm;
+  padding-bottom: 2mm; border-bottom: 0.34mm solid rgba(20, 43, 82, 0.16); flex-shrink: 0;
+}
+.notes-inline-left { display: flex; align-items: baseline; gap: 2mm; min-width: 0; }
+.notes-month-num { font-family: var(--font-display); font-size: 15.2pt; font-weight: 600; line-height: 0.9; color: var(--sky); flex-shrink: 0; }
+.notes-sep { width: 0.28mm; height: 4.2mm; background: rgba(20, 43, 82, 0.22); align-self: center; flex-shrink: 0; }
+.notes-title-cn { font-family: var(--font-serif-cn); font-size: 10.2pt; font-weight: 700; letter-spacing: 0.08em; color: var(--ink-navy); line-height: 1; flex-shrink: 0; white-space: nowrap; }
+.notes-inline-dot { width: 1.1mm; height: 1.1mm; border-radius: 50%; background: var(--sky); align-self: center; flex-shrink: 0; opacity: 0.72; }
+.notes-prompt-inline { font-family: var(--font-poetic); font-size: 5.6pt; color: var(--ink-muted); letter-spacing: 0.02em; line-height: 1; white-space: nowrap; }
+.notes-year-badge {
+  font-family: var(--font-serif-cn); font-size: 5.2pt; font-weight: 600;
+  color: var(--brick); background: var(--brick-soft); padding: 0.55mm 1.8mm;
+  border-radius: 999px; letter-spacing: 0.06em; white-space: nowrap; flex-shrink: 0;
+}
+
+.writing-area { flex: 1; display: flex; flex-direction: column; justify-content: space-between; margin-top: 0.5mm; padding-bottom: 1.2mm; position: relative; z-index: 2; }
+.writing-line { flex: 1; border-bottom: 0.26mm solid rgba(20, 43, 82, 0.16); position: relative; }
+.writing-line::before { content: ""; position: absolute; left: 0; bottom: -0.5mm; width: 0.85mm; height: 0.85mm; border-radius: 50%; background: rgba(27, 140, 216, 0.34); }
+.back-silhouette-echo { position: absolute; right: 5.5mm; bottom: 0; width: 112mm; height: auto; opacity: 0.08; pointer-events: none; z-index: 1; }
+.back-colophon { position: absolute; right: 7.5mm; bottom: 2mm; font-family: var(--font-num); font-size: 4.4pt; font-weight: 500; letter-spacing: 0.14em; color: rgba(20, 43, 82, 0.34); z-index: 4; }
+
+/* 偶数月背面镜像布局：左 2/3 新年寄语 + 右 1/3 官方水彩地标 */
+.page-back.is-flipped .back-art-panel { left: auto; right: 6mm; }
+.page-back.is-flipped .back-notes-panel { left: 7.5mm; right: 81.5mm; }
+.page-back.is-flipped .back-silhouette-echo { right: auto; left: 5.5mm; }
+.page-back.is-flipped .back-colophon { right: auto; left: 7.5mm; }
+
+/* ============ 真实印刷 PDF 样式 ============ */
+@page { size: 227mm 120mm; margin: 0; }
+
+@media print {
+  html, body {
+    width: 227mm; background: #FFFFFF !important; padding: 0 !important; margin: 0 !important;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .site-head, .toolbar, .sheet-label, .baseboard-tray, .binding-guide { display: none !important; }
+  .stage { padding: 0 !important; gap: 0 !important; display: block !important; }
+  .sheet-block, .desk-rig, .cal-page-wrap {
+    padding: 0 !important; margin: 0 !important; background: none !important;
+    box-shadow: none !important; border-radius: 0 !important; display: block !important;
+  }
+  .cal-page {
+    border-radius: 0 !important; box-shadow: none !important; margin: 0 !important;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .photo-stage, .ds-card, .class-crest-pill, .back-art-panel, .class-badge-ring { box-shadow: none !important; }
+}
+
+
+/* mba_site 桌面/移动端适配 */
+@media (max-width: 980px) {
+  .stage { overflow-x: auto; align-items: flex-start; padding: 18px 12px 24px; }
+  .toolbar-top { flex-wrap: wrap; gap: 8px; padding: 8px 12px 6px; }
+  .toolbar-meta { display: none; }
+}
+@media (max-width: 720px) {
+  .toolbar { top: 54px; }
+}

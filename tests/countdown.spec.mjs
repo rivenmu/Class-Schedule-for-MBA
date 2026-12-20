@@ -138,13 +138,13 @@ test.describe('countdown dashboard & homepage integration', () => {
     await expect(page.locator('.cpill.on')).toHaveAttribute('data-cid', 'zonghe');
   });
 
-  test('homepage shows 4 project cards with graduation days and zero errors', async ({ page }) => {
+  test('homepage shows 5 project cards with graduation days and zero errors', async ({ page }) => {
     const errs = [];
     page.on('pageerror', (e) => errs.push(String(e)));
     const root = await baseUrl();
     await page.goto(`${root}/home/index.html`, { waitUntil: 'networkidle' });
 
-    await expect(page.locator('.grid .card')).toHaveCount(4);
+    await expect(page.locator('.grid .card')).toHaveCount(5);
     const gradText = (await page.locator('#homeGradDays').textContent() || '').trim();
     expect(Number(gradText)).toBeGreaterThan(0);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
