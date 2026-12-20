@@ -27,10 +27,10 @@ window.CALENDAR_CONFIG = {
     "bgImage": "/calendar/assets/cover_2027_brush_bg.png",
     "skylineImage": "/calendar/assets/cover_ucas_skyline_arch.png",
     "skylineParts": [
-      "assets/skyline_1_clock.png",
-      "assets/skyline_2_auditorium.png",
-      "assets/skyline_3_stone.png",
-      "assets/skyline_4_modern.png"
+      "/calendar/assets/skyline_1_clock.png",
+      "/calendar/assets/skyline_2_auditorium.png",
+      "/calendar/assets/skyline_3_stone.png",
+      "/calendar/assets/skyline_4_modern.png"
     ],
     "yearText": "2027",
     "captionCn": "丁未年 · 经济与管理学院 2026级 MBA 纪念台历",
