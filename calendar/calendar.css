@@ -217,31 +217,42 @@ body.show-baseboard .binding-hole::before {
   pointer-events: none; z-index: 3;
 }
 .cover-logo-bar {
-  position: absolute; top: 15.2mm; left: 0; right: 0;
-  display: flex; align-items: center; justify-content: center; gap: 3.2mm; z-index: 6;
+  position: absolute; top: 14.8mm; left: 0; right: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.4mm; z-index: 6;
 }
-.cover-ucas-logo { height: 6.6mm; width: auto; display: block; object-fit: contain; }
-.cover-override-logo { height: 8.4mm; max-width: 108mm; width: auto; display: block; object-fit: contain; }
-.cover-logo-divider { width: 0.28mm; height: 5.2mm; background: rgba(255,255,255,0.58); }
-.cover-school-stack { display: flex; flex-direction: column; gap: 0.45mm; align-items: flex-start; line-height: 1.05; }
-.cover-school-name { font-family: var(--font-serif-cn); font-size: 8.6pt; font-weight: 600; letter-spacing: 0.14em; color: #FFFFFF; }
-.cover-school-en { font-family: var(--font-num); font-size: 4pt; font-weight: 500; letter-spacing: 0.06em; color: rgba(255,255,255,0.84); }
+.cover-top-title {
+  font-family: var(--font-serif-cn); font-size: 10.6pt; font-weight: 700;
+  letter-spacing: 0.2em; color: #FFFFFF; line-height: 1.1;
+}
+.cover-top-sub-row {
+  display: inline-flex; align-items: center; gap: 2.4mm;
+}
+.cover-top-rule {
+  width: 7mm; height: 0.24mm; background: rgba(255, 255, 255, 0.5);
+}
+.cover-top-sub {
+  font-family: var(--font-num); font-size: 5.4pt; font-weight: 500;
+  letter-spacing: 0.14em; color: rgba(255, 255, 255, 0.88); white-space: nowrap;
+}
 
-.cover-edition-pill {
-  position: absolute; top: 76.5mm; left: 49.5%; transform: translateX(-50%);
-  display: inline-flex; align-items: center; gap: 3mm;
-  padding: 1.45mm 6.2mm 1.35mm; border-radius: 999px;
-  background: rgba(15, 29, 52, 0.74); border: 0.24mm solid rgba(255, 255, 255, 0.28);
+.cover-producer-line {
+  position: absolute; top: 81.2mm; left: 50%; transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: 2.8mm;
   z-index: 6; white-space: nowrap;
 }
-.cover-edition-dot { width: 1.6mm; height: 1.6mm; border-radius: 50%; background: #F4C38B; display: inline-block; }
-.cover-caption-cn { font-family: var(--font-serif-cn); font-size: 9.2pt; font-weight: 600; letter-spacing: 0.16em; color: #FFFDF8; }
+.cover-producer-dash {
+  width: 5.5mm; height: 0.28mm; background: rgba(20, 43, 82, 0.5); flex-shrink: 0;
+}
+.cover-producer-text {
+  font-family: var(--font-serif-cn); font-size: 8.1pt; font-weight: 700;
+  letter-spacing: 0.12em; color: #142B52;
+}
 
 .cover-skyline-wrap {
   position: absolute; left: 4.5mm; right: 4.5mm; bottom: 0; z-index: 4; pointer-events: none;
   display: flex; justify-content: space-between; align-items: flex-end; gap: 4mm;
 }
-.skyline-piece { height: 37mm; width: auto; object-fit: contain; object-position: center bottom; opacity: 0.72; display: block; flex-shrink: 0; }
+.skyline-piece { height: 33.5mm; width: auto; object-fit: contain; object-position: center bottom; opacity: 0.72; display: block; flex-shrink: 0; }
 .cover-horizon-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 1.1mm; background: #122444; opacity: 0.55; z-index: 5; }
 
 /* ======================================================
@@ -256,16 +267,23 @@ body.show-baseboard .binding-hole::before {
 .annual-head {
   position: absolute; top: 14.5mm; left: 7.5mm; right: 7.5mm;
   display: flex; align-items: center; justify-content: space-between;
-  padding-bottom: 1.7mm; border-bottom: 0.32mm solid rgba(20, 43, 82, 0.14); z-index: 4;
+  padding-bottom: 2.1mm; border-bottom: 0.32mm solid rgba(20, 43, 82, 0.14); z-index: 4;
 }
 .annual-title-group { display: flex; align-items: baseline; gap: 2.2mm; }
 .annual-year { font-family: var(--font-display); font-size: 15.2pt; font-weight: 600; line-height: 0.9; color: var(--ink-navy); letter-spacing: -0.02em; }
 .annual-sep { width: 0.26mm; height: 4.2mm; background: rgba(20, 43, 82, 0.22); align-self: center; }
 .annual-cn { font-family: var(--font-serif-cn); font-size: 9.2pt; font-weight: 700; color: var(--ink-navy); letter-spacing: 0.1em; }
 .annual-en { font-family: var(--font-num); font-size: 4.6pt; font-weight: 600; letter-spacing: 0.2em; color: var(--sky); }
-.annual-brand-right { display: flex; align-items: center; gap: 2.2mm; }
-.annual-sem-logo { height: 6.4mm; width: auto; display: block; object-fit: contain; }
-.annual-grade-art { height: 4.4mm; width: auto; display: block; object-fit: contain; }
+.annual-brand-right { display: flex; align-items: center; gap: 2mm; }
+.annual-grade-art { height: 4.2mm; width: auto; display: block; object-fit: contain; }
+.grade-lockup,
+.union-lockup { display: inline-flex; align-items: center; gap: 1mm; flex-shrink: 0; }
+.grade-emblem,
+.union-emblem { width: 5.4mm; height: 5.4mm; object-fit: contain; display: block; flex-shrink: 0; }
+.union-title-art { height: 6mm; max-width: 30.5mm; width: auto; object-fit: contain; display: block; flex-shrink: 0; position: relative; top: 1.05mm; }
+.annual-brand-right .grade-emblem,
+.annual-brand-right .union-emblem { width: 6.2mm; height: 6.2mm; }
+.annual-brand-right .union-title-art { height: 6.4mm; max-width: 36mm; top: 1.1mm; }
 
 .annual-grid {
   position: absolute; left: 7.5mm; right: 7.5mm; top: 24mm; bottom: 9.8mm;
@@ -314,8 +332,8 @@ body.show-baseboard .binding-hole::before {
 }
 .annual-producer {
   display: inline-flex; align-items: center; gap: 1.5mm;
-  font-family: var(--font-serif-cn); font-size: 6.1pt; font-weight: 600;
-  letter-spacing: 0.05em; color: #253A5C; white-space: nowrap;
+  font-family: var(--font-serif-cn); font-size: 6.1pt; font-weight: 700;
+  letter-spacing: 0.05em; color: var(--ink-navy); white-space: nowrap;
 }
 .producer-bar {
   width: 0.7mm; height: 3.2mm; border-radius: 1mm; background: var(--brick); display: inline-block; flex-shrink: 0;
@@ -482,17 +500,14 @@ body.show-baseboard .binding-hole::before {
 .photo-motto-inline.is-compact .motto-line-left { display: none; }
 .photo-motto-inline.is-compact .motto-text { font-size: 6.5pt; letter-spacing: 0.05em; }
 
-/* 右侧栏（69.5mm 宽）：官方蓝标放大 + 毛笔「2026级MBA」协调大小 + 月份 + 清晰无水印日历 */
+/* 右侧栏（69.5mm 宽）：第二十三届 MBA 联合会 + 2026级MBA + 月份 + 清晰无水印日历 */
 .calendar-panel { position: absolute; left: 152mm; right: 5.5mm; top: 14.6mm; bottom: 3.4mm; display: flex; flex-direction: column; z-index: 4; }
 .right-brand-lockup {
-  display: flex; align-items: center; justify-content: space-between; gap: 1.6mm;
-  padding-bottom: 1.8mm; border-bottom: 0.28mm solid rgba(20, 43, 82, 0.12);
+  display: flex; align-items: center; justify-content: space-between; gap: 0.9mm;
+  padding-bottom: 2.3mm; border-bottom: 0.28mm solid rgba(20, 43, 82, 0.12);
 }
-.brand-logo-blue { height: 4.8mm; width: auto; display: block; object-fit: contain; }
-.front-override-logo { height: 6.9mm; max-width: 38.5mm; width: auto; display: block; object-fit: contain; flex-shrink: 0; }
-.front-grade-art { height: 4.5mm; max-width: 24.5mm; width: auto; display: block; object-fit: contain; flex-shrink: 0; }
-.brand-divider { width: 0.24mm; height: 3.4mm; background: rgba(20, 43, 82, 0.22); flex-shrink: 0; }
-.brand-school-cn { font-family: var(--font-serif-cn); font-size: 6.8pt; font-weight: 600; letter-spacing: 0.08em; color: var(--ink-navy); white-space: nowrap; }
+.front-grade-art { height: 3.9mm; max-width: 21.5mm; width: auto; display: block; object-fit: contain; flex-shrink: 0; }
+.brand-divider { width: 0.24mm; height: 3.6mm; background: rgba(20, 43, 82, 0.22); flex-shrink: 0; }
 
 .month-head { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 2.1mm; padding-bottom: 1.6mm; }
 .month-head-left { display: flex; align-items: flex-end; gap: 2mm; }

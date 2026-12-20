@@ -32,18 +32,16 @@
     `;
   }
 
-  // 1. 第 01 页：封面
+  // 1. 第 01 页：封面（排法 B：顶部标题 + 中部毛笔 2027 + 下部深海蓝出品落款）
   function renderCover() {
-    const logoHtml = cfg.meta.coverLogoOverride
-      ? `<img class="cover-override-logo" src="${cfg.meta.coverLogoOverride}" alt="中国科学院大学经济与管理学院" />`
-      : `
-        <img class="cover-ucas-logo" src="${cfg.meta.ucasLogoWhite}" alt="中国科学院大学" />
-        <span class="cover-logo-divider"></span>
-        <div class="cover-school-stack">
-          <span class="cover-school-name">${cfg.meta.schoolCn}</span>
-          <span class="cover-school-en">${cfg.meta.schoolEn}</span>
-        </div>
-      `;
+    const topHeaderHtml = `
+      <span class="cover-top-title">${cfg.cover.topTitle}</span>
+      <div class="cover-top-sub-row">
+        <span class="cover-top-rule"></span>
+        <span class="cover-top-sub">${cfg.cover.topSubtitle}</span>
+        <span class="cover-top-rule"></span>
+      </div>
+    `;
 
     const skylineHtml = (cfg.cover.skylineParts && cfg.cover.skylineParts.length)
       ? cfg.cover.skylineParts.map((src, i) => `<img class="skyline-piece" src="${src}" alt="国科大地标剪影 ${i + 1}" />`).join("")
@@ -54,18 +52,18 @@
         <img class="cover-bg" src="${cfg.cover.bgImage}" alt="2027 毛笔艺术字渐变封面" />
         <div class="cover-dawn-blend"></div>
         <div class="cover-vignette-top"></div>
-        <div class="cover-logo-bar">${logoHtml}</div>
-        <div class="cover-edition-pill">
-          <span class="cover-edition-dot"></span>
-          <span class="cover-caption-cn">${cfg.cover.captionCn}</span>
-          <span class="cover-edition-dot"></span>
+        <div class="cover-logo-bar">${topHeaderHtml}</div>
+        <div class="cover-producer-line">
+          <span class="cover-producer-dash"></span>
+          <span class="cover-producer-text">${cfg.cover.producerLine}</span>
+          <span class="cover-producer-dash"></span>
         </div>
         <div class="cover-skyline-wrap">${skylineHtml}</div>
         <div class="cover-horizon-bar"></div>
         ${makeBindingGuide()}
       </article>
     `;
-    return wrapSheet("page-01", "第 01 页 · 封面", "正版白标全称 + 毛笔 2027 + 四枚真实地标剪影 · 227 × 120 mm", page);
+    return wrapSheet("page-01", "第 01 页 · 封面", "顶部纪念标题 + 毛笔 2027 + 联合会出品 + 四枚地标剪影 · 227 × 120 mm", page);
   }
 
   // 2. 第 02 页：首页背面（2027 全年总览 + 左下角图例 + 右下角监制与唯一署名）
@@ -117,9 +115,15 @@
             <span class="annual-en">ANNUAL OVERVIEW</span>
           </div>
           <div class="annual-brand-right">
-            <img class="annual-sem-logo" src="${cfg.meta.frontLogoOverride}" alt="国科大经济与管理学院" />
+            <div class="grade-lockup">
+              <img class="grade-emblem" src="${cfg.meta.class2026Emblem}" alt="CLASS OF 2026 · MBA" />
+              <img class="annual-grade-art" src="${cfg.meta.gradeArtBrush}" alt="2026级MBA" />
+            </div>
             <span class="brand-divider"></span>
-            <img class="annual-grade-art" src="${cfg.meta.gradeArtBrush}" alt="2026级MBA" />
+            <div class="union-lockup">
+              <img class="union-emblem" src="${cfg.meta.ucasEmblemBlue}" alt="23RD MBA UNION · UCAS" />
+              <img class="union-title-art" src="${cfg.meta.unionTitleArt}" alt="${cfg.meta.unionTitle}" />
+            </div>
           </div>
         </header>
 
@@ -263,16 +267,17 @@
     });
     for (let i = totalDays; i < totalSlots; i++) cellsHtml += `<div class="date-cell empty"></div>`;
 
-    const frontLogoHtml = cfg.meta.frontLogoOverride
-      ? `
-        <img class="front-override-logo" src="${cfg.meta.frontLogoOverride}" alt="国科大经济与管理学院" />
-        ${cfg.meta.gradeArtBrush ? `<span class="brand-divider"></span><img class="front-grade-art" src="${cfg.meta.gradeArtBrush}" alt="2026级MBA" />` : ""}
-      `
-      : `
-        <img class="brand-logo-blue" src="${cfg.meta.ucasLogoBlue}" alt="中国科学院大学" />
-        <span class="brand-divider"></span>
-        <span class="brand-school-cn">${cfg.meta.schoolShortCn}</span>
-      `;
+    const frontLogoHtml = `
+      <div class="grade-lockup">
+        <img class="grade-emblem" src="${cfg.meta.class2026Emblem}" alt="CLASS OF 2026 · MBA" />
+        <img class="front-grade-art" src="${cfg.meta.gradeArtBrush}" alt="2026级MBA" />
+      </div>
+      <span class="brand-divider"></span>
+      <div class="union-lockup">
+        <img class="union-emblem" src="${cfg.meta.ucasEmblemBlue}" alt="23RD MBA UNION · UCAS" />
+        <img class="union-title-art" src="${cfg.meta.unionTitleArt}" alt="${cfg.meta.unionTitle}" />
+      </div>
+    `;
 
     const isLongName = m.className.length >= 10;
     const badgeStyle = m.badgeScale ? `style="transform: scale(${m.badgeScale});"` : "";

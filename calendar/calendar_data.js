@@ -9,12 +9,13 @@ window.CALENDAR_CONFIG = {
     "edition": "经济与管理学院 2026级 MBA 纪念台历",
     "editionShort": "UCAS SEM · 2026级 MBA",
     "designerCredit": "Design by Riven 穆琪",
-    "producerCredit": "中国科学院大学经济与管理学院第二十三届 MBA 联合会宣传部监制",
+    "producerCredit": "中国科学院大学经济与管理学院第二十三届 MBA 联合会 - 宣传部监制",
     "designerWatermark": "/calendar/assets/art_design_by_riven.png",
-    "ucasLogoBlue": "/calendar/assets/logo_19.png",
-    "ucasLogoWhite": "/calendar/assets/logo_20.png",
-    "coverLogoOverride": "/calendar/assets/logo_21.png",
-    "frontLogoOverride": "/calendar/assets/logo_22.png",
+    "ucasEmblemBlue": "/calendar/assets/union_emblem_23rd.png",
+    "class2026Emblem": "/calendar/assets/class2026_emblem.png",
+    "unionTitleArt": "/calendar/assets/union_title_brush.png",
+    "unionTitle": "第二十三届 MBA 联合会",
+    "unionSub": "UCAS SEM · 2027",
     "gradeArtBrush": "/calendar/assets/art_2026mba_brush.png",
     "campusSilhouette": "/calendar/assets/2026_ucas_campus_silhouette.png",
     "spec": {
@@ -33,6 +34,9 @@ window.CALENDAR_CONFIG = {
       "/calendar/assets/skyline_4_modern.png"
     ],
     "yearText": "2027",
+    "topTitle": "2026级 MBA 纪念台历",
+    "topSubtitle": "丁未年 · 经济与管理学院 · UCAS SEM",
+    "producerLine": "中国科学院大学经济与管理学院第二十三届 MBA 联合会出品",
     "captionCn": "丁未年 · 经济与管理学院 2026级 MBA 纪念台历",
     "captionEn": "COMMEMORATIVE DESK CALENDAR · UNIVERSITY OF CHINESE ACADEMY OF SCIENCES"
   },
@@ -1184,7 +1188,7 @@ window.CALENDAR_CONFIG = {
           "label": "主席团"
         }
       ],
-      "badge": "/calendar/assets/logo_18.png",
+      "badge": "/calendar/assets/union_emblem_23rd.png",
       "className": "第二十三届 MBA 联合会",
       "classMeta": "UCAS SEM MBA",
       "motto": "聚力同行 · 绽放经管",
@@ -1337,7 +1341,7 @@ window.CALENDAR_CONFIG = {
       "layout": "single",
       "photo": "/calendar/assets/photo_40.jpg",
       "photoPos": "center 68%",
-      "badge": "/calendar/assets/logo_18.png",
+      "badge": "/calendar/assets/class2026_emblem.png",
       "className": "投资协会",
       "classMeta": "UCAS SEM CLUB",
       "motto": "洞察价值 · 致远同行",
@@ -1500,7 +1504,7 @@ window.CALENDAR_CONFIG = {
           "label": "乒羽协会"
         }
       ],
-      "badge": "/calendar/assets/logo_18.png",
+      "badge": "/calendar/assets/class2026_emblem.png",
       "className": "篮球协会 & 乒羽协会",
       "classMeta": "UCAS SEM CLUBS",
       "motto": "无畏逐梦 · 挥拍跃动",
@@ -1672,7 +1676,7 @@ window.CALENDAR_CONFIG = {
           "label": "舞蹈协会"
         }
       ],
-      "badge": "/calendar/assets/logo_18.png",
+      "badge": "/calendar/assets/class2026_emblem.png",
       "className": "英语协会 & 舞蹈协会",
       "classMeta": "UCAS SEM CLUBS",
       "motto": "声韵同行 · 翩跹向阳",
@@ -1821,7 +1825,7 @@ window.CALENDAR_CONFIG = {
       "layout": "single",
       "photo": "/calendar/assets/photo_39.jpg",
       "photoPos": "center 52%",
-      "badge": "/calendar/assets/logo_18.png",
+      "badge": "/calendar/assets/class2026_emblem.png",
       "className": "国科大金沙羽林跑团",
       "classMeta": "UCAS SEM CLUB",
       "motto": "沙赛一次 · 沙友一生",
