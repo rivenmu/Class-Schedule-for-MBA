@@ -2,6 +2,7 @@
   const cfg = window.CALENDAR_CONFIG;
   const stage = document.getElementById("stage");
   const quickNav = document.getElementById("quick-nav");
+  let edition = (typeof location !== "undefined" && new URLSearchParams(location.search).get("edition") === "B") ? "B" : "A";
 
   function makeBindingGuide() {
     let holesHtml = "";
@@ -32,27 +33,41 @@
     `;
   }
 
-  // 1. 第 01 页：封面（排法 B：顶部标题 + 中部毛笔 2027 + 下部深海蓝出品落款）
+  // 1. 第 01 页：封面（A 版：官方白标 + 纪念台历胶囊 + 联合会出品；B 版：顶部纯文字 + 联合会出品）
   function renderCover() {
-    const topHeaderHtml = `
-      <span class="cover-top-title">${cfg.cover.topTitle}</span>
-      <div class="cover-top-sub-row">
-        <span class="cover-top-rule"></span>
-        <span class="cover-top-sub">${cfg.cover.topSubtitle}</span>
-        <span class="cover-top-rule"></span>
-      </div>
-    `;
+    const isA = edition === "A";
+    const topHeaderHtml = isA
+      ? `<img class="cover-override-logo" src="${cfg.meta.coverLogoOverride}" alt="中国科学院大学经济与管理学院" />`
+      : `
+        <span class="cover-top-title">${cfg.cover.topTitle}</span>
+        <div class="cover-top-sub-row">
+          <span class="cover-top-rule"></span>
+          <span class="cover-top-sub">${cfg.cover.topSubtitle}</span>
+          <span class="cover-top-rule"></span>
+        </div>
+      `;
+
+    const pillHtml = isA
+      ? `
+        <div class="cover-edition-pill">
+          <span class="cover-edition-dot"></span>
+          <span class="cover-caption-cn">${cfg.cover.captionCn}</span>
+          <span class="cover-edition-dot"></span>
+        </div>
+      `
+      : "";
 
     const skylineHtml = (cfg.cover.skylineParts && cfg.cover.skylineParts.length)
       ? cfg.cover.skylineParts.map((src, i) => `<img class="skyline-piece" src="${src}" alt="国科大地标剪影 ${i + 1}" />`).join("")
       : `<img class="skyline-piece" src="${cfg.cover.skylineImage}" alt="国科大真实校园建筑剪影" />`;
 
     const page = `
-      <article class="cal-page page-cover">
+      <article class="cal-page page-cover ${isA ? "is-edition-a" : ""}">
         <img class="cover-bg" src="${cfg.cover.bgImage}" alt="2027 毛笔艺术字渐变封面" />
         <div class="cover-dawn-blend"></div>
         <div class="cover-vignette-top"></div>
         <div class="cover-logo-bar">${topHeaderHtml}</div>
+        ${pillHtml}
         <div class="cover-producer-line">
           <span class="cover-producer-dash"></span>
           <span class="cover-producer-text">${cfg.cover.producerLine}</span>
@@ -63,7 +78,7 @@
         ${makeBindingGuide()}
       </article>
     `;
-    return wrapSheet("page-01", "第 01 页 · 封面", "顶部纪念标题 + 毛笔 2027 + 联合会出品 + 四枚地标剪影 · 227 × 120 mm", page);
+    return wrapSheet("page-01", "第 01 页 · 封面", "", page);
   }
 
   // 2. 第 02 页：首页背面（2027 全年总览 + 左下角图例 + 右下角监制与唯一署名）
@@ -114,17 +129,25 @@
             <span class="annual-cn">${cfg.meta.lunarYear} · 全年总览</span>
             <span class="annual-en">ANNUAL OVERVIEW</span>
           </div>
-          <div class="annual-brand-right">
-            <div class="grade-lockup">
-              <img class="grade-emblem" src="${cfg.meta.class2026Emblem}" alt="CLASS OF 2026 · MBA" />
-              <img class="annual-grade-art" src="${cfg.meta.gradeArtBrush}" alt="2026级MBA" />
-            </div>
-            <span class="brand-divider"></span>
-            <div class="union-lockup">
-              <img class="union-emblem" src="${cfg.meta.ucasEmblemBlue}" alt="23RD MBA UNION · UCAS" />
-              <img class="union-title-art" src="${cfg.meta.unionTitleArt}" alt="${cfg.meta.unionTitle}" />
-            </div>
-          </div>
+          <div class="annual-brand-right">${
+            edition === "A"
+              ? `
+                <img class="annual-sem-logo" src="${cfg.meta.frontLogoOverride}" alt="国科大经济与管理学院" />
+                <span class="brand-divider"></span>
+                <img class="annual-grade-art" src="${cfg.meta.gradeArtBrush}" alt="2026级MBA" />
+              `
+              : `
+                <div class="grade-lockup">
+                  <img class="grade-emblem" src="${cfg.meta.class2026Emblem}" alt="CLASS OF 2026 · MBA" />
+                  <img class="annual-grade-art" src="${cfg.meta.gradeArtBrush}" alt="2026级MBA" />
+                </div>
+                <span class="brand-divider"></span>
+                <div class="union-lockup">
+                  <img class="union-emblem" src="${cfg.meta.ucasEmblemBlue}" alt="23RD MBA UNION · UCAS" />
+                  <img class="union-title-art" src="${cfg.meta.unionTitleArt}" alt="${cfg.meta.unionTitle}" />
+                </div>
+              `
+          }</div>
         </header>
 
         <section class="annual-grid" aria-label="2027 全年日历总览">${gridHtml}</section>
@@ -267,17 +290,25 @@
     });
     for (let i = totalDays; i < totalSlots; i++) cellsHtml += `<div class="date-cell empty"></div>`;
 
-    const frontLogoHtml = `
-      <div class="grade-lockup">
-        <img class="grade-emblem" src="${cfg.meta.class2026Emblem}" alt="CLASS OF 2026 · MBA" />
-        <img class="front-grade-art" src="${cfg.meta.gradeArtBrush}" alt="2026级MBA" />
-      </div>
-      <span class="brand-divider"></span>
-      <div class="union-lockup">
-        <img class="union-emblem" src="${cfg.meta.ucasEmblemBlue}" alt="23RD MBA UNION · UCAS" />
-        <img class="union-title-art" src="${cfg.meta.unionTitleArt}" alt="${cfg.meta.unionTitle}" />
-      </div>
-    `;
+    const frontLogoHtml = edition === "A"
+      ? `
+        <img class="front-override-logo" src="${cfg.meta.frontLogoOverride}" alt="国科大经济与管理学院" />
+        <span class="brand-divider"></span>
+        <img class="front-grade-art-a" src="${cfg.meta.gradeArtBrush}" alt="2026级MBA" />
+      `
+      : `
+        <div class="grade-lockup">
+          <img class="grade-emblem" src="${cfg.meta.class2026Emblem}" alt="CLASS OF 2026 · MBA" />
+          <img class="front-grade-art" src="${cfg.meta.gradeArtBrush}" alt="2026级MBA" />
+        </div>
+        <span class="brand-divider"></span>
+        <div class="union-lockup">
+          <img class="union-emblem" src="${cfg.meta.ucasEmblemBlue}" alt="23RD MBA UNION · UCAS" />
+          <img class="union-title-art" src="${cfg.meta.unionTitleArt}" alt="${cfg.meta.unionTitle}" />
+        </div>
+      `;
+
+    const crestBadge = (edition === "A" && m.month >= 8) ? cfg.meta.casEmblemBlue : m.badge;
 
     const isLongName = m.className.length >= 10;
     const badgeStyle = m.badgeScale ? `style="transform: scale(${m.badgeScale});"` : "";
@@ -298,7 +329,7 @@
 
         <div class="front-bottom-bar">
           <div class="class-crest-pill">
-            <div class="class-badge-ring"><img src="${m.badge}" alt="${m.className} 徽章" ${badgeStyle} /></div>
+            <div class="class-badge-ring"><img src="${crestBadge}" alt="${m.className} 徽章" ${badgeStyle} /></div>
             <div class="class-info">
               <span class="class-name ${isLongName ? "is-long" : ""}">${m.className}</span>
               <span class="class-meta">${m.classMeta}</span>
@@ -413,24 +444,34 @@
     );
   }
 
-  // 装配完整 26 页（1 封面 + 1 首页背面全年总览 + 12×2 月份正反面）
-  let html = renderCover() + renderAnnualOverview();
-  let navHtml = `<a class="nav-pill" href="#page-01">封面</a><a class="nav-pill" href="#page-02">全年总览</a>`;
-  let pageNo = 3;
-
-  cfg.months.forEach((m) => {
-    const frontNo = pageNo++;
-    const backNo = pageNo++;
-    html += renderMonthFront(m, frontNo) + renderMonthBack(m, backNo);
-    navHtml += `<a class="nav-pill" href="#page-${String(frontNo).padStart(2, "0")}">${m.month}月</a>`;
-  });
-
-  stage.innerHTML = html;
-  quickNav.innerHTML = navHtml;
-
   const btnBaseboard = document.getElementById("btn-baseboard");
   const btnGuides = document.getElementById("btn-guides");
   const btnPrint = document.getElementById("btn-print");
+  const btnEdA = document.getElementById("btn-ed-a");
+  const btnEdB = document.getElementById("btn-ed-b");
+
+  function renderAll() {
+    let html = renderCover() + renderAnnualOverview();
+    let navHtml = `<a class="nav-pill" href="#page-01">封面</a><a class="nav-pill" href="#page-02">全年总览</a>`;
+    let pageNo = 3;
+
+    cfg.months.forEach((m) => {
+      const frontNo = pageNo++;
+      const backNo = pageNo++;
+      html += renderMonthFront(m, frontNo) + renderMonthBack(m, backNo);
+      navHtml += `<a class="nav-pill" href="#page-${String(frontNo).padStart(2, "0")}">${m.month}月</a>`;
+    });
+
+    stage.innerHTML = html;
+    quickNav.innerHTML = navHtml;
+    if (btnEdA) btnEdA.classList.toggle("active", edition === "A");
+    if (btnEdB) btnEdB.classList.toggle("active", edition === "B");
+  }
+
+  renderAll();
+
+  if (btnEdA) btnEdA.addEventListener("click", () => { if (edition !== "A") { edition = "A"; renderAll(); } });
+  if (btnEdB) btnEdB.addEventListener("click", () => { if (edition !== "B") { edition = "B"; renderAll(); } });
 
   btnBaseboard.addEventListener("click", () => {
     document.body.classList.toggle("show-baseboard");
