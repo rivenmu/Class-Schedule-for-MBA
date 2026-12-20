@@ -20,7 +20,6 @@
       <section class="sheet-block" id="${id}">
         <div class="sheet-label">
           <strong>${labelTitle}</strong>
-          <span>${labelMeta}</span>
         </div>
         <div class="desk-rig">
           <div class="cal-page-wrap">${pageHtml}</div>
