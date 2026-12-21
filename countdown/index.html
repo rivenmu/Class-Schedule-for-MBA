@@ -36,12 +36,12 @@ button{font-family:inherit;cursor:pointer}
 .num{font-family:var(--num);font-variant-numeric:tabular-nums}
 
 /* ---------- page shell ---------- */
-.wrap{max-width:1200px;margin:0 auto;padding:22px 22px 64px}
+.wrap{max-width:1460px;margin:0 auto;padding:10px 22px 24px}
 
 /* ---------- class bar ---------- */
 .class-bar{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  margin-bottom:18px;flex-wrap:wrap;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:10px;flex-wrap:wrap;
 }
 .class-pills{
   display:flex;align-items:center;gap:8px;flex:1 1 auto;min-width:0;
@@ -63,24 +63,50 @@ button{font-family:inherit;cursor:pointer}
   color:var(--text2);background:var(--surface);border:1px solid var(--border);
   padding:7px 12px;border-radius:var(--r-full);white-space:nowrap;
 }
-.copy-btn{
+.copy-btn,.poster-btn{
   border:1px solid var(--border2);background:var(--surface);color:var(--text);
   font-size:12px;font-weight:600;padding:7px 12px;border-radius:var(--r-full);
   min-height:34px;display:inline-flex;align-items:center;gap:5px;transition:.14s;white-space:nowrap;
 }
-.copy-btn:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-c)}
-.copy-btn.ok{border-color:var(--success);color:var(--success);background:var(--success-c)}
+.copy-btn:hover,.poster-btn:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-c)}
+.copy-btn.ok,.poster-btn.ok{border-color:var(--success);color:var(--success);background:var(--success-c)}
+.poster-btn{border-color:rgba(26,95,208,.28);color:var(--primary);background:var(--primary-c)}
+.poster-btn:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
 
-/* ---------- grids & cards ---------- */
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,.85fr);gap:18px;margin-bottom:18px}
-.sub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+/* ---------- grids & cards (1080P 3-column Bento) ---------- */
+.dash-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.36fr) minmax(290px,.82fr) minmax(300px,.86fr);
+  gap:12px;margin-bottom:12px;align-items:stretch;
+}
+.side-stack{display:flex;flex-direction:column;gap:12px;min-width:0}
 .card{
   background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);
-  box-shadow:var(--sh1);padding:24px;min-width:0;
+  box-shadow:var(--sh1);padding:16px 18px;min-width:0;
 }
+.side-stack .card{padding:14px 16px}
+.prog-card{flex:0 0 auto;display:flex;flex-direction:column;gap:10px}
+.grad-card{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between}
 
-/* ---------- hero left: reunion count & matrix ---------- */
-.reunion-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+/* ---------- hero left: reunion count & matrix (ice-blue card) ---------- */
+#reunionCard{
+  background:linear-gradient(155deg,#F2F6FF 0%,#E6EEFF 100%);
+  border:1px solid #C8DAFC;
+  box-shadow:0 10px 26px rgba(26,95,208,.07);
+}
+#reunionCard .badge-class{background:#FFFFFF;border:1px solid #D5E3FC}
+#reunionCard .mode-toggle,
+#reunionCard .reunion-sub{background:rgba(255,255,255,.84);border:1px solid #D5E3FC}
+#reunionCard .reunion-stats,
+#reunionCard .matrix-foot{border-color:rgba(26,95,208,.12)}
+#reunionCard .mblock{background:rgba(255,255,255,.80);border-color:#D8E4FA}
+#reunionCard .mblock.done{background:#E6F7F7;border-color:rgba(11,124,124,.22)}
+#reunionCard .mblock.current{background:#DCE9FF;border-color:rgba(26,95,208,.32)}
+#reunionCard .day-detail{background:rgba(255,255,255,.88);border-color:#D5E3FC}
+#reunionCard .matrix-gap span{border-top-color:#C8DAFC}
+#reunionCard .matrix-gap em{background:rgba(255,255,255,.88);border-color:#D5E3FC}
+
+.reunion-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 .class-eyebrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .badge-class{
   font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-c);
@@ -89,30 +115,30 @@ button{font-family:inherit;cursor:pointer}
 .badge-rhythm{font-size:12px;color:var(--text2);font-weight:500}
 .mode-toggle{
   border:1px solid var(--border2);background:var(--surface2);color:var(--text2);
-  font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:var(--r-full);
-  min-height:28px;transition:.12s;
+  font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:var(--r-full);
+  min-height:26px;transition:.12s;
 }
 .mode-toggle:hover{color:var(--primary);border-color:var(--primary);background:var(--primary-c)}
 
-.reunion-hero{margin-bottom:16px}
-.reunion-kicker{font-size:12px;font-weight:600;color:var(--text2);margin-bottom:4px}
-.reunion-main{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
-.reunion-big{display:flex;align-items:baseline;gap:6px;line-height:1.05}
+.reunion-hero{margin-bottom:10px}
+.reunion-kicker{font-size:12px;font-weight:600;color:var(--text2);margin-bottom:2px}
+.reunion-main{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.reunion-big{display:flex;align-items:baseline;gap:6px;line-height:1.02}
 .reunion-big b{
   font-family:var(--num);font-variant-numeric:tabular-nums;
-  font-size:clamp(40px,5vw,54px);font-weight:800;letter-spacing:-.03em;color:var(--text);
+  font-size:clamp(34px,3.6vw,44px);font-weight:800;letter-spacing:-.03em;color:var(--text);
 }
-.reunion-big span{font-size:16px;font-weight:700;color:var(--text)}
+.reunion-big span{font-size:15px;font-weight:700;color:var(--text)}
 .reunion-sub{
-  font-size:14px;font-weight:600;color:var(--text2);
-  background:var(--surface2);padding:5px 12px;border-radius:var(--r-full);
+  font-size:13px;font-weight:600;color:var(--text2);
+  background:var(--surface2);padding:4px 11px;border-radius:var(--r-full);
 }
 .reunion-sub b{font-family:var(--num);color:var(--text)}
 
 .reunion-stats{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
-  padding:12px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
-  margin-bottom:16px;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;
+  padding:8px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  margin-bottom:10px;
 }
 /* 非集班三学期：多一格，窄屏两列 */
 .reunion-stats.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -122,37 +148,46 @@ button{font-family:inherit;cursor:pointer}
 .rstat small{font-size:11.5px;font-weight:500;color:var(--text2)}
 
 /* ---------- signature: reunion matrix ---------- */
-.matrix-wrap{display:flex;flex-direction:column;gap:12px}
+.matrix-wrap{display:flex;flex-direction:column;gap:8px}
 .matrix-sem-head{
   display:flex;align-items:center;justify-content:space-between;gap:8px;
-  font-size:12px;font-weight:700;color:var(--text2);margin-bottom:6px;
+  font-size:12px;font-weight:700;color:var(--text2);margin-bottom:4px;
 }
 .matrix-sem-head em{font-style:normal;font-family:var(--num);font-weight:600;color:var(--text3)}
-.matrix-blocks{display:flex;flex-wrap:wrap;gap:6px}
+.matrix-blocks{display:flex;flex-wrap:wrap;gap:5px}
 .mblock{
-  display:inline-flex;align-items:center;gap:3px;padding:4px;
+  display:inline-flex;align-items:center;gap:3px;padding:3px;
   background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-sm);
 }
 .mblock.done{background:var(--success-c);border-color:rgba(11,124,124,.18)}
 .mblock.current{background:var(--primary-c);border-color:rgba(26,95,208,.28)}
 .mday{
-  width:24px;height:24px;border-radius:var(--r-xs);border:1px solid transparent;
-  font-family:var(--num);font-size:10.5px;font-weight:700;padding:0;
-  display:inline-flex;align-items:center;justify-content:center;
-  transition:transform .1s,box-shadow .12s;
+  position:relative;width:18px;height:18px;border-radius:5px;border:1px solid transparent;
+  padding:0;display:inline-flex;align-items:center;justify-content:center;
+  transition:transform .12s,box-shadow .12s,background .12s;
 }
-.mday:hover{transform:translateY(-1px)}
-.mday.done{background:var(--success);color:#fff}
-.mday.today{background:var(--accent);color:#1F2329;box-shadow:0 0 0 2px rgba(255,176,32,.35)}
-.mday.next{background:var(--primary);color:#fff;box-shadow:0 0 0 2px rgba(26,95,208,.25)}
-.mday.upcoming{background:#FFFFFF;color:var(--text2);border-color:#CFD9EA}
-.mday.sel{outline:2px solid var(--text);outline-offset:1px}
+.mday:hover{transform:translateY(-1.5px) scale(1.08);z-index:2}
+.mday.done{background:var(--success)}
+.mday.today{background:var(--accent);box-shadow:0 0 0 2px rgba(255,176,32,.35)}
+.mday.today::after{content:"";width:5px;height:5px;border-radius:50%;background:#1F2329}
+.mday.next{background:var(--primary);box-shadow:0 0 0 2px rgba(26,95,208,.25)}
+.mday.next::after{content:"";width:5px;height:5px;border-radius:50%;background:#fff}
+.mday.upcoming{background:#FFFFFF;border-color:#CFD9EA}
+.mday.sel{outline:2px solid var(--text);outline-offset:2px;transform:scale(1.1);z-index:3}
+.matrix-gap{
+  display:flex;align-items:center;gap:10px;margin:2px 0;color:var(--text3);font-size:11px;font-weight:600;
+}
+.matrix-gap span{flex:1;height:1px;border-top:1px dashed var(--border2)}
+.matrix-gap em{
+  font-style:normal;font-family:var(--num);padding:2px 9px;border-radius:var(--r-full);
+  background:var(--surface2);border:1px solid var(--border);color:var(--text2);white-space:nowrap;
+}
 
 .day-detail{
-  margin-top:12px;padding:12px 14px;border-radius:var(--r-md);
+  margin-top:8px;padding:8px 12px;border-radius:var(--r-md);
   background:var(--surface2);border:1px solid var(--border);
 }
-.dd-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.dd-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
 .dd-title{font-size:13px;font-weight:700;color:var(--text)}
 .dd-tag{
   font-size:11px;font-weight:700;padding:2px 8px;border-radius:var(--r-full);
@@ -171,19 +206,19 @@ button{font-family:inherit;cursor:pointer}
 .dd-chip span{color:var(--text3);font-size:11px}
 
 .matrix-foot{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
-  margin-top:12px;padding-top:10px;border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  margin-top:8px;padding-top:8px;border-top:1px solid var(--border);
 }
 .legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--text2)}
 .legend span{display:inline-flex;align-items:center;gap:5px}
 .legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
 .scope-note{font-size:11.5px;color:var(--text3);font-style:italic}
 
-/* ---------- hero right: next meeting ticket ---------- */
+/* ---------- hero right: next meeting ticket (deep-navy contrast anchor) ---------- */
 .ticket{
   position:relative;overflow:hidden;border:0;color:#fff;
   background:linear-gradient(155deg,#12264A 0%,#1A4496 100%);
-  box-shadow:0 16px 36px rgba(18,38,74,.20);
+  box-shadow:0 14px 32px rgba(18,38,74,.20);
   display:flex;flex-direction:column;justify-content:space-between;
 }
 .ticket::before{
@@ -192,14 +227,14 @@ button{font-family:inherit;cursor:pointer}
 }
 .ticket.in-class{
   background:linear-gradient(155deg,#7A3803 0%,#B45309 55%,#D97706 100%);
-  box-shadow:0 16px 36px rgba(180,83,9,.26);
+  box-shadow:0 14px 32px rgba(180,83,9,.24);
 }
 .ticket-top,.ticket-mid,.ticket-bot{position:relative;z-index:1}
 .tk-status{
   display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;
-  padding:5px 11px;border-radius:var(--r-full);
+  padding:4px 10px;border-radius:var(--r-full);color:#fff;
   background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);
-  margin-bottom:14px;
+  margin-bottom:10px;
 }
 .tk-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
 .ticket.in-class .tk-dot{background:#FEF3C7;animation:pulse 1.5s infinite}
@@ -207,80 +242,120 @@ button{font-family:inherit;cursor:pointer}
 
 .tk-clock{
   font-family:var(--num);font-variant-numeric:tabular-nums;
-  font-size:clamp(30px,3.6vw,42px);font-weight:800;letter-spacing:-.02em;line-height:1.12;
-  margin-bottom:4px;
+  font-size:clamp(28px,3vw,36px);font-weight:800;letter-spacing:-.02em;line-height:1.1;
+  color:#fff;margin-bottom:3px;
 }
-.tk-clock small{font-size:15px;font-weight:600;opacity:.82;margin:0 4px 0 2px}
+.tk-clock small{font-size:14px;font-weight:600;opacity:.82;margin:0 4px 0 2px}
 .tk-caption{font-size:12.5px;color:rgba(255,255,255,.78)}
 
 .tk-divider{
-  border-top:1px dashed rgba(255,255,255,.26);margin:16px 0;position:relative;
+  border-top:1px dashed rgba(255,255,255,.26);margin:12px 0;position:relative;
 }
-.tk-date-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.tk-date{font-size:17px;font-weight:700;letter-spacing:-.01em}
+.tk-divider::before,.tk-divider::after{
+  content:"";position:absolute;top:-9px;width:18px;height:18px;border-radius:50%;
+  background:var(--bg);pointer-events:none;
+}
+.tk-divider::before{left:-27px}
+.tk-divider::after{right:-27px}
+.tk-date-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.tk-date{font-size:16px;font-weight:700;letter-spacing:-.01em;color:#fff}
 .tk-span{
-  font-size:11.5px;font-weight:700;color:#1F2329;background:var(--accent);
-  padding:3px 9px;border-radius:var(--r-full);white-space:nowrap;
+  font-size:11px;font-weight:700;color:#1F2329;background:var(--accent);
+  padding:2px 8px;border-radius:var(--r-full);white-space:nowrap;
+  display:inline-flex;align-items:center;gap:5px;
 }
-.tk-courses{display:flex;flex-direction:column;gap:8px}
+.tk-span-dots{display:inline-flex;align-items:center;gap:3px}
+.tk-span-dots i{width:5px;height:5px;border-radius:50%;background:rgba(31,35,41,.28)}
+.tk-span-dots i.on{background:#1F2329;transform:scale(1.15)}
+.tk-courses{display:flex;flex-direction:column;gap:7px}
 .tk-course{
   background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.15);
-  border-radius:var(--r-md);padding:10px 12px;
+  border-radius:var(--r-md);padding:8px 11px;
 }
+.tk-course.active{background:rgba(255,255,255,.18);border-color:rgba(254,243,199,.45)}
 .tk-course-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
 .tk-course-top time{font-family:var(--num);font-size:12px;font-weight:700;color:#FDE68A}
 .tk-course-top span{font-size:11.5px;color:rgba(255,255,255,.82)}
-.tk-course b{display:block;font-size:14px;font-weight:700;color:#fff}
+.tk-course b{display:block;font-size:13.5px;font-weight:700;color:#fff}
+.tk-live-track{
+  margin-top:7px;height:4px;border-radius:var(--r-full);background:rgba(255,255,255,.18);overflow:hidden;
+}
+.tk-live-fill{height:100%;border-radius:var(--r-full);background:#FEF3C7;transition:width .5s linear}
 
 .tk-drawer{
-  margin-top:10px;padding:10px 12px;border-radius:var(--r-md);
+  margin-top:8px;padding:8px 11px;border-radius:var(--r-md);
   background:rgba(9,19,38,.36);border:1px solid rgba(255,255,255,.14);
-  font-size:12px;display:flex;flex-direction:column;gap:7px;
+  font-size:11.5px;display:flex;flex-direction:column;gap:5px;
 }
 .tk-drawer-day{display:flex;gap:8px;align-items:baseline}
-.tk-drawer-day b{font-family:var(--num);font-size:11.5px;color:#FDE68A;flex:none;width:72px}
+.tk-drawer-day b{font-family:var(--num);font-size:11px;color:#FDE68A;flex:none;width:68px}
 .tk-drawer-day span{color:rgba(255,255,255,.88)}
 
-.ticket-bot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16)}
+.ticket-bot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.16)}
 .tk-btn{
   border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.12);color:#fff;
-  font-size:12px;font-weight:600;padding:7px 12px;border-radius:var(--r-full);
+  font-size:12px;font-weight:600;padding:6px 12px;border-radius:var(--r-full);
   text-decoration:none;display:inline-flex;align-items:center;gap:4px;min-height:32px;transition:.12s;
 }
 .tk-btn:hover{background:rgba(255,255,255,.22)}
 .tk-link{margin-left:auto;background:#fff;color:#12264A;border-color:#fff}
 .tk-link:hover{background:#F0F5FF}
 
-/* ---------- second row: coursework progress & graduation ---------- */
-.sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-.sec-head h2{margin:0;font-family:var(--serif);font-size:23px;line-height:1.15;font-weight:700}
-.sec-pill{font-size:12px;font-weight:600;color:var(--text2);background:var(--surface2);padding:4px 10px;border-radius:var(--r-full)}
+/* ---------- coursework progress & graduation ---------- */
+.timeline-card{padding:12px 20px}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.sec-head h2{margin:0;font-family:var(--serif);font-size:20px;line-height:1.15;font-weight:700}
+.sec-pill{font-size:11.5px;font-weight:600;color:var(--text2);background:var(--surface2);padding:3px 9px;border-radius:var(--r-full)}
 
 .prog-hero{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
-.prog-pct{font-family:var(--num);font-size:32px;font-weight:800;letter-spacing:-.02em;color:var(--primary)}
-.prog-meta{font-family:var(--num);font-size:12.5px;color:var(--text2);font-weight:600}
-.bar-track{height:10px;border-radius:var(--r-full);background:var(--surface3);overflow:hidden;margin-bottom:12px}
-.bar-fill{height:100%;border-radius:var(--r-full);background:var(--primary);transition:width .3s ease}
-.bar-fill.teal{background:var(--success)}
+.prog-pct{
+  font-family:var(--num);font-size:32px;font-weight:800;letter-spacing:-.03em;line-height:1;
+  background:linear-gradient(120deg,var(--success) 0%,var(--primary) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.prog-meta{
+  font-family:var(--num);font-size:11.5px;color:var(--text2);font-weight:600;
+  background:var(--surface2);padding:3px 9px;border-radius:var(--r-full);
+}
+.bar-track{
+  position:relative;height:13px;border-radius:var(--r-full);background:var(--surface3);
+  overflow:hidden;margin-bottom:10px;box-shadow:inset 0 1px 2px rgba(15,23,42,.06);
+}
+.bar-track::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(90deg,transparent 0,transparent calc(25% - 1px),rgba(255,255,255,.55) calc(25% - 1px),rgba(255,255,255,.55) 25%);
+}
+.bar-fill{
+  position:relative;height:100%;border-radius:var(--r-full);
+  background:linear-gradient(90deg,var(--success) 0%,var(--primary) 100%);
+  box-shadow:0 2px 10px rgba(26,95,208,.26);transition:width .35s cubic-bezier(.22,1,.36,1);
+}
+.bar-fill::before{
+  content:"";position:absolute;left:2px;right:2px;top:2px;height:4px;border-radius:var(--r-full);
+  background:rgba(255,255,255,.28);pointer-events:none;
+}
+.bar-fill.teal{background:linear-gradient(90deg,#0B7C7C 0%,#14B8A6 100%);box-shadow:none}
+.bar-fill.teal::before{display:none}
 
-.sem-bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:0}
-.sem-box{background:var(--surface2);border-radius:var(--r-md);padding:10px 12px}
-.sem-box-top{display:flex;justify-content:space-between;font-size:12px;font-weight:600;margin-bottom:6px}
+.sem-bars{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:0}
+.sem-box{background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-md);padding:9px 12px}
+.sem-box-top{display:flex;justify-content:space-between;gap:6px;font-size:12px;font-weight:600;margin-bottom:6px}
 .sem-box-top span{color:var(--text2)}
 .sem-box-top b{font-family:var(--num);color:var(--text)}
-.sem-box .bar-track{height:6px;margin-bottom:0}
+.sem-box .bar-track{height:6px;margin-bottom:0;box-shadow:none}
+.sem-box .bar-track::after{display:none}
 
 /* ---------- graduation card ---------- */
-.grad-big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.grad-big b{font-family:var(--num);font-size:clamp(38px,4.5vw,50px);font-weight:800;letter-spacing:-.03em;color:var(--text);line-height:1.05}
-.grad-big span{font-size:15px;font-weight:700;color:var(--text)}
-.grad-big small{font-size:12.5px;color:var(--text2);font-weight:500}
+.grad-big{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.grad-big b{font-family:var(--num);font-size:clamp(32px,3.6vw,42px);font-weight:800;letter-spacing:-.03em;color:var(--text);line-height:1.05}
+.grad-big span{font-size:14px;font-weight:700;color:var(--text)}
+.grad-big small{font-size:12px;color:var(--text2);font-weight:500}
 
-.timeline-box{margin:10px 0 18px}
-.tl-track{position:relative;height:8px;border-radius:var(--r-full);background:var(--surface3);margin:14px 8px 10px}
+.timeline-box{margin:0}
+.tl-track{position:relative;height:8px;border-radius:var(--r-full);background:var(--surface3);margin:2px 10px 10px}
 .tl-fill{height:100%;border-radius:var(--r-full);background:linear-gradient(90deg,var(--success) 0%,var(--primary) 100%)}
-.tl-nodes{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin-top:8px}
-.tl-node{text-align:center;font-size:11px;color:var(--text3)}
+.tl-nodes{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin-top:8px}
+.tl-node{text-align:center;font-size:11.5px;color:var(--text3);min-width:0}
 .tl-node i{
   display:block;width:10px;height:10px;border-radius:50%;margin:0 auto 5px;
   background:var(--surface);border:2px solid var(--border2);
@@ -291,33 +366,88 @@ button{font-family:inherit;cursor:pointer}
 .tl-node.next i{background:var(--primary);border-color:var(--primary-c);box-shadow:0 0 0 3px var(--primary-c)}
 .tl-node span{display:block;font-family:var(--num);font-size:10.5px;color:var(--text3);margin-top:1px}
 
-.contrast-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
-.cbox{background:var(--surface2);border-radius:var(--r-md);padding:12px 14px}
-.cbox-label{font-size:11.5px;color:var(--text3);margin-bottom:4px}
-.cbox-val{font-family:var(--num);font-size:16px;font-weight:800;color:var(--text)}
-.cbox-sub{font-size:11.5px;color:var(--text2);margin-top:3px}
+.contrast-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
+.cbox{background:var(--surface2);border-radius:var(--r-md);padding:10px 12px}
+.cbox-label{font-size:11px;color:var(--text3);margin-bottom:3px}
+.cbox-val{font-family:var(--num);font-size:14.5px;font-weight:800;color:var(--text)}
+.cbox-sub{font-size:11px;color:var(--text2);margin-top:2px}
+
+/* ---------- poster modal ---------- */
+.poster-modal{
+  position:fixed;inset:0;z-index:200;background:rgba(15,23,42,.56);backdrop-filter:blur(6px);
+  display:flex;align-items:center;justify-content:center;padding:18px;
+}
+.poster-dialog{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);
+  box-shadow:var(--sh3);width:min(460px,100%);max-height:92vh;display:flex;flex-direction:column;
+  overflow:hidden;
+}
+.poster-head{
+  display:flex;align-items:center;justify-content:space-between;padding:14px 18px;
+  border-bottom:1px solid var(--border);
+}
+.poster-head b{font-size:14px;font-weight:700}
+.poster-x{
+  border:0;background:var(--surface2);color:var(--text2);width:28px;height:28px;
+  border-radius:50%;font-size:16px;line-height:1;display:inline-flex;align-items:center;justify-content:center;
+}
+.poster-x:hover{background:var(--border2);color:var(--text)}
+.poster-body{
+  padding:16px 18px;background:var(--surface2);overflow:auto;display:flex;justify-content:center;
+}
+.poster-body canvas{
+  width:100%;max-width:360px;height:auto;border-radius:var(--r-md);
+  box-shadow:var(--sh2);background:#fff;
+}
+.poster-foot{
+  display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:12px 18px;
+  border-top:1px solid var(--border);background:var(--surface);
+}
+.poster-msg{margin-right:auto;font-size:12px;color:var(--success);font-weight:600}
 
 
 .foot{
-  max-width:1200px;margin:28px auto 0;padding:18px 22px 0;
+  max-width:1460px;margin:14px auto 0;padding:12px 22px 0;
   border-top:1px solid var(--border);color:var(--text3);font-size:12px;
   display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
 }
 .foot a{color:var(--primary);text-decoration:none}
 
+@media(max-width:1199px){
+  .dash-grid{grid-template-columns:minmax(0,1.25fr) minmax(300px,.85fr)}
+  #ticketCard{order:2}
+  .side-stack{order:3;grid-column:1 / -1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .sem-bars{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+}
 @media(max-width:900px){
-  .hero-grid,.sub-grid{grid-template-columns:1fr}
+  .dash-grid{grid-template-columns:1fr}
+  #ticketCard,.side-stack{order:initial}
+  .side-stack{grid-column:auto;grid-template-columns:1fr}
 }
 @media(max-width:600px){
-  .wrap{padding:14px 14px 48px}
-  .card{padding:18px 16px}
+  .wrap{padding:12px 12px 44px}
+  .class-bar{gap:10px;margin-bottom:12px}
+  .util-bar{width:100%}
+  .poster-btn,.copy-btn{flex:1;justify-content:center;min-height:38px}
+  .card,.side-stack .card,.timeline-card{padding:16px 14px}
+  .tk-divider::before{left:-23px}
+  .tk-divider::after{right:-23px}
   .clock-pill{display:none}
+  .reunion-big b{font-size:clamp(34px,9vw,44px)}
   .reunion-stats{gap:8px}
   .reunion-stats.n4{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
-  .sem-bars,.contrast-grid{grid-template-columns:1fr}
+  .mday{width:18px;height:18px;border-radius:4px}
+  .contrast-grid{grid-template-columns:1fr}
+  .tl-track{margin:2px 4px 8px}
+  .tl-nodes{gap:2px}
+  .tl-node{font-size:10px;line-height:1.25}
+  .tl-node span{font-size:9.5px}
+  .poster-modal{padding:10px}
+  .poster-foot button{flex:1;justify-content:center;min-height:40px}
 }
-@media(max-width:380px){
-  .mday{width:22px;height:22px;font-size:10px}
+@media(max-width:360px){
+  .mday{width:16px;height:16px;border-radius:4px}
+  .mblock{padding:3px;gap:2.5px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -347,7 +477,27 @@ button{font-family:inherit;cursor:pointer}
 .site-head .sh-online i{width:6px;height:6px;border-radius:50%;background:#0B7C7C;display:block}
 .site-head .sh-online[hidden]{display:none}
 .site-head .sh-online.off i{background:#C5CAD3}
-.site-head .sh-acct{display:flex;align-items:center;gap:8px;min-width:0}
+.site-head .sh-acct{position:relative;display:flex;align-items:center;gap:8px;min-width:0}
+.site-head .sh-login-tip{
+  position:absolute;top:calc(100% + 9px);right:0;z-index:130;
+  display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100vw - 24px);
+  padding:6px 10px 6px 12px;border-radius:10px;
+  background:#FFFFFF;border:1px solid #C8DAFC;color:#1F2329;
+  font-size:11.5px;line-height:1.35;box-shadow:0 8px 22px rgba(13,32,84,.12);
+}
+.site-head .sh-login-tip[hidden]{display:none}
+.site-head .sh-login-tip::before{
+  content:"";position:absolute;top:-5px;right:18px;width:8px;height:8px;
+  background:#FFFFFF;border-left:1px solid #C8DAFC;border-top:1px solid #C8DAFC;
+  transform:rotate(45deg);
+}
+.site-head .sh-login-tip b{color:#1A5FD0;font-weight:700}
+.site-head .sh-tip-x{
+  appearance:none;border:0;background:#F3F4F7;color:#5A616D;width:18px;height:18px;
+  border-radius:50%;font-size:13px;line-height:1;padding:0;flex:none;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.site-head .sh-tip-x:hover{background:#DDE1E8;color:#1F2329}
 .site-head #userChip{display:flex;align-items:center;gap:6px;max-width:180px;min-width:0}
 .site-head #userChip[hidden]{display:none}
 .site-head #userChip .sh-avatar{width:24px;height:24px;border-radius:50%;background:#E8F0FE;color:#1A5FD0;
@@ -393,6 +543,8 @@ button{font-family:inherit;cursor:pointer}
 .sh-gate-grid button:focus-visible{outline:2px solid #1A5FD0;outline-offset:2px}
 .sh-gate-grid button b{display:block;font-size:14px;font-weight:700;color:#1F2329}
 .sh-gate-grid button span{display:block;font-size:11px;color:#5A616D;margin-top:3px;line-height:1.4}
+.sh-gate-login-note{margin:14px 0 0;font-size:11.5px;color:#5A616D;font-style:italic;text-align:center}
+.sh-gate-login-note b{color:#1A5FD0;font-style:normal;font-weight:600}
 @media(max-width:600px){
   .sh-gate{padding:12px}
   .sh-gate-card{padding:20px 16px 16px;border-radius:16px}
@@ -408,7 +560,7 @@ button{font-family:inherit;cursor:pointer}
     <a class="sh-brand brand" href="/" title="返回 MBA 学习区首页">
       <span class="sh-logo" aria-hidden="true"></span>
       <span class="sh-name">MBA 学习区</span>
-      <span class="badge">v0.11.17</span>
+      <span class="badge">v0.11.19</span>
       <span class="sh-page">同窗进度</span>
     </a>
     <nav class="sh-nav" aria-label="站点导航">
@@ -423,7 +575,11 @@ button{font-family:inherit;cursor:pointer}
       <span class="sh-online" id="onlineChip" title="最近 15 分钟打开过 MBA 学习区的人数" hidden><i></i><span id="onlineCount">在线</span></span>
       <span class="sh-acct">
         <span id="userChip" hidden><i class="sh-avatar" id="userInitial">R</i><b id="userName">已登录</b></span>
-        <button type="button" id="loginBtn" title="登录后可云同步">登录</button>
+        <button type="button" id="loginBtn" title="账号：姓名全拼 · 密码：姓名首字母+身份证后四位">登录</button>
+        <div class="sh-login-tip" id="shLoginTip" hidden role="status">
+          <span>账号 <b>姓名全拼</b> · 密码 <b>首字母+身份证后四位</b></span>
+          <button type="button" class="sh-tip-x" id="shTipClose" aria-label="关闭提醒">×</button>
+        </div>
       </span>
     </div>
   </div>
@@ -436,7 +592,7 @@ button{font-family:inherit;cursor:pointer}
    各页只通过 window.MBA 取状态，不直接摸 localStorage 键名。 */
 (function(){
   var TOK = "mba-id-token", RFT = "mba-refresh-token";
-  var CLS = "mba-class", VIS = "mba-visitor-id";
+  var CLS = "mba-class", VIS = "mba-visitor-id", TIP_OFF = "mba-login-tip-off";
   var host = document.querySelector(".site-head");
   var classAware = !!(host && host.getAttribute("data-shell") === "class");
 
@@ -479,16 +635,23 @@ button{font-family:inherit;cursor:pointer}
   var userChip = document.getElementById("userChip");
   var userName = document.getElementById("userName");
   var userInitial = document.getElementById("userInitial");
+  var loginTip = document.getElementById("shLoginTip");
+  var tipClose = document.getElementById("shTipClose");
 
   function paint(){
     var a = account();
     if(!loginBtn) return;
     loginBtn.textContent = a.authed ? "登出" : "登录";
-    loginBtn.title = a.authed ? "退出登录" : "登录后可云同步";
+    loginBtn.title = a.authed ? "退出登录" : "账号：姓名全拼 · 密码：姓名首字母+身份证后四位";
     if(userChip) userChip.hidden = !a.authed;
     if(userName) userName.textContent = a.name;
     if(userInitial) userInitial.textContent = (a.name || "R").slice(0, 1).toUpperCase();
+    if(loginTip) loginTip.hidden = a.authed || !!lsGet(TIP_OFF);
   }
+  if(tipClose) tipClose.onclick = function(){
+    lsSet(TIP_OFF, "1");
+    if(loginTip) loginTip.hidden = true;
+  };
   function setStatus(text, tone){
     if(!userChip) return;
     userChip.classList.toggle("syncing", tone === "syncing");
@@ -597,7 +760,8 @@ button{font-family:inherit;cursor:pointer}
       + '<p class="sh-gate-sub">课表与同窗进度按班级记，之后可在页面里随时换。</p>'
       + '<div class="sh-gate-grid">' + CLASSES.map(function(c){
           return '<button type="button" data-class="' + c.id + '"><b>' + c.short + '</b><span>' + c.note + '</span></button>';
-        }).join("") + '</div></div>';
+        }).join("") + '</div>'
+      + '<p class="sh-gate-login-note">登录账号：<b>姓名全拼</b> · 初始密码：<b>姓名首字母 + 身份证后四位</b></p></div>';
     gateEl.querySelectorAll("[data-class]").forEach(function(btn){
       btn.onclick = function(){
         var id = btn.getAttribute("data-class");
@@ -702,11 +866,12 @@ button{font-family:inherit;cursor:pointer}
     <div class="class-pills" id="classPills" role="tablist" aria-label="选择班级"></div>
     <div class="util-bar">
       <span class="clock-pill" id="liveClock">--</span>
+      <button type="button" class="poster-btn" id="posterBtn">生成打卡图</button>
       <button type="button" class="copy-btn" id="copyBtn">复制本班数据</button>
     </div>
   </section>
 
-  <section class="hero-grid">
+  <section class="dash-grid">
     <div class="card" id="reunionCard">
       <div class="reunion-head">
         <div class="class-eyebrow">
@@ -740,6 +905,46 @@ button{font-family:inherit;cursor:pointer}
       </div>
     </div>
 
+    <div class="side-stack">
+      <div class="card prog-card" aria-label="必修课进度">
+        <div>
+          <div class="sec-head">
+            <h2>必修课进度条</h2>
+            <span class="sec-pill" id="progTotalBadge">--</span>
+          </div>
+          <div class="prog-hero">
+            <div class="prog-pct" id="progPct">--</div>
+            <div class="prog-meta" id="progSessions">--</div>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="progBar" style="width:0%"></div></div>
+        </div>
+        <div class="sem-bars" id="semBars"></div>
+      </div>
+
+      <div class="card grad-card" aria-label="毕业倒计时">
+        <div class="sec-head">
+          <h2>毕业倒计时</h2>
+          <span class="sec-pill" id="gradSpanLabel">2026.09 → 2028.06</span>
+        </div>
+        <div class="grad-big">
+          <b id="gradDays">--</b><span>天后毕业</span>
+          <small id="gradSub"></small>
+        </div>
+        <div class="contrast-grid">
+          <div class="cbox">
+            <div class="cbox-label">学制已过 vs 见面已过</div>
+            <div class="cbox-val" id="contrastPct">--</div>
+            <div class="cbox-sub" id="contrastDesc">--</div>
+          </div>
+          <div class="cbox">
+            <div class="cbox-label" id="lastClassLabel">研一最后一次全班必修</div>
+            <div class="cbox-val" id="lastClassDate">--</div>
+            <div class="cbox-sub" id="lastClassRem">--</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <aside class="card ticket" id="ticketCard" aria-live="polite">
       <div class="ticket-top">
         <div class="tk-status"><span class="tk-dot"></span><span id="tkStatusText">--</span></div>
@@ -762,52 +967,30 @@ button{font-family:inherit;cursor:pointer}
     </aside>
   </section>
 
-  <section class="sub-grid">
-    <div class="card">
-      <div class="sec-head">
-        <h2>课业进度条</h2>
-        <span class="sec-pill" id="progTotalBadge">--</span>
-      </div>
-      <div class="prog-hero">
-        <div class="prog-pct" id="progPct">--</div>
-        <div class="prog-meta" id="progSessions">--</div>
-      </div>
-      <div class="bar-track"><div class="bar-fill" id="progBar" style="width:0%"></div></div>
-
-      <div class="sem-bars" id="semBars"></div>
-    </div>
-
-    <div class="card">
-      <div class="sec-head">
-        <h2>毕业倒计时</h2>
-        <span class="sec-pill" id="gradSpanLabel">2026.09 → 2028.06</span>
-      </div>
-      <div class="grad-big">
-        <b id="gradDays">--</b><span>天后毕业</span>
-        <small id="gradSub"></small>
-      </div>
-
-      <div class="timeline-box">
-        <div class="tl-track"><div class="tl-fill" id="tlFill" style="width:0%"></div></div>
-        <div class="tl-nodes" id="tlNodes"></div>
-      </div>
-
-      <div class="contrast-grid">
-        <div class="cbox">
-          <div class="cbox-label">学制已过 vs 见面已过</div>
-          <div class="cbox-val" id="contrastPct">--</div>
-          <div class="cbox-sub" id="contrastDesc">--</div>
-        </div>
-        <div class="cbox">
-          <div class="cbox-label" id="lastClassLabel">研一最后一次全班必修</div>
-          <div class="cbox-val" id="lastClassDate">--</div>
-          <div class="cbox-sub" id="lastClassRem">--</div>
-        </div>
-      </div>
-
+  <section class="card timeline-card" aria-label="学程里程碑">
+    <div class="timeline-box">
+      <div class="tl-track"><div class="tl-fill" id="tlFill" style="width:0%"></div></div>
+      <div class="tl-nodes" id="tlNodes"></div>
     </div>
   </section>
 </main>
+
+<div class="poster-modal" id="posterModal" hidden role="dialog" aria-modal="true" aria-labelledby="posterTitle">
+  <div class="poster-dialog">
+    <div class="poster-head">
+      <b id="posterTitle">同窗点阵打卡图</b>
+      <button type="button" class="poster-x" id="posterCloseBtn" aria-label="关闭">×</button>
+    </div>
+    <div class="poster-body">
+      <canvas id="posterCanvas" width="900" height="1200"></canvas>
+    </div>
+    <div class="poster-foot">
+      <span class="poster-msg" id="posterMsg" hidden></span>
+      <button type="button" class="copy-btn" id="posterCopyBtn">复制图片</button>
+      <button type="button" class="poster-btn" id="posterSaveBtn">保存 PNG</button>
+    </div>
+  </div>
+</div>
 
 <footer class="foot">
   <span>RIVEN · MBA 学习区 · 同窗进度 <span>v0.11.7</span></span>
@@ -1201,8 +1384,8 @@ const COUNTDOWN_CLASSES = [{"id":"quanji","short":"全集班","full":"全日制�
           else if(d.date === m.todayIso) st = "today";
           else if(d.date === nextHighlightIso) st = "next";
           var sel = d.date === appState.selectedDate ? " sel" : "";
-          var dayNum = Number(d.date.slice(8,10));
-          return '<button type="button" class="mday ' + st + sel + '" data-date="' + d.date + '" aria-label="' + d.date + ' ' + weekdayOf(d.date) + '">' + dayNum + '</button>';
+          var tip = d.date + " " + weekdayOf(d.date);
+          return '<button type="button" class="mday ' + st + sel + '" data-date="' + d.date + '" title="' + tip + '" aria-label="' + tip + '"></button>';
         }).join("");
         return '<div class="' + bCls + '">' + daysHtml + '</div>';
       }).join("");
@@ -1213,7 +1396,21 @@ const COUNTDOWN_CLASSES = [{"id":"quanji","short":"全集班","full":"全日制�
     }
 
     var mw = document.getElementById("matrixWrap");
-    mw.innerHTML = m.sems.map(function(s){ return buildSemSection(s.label, s); }).join("");
+    var htmlParts = [];
+    m.sems.forEach(function(s, idx){
+      if(idx > 0){
+        var prev = m.sems[idx - 1];
+        if(prev.lastDate && s.days.length){
+          var gap = dayDiff(prev.lastDate, s.days[0].date) - 1;
+          if(gap >= 20){
+            var breakName = (prev.key === "fall" && s.key === "spring") ? "寒假" : "暑假";
+            htmlParts.push('<div class="matrix-gap"><span></span><em>' + breakName + ' · ' + gap + ' 天</em><span></span></div>');
+          }
+        }
+      }
+      htmlParts.push(buildSemSection(s.label, s));
+    });
+    mw.innerHTML = htmlParts.join("");
     mw.querySelectorAll(".mday").forEach(function(btn){
       btn.onclick = function(){
         appState.selectedDate = btn.getAttribute("data-date");
@@ -1323,7 +1520,12 @@ const COUNTDOWN_CLASSES = [{"id":"quanji","short":"全集班","full":"全日制�
 
     if(m.ticketBlock && m.ticketBlock.days.length > 1 && m.ticketDay){
       spanEl.hidden = false;
-      spanEl.textContent = "连见 " + m.ticketBlock.days.length + " 天 · " + slashMD(m.ticketBlock.startDate) + "–" + slashMD(m.ticketBlock.endDate);
+      var dayIdx = m.ticketBlock.days.findIndex(function(d){ return d.date === m.ticketDay.date; });
+      var dots = m.ticketBlock.days.map(function(_, i){
+        return '<i class="' + (i <= dayIdx ? 'on' : '') + '"></i>';
+      }).join("");
+      spanEl.innerHTML = '连见 ' + m.ticketBlock.days.length + ' 天 · 第 ' + (dayIdx + 1) + '/' + m.ticketBlock.days.length + ' 天'
+        + ' <span class="tk-span-dots" aria-hidden="true">' + dots + '</span>';
     }else{
       spanEl.hidden = true;
     }
@@ -1331,9 +1533,11 @@ const COUNTDOWN_CLASSES = [{"id":"quanji","short":"全集班","full":"全日制�
     if(m.ticketDay){
       coursesEl.innerHTML = m.ticketDay.items.map(function(it){
         var where = [it.room, it.teacher].filter(Boolean).join(" · ") || "教室待定";
-        return '<div class="tk-course">' +
+        var isAct = it.isActive && m.stateType === "IN_CLASS";
+        return '<div class="tk-course' + (isAct ? ' active' : '') + '">' +
           '<div class="tk-course-top"><time>' + escHtml(it.ts) + '–' + escHtml(it.te) + '</time><span>' + escHtml(where) + '</span></div>' +
           '<b>' + escHtml(it.name) + '</b>' +
+          (isAct ? '<div class="tk-live-track"><div class="tk-live-fill" id="tkLiveFill" style="width:0%"></div></div>' : '') +
         '</div>';
       }).join("");
     }else{
@@ -1431,6 +1635,11 @@ const COUNTDOWN_CLASSES = [{"id":"quanji","short":"全集班","full":"全日制�
       var mins = Math.floor(diff / 60000);
       var secs = Math.floor((diff % 60000) / 1000);
       tkClock.innerHTML = pad2(mins) + "<small>分</small>" + pad2(secs) + "<small>秒后下课</small>";
+      var liveFill = document.getElementById("tkLiveFill");
+      if(liveFill && m.activeItem){
+        var pctLive = Math.max(0, Math.min(100, (nowMs - m.activeItem.startMs) / Math.max(1, m.activeItem.endMs - m.activeItem.startMs) * 100));
+        liveFill.style.width = pctLive.toFixed(1) + "%";
+      }
     }else if(m.stateType === "TODAY_UPCOMING" || m.stateType === "UPCOMING" || m.stateType === "COURSES_DONE"){
       var diff2 = Math.max(0, m.targetMs - nowMs);
       var d = Math.floor(diff2 / 86400000);
@@ -1459,6 +1668,248 @@ const COUNTDOWN_CLASSES = [{"id":"quanji","short":"全集班","full":"全日制�
     if(currentMetrics) renderTicketStatic(currentMetrics);
   };
 
+
+  function drawRoundRect(ctx, x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function renderPosterCanvas(m){
+    var canvas = document.getElementById("posterCanvas");
+    var ctx = canvas.getContext("2d");
+    var W = 900, H = 1200;
+    canvas.width = W; canvas.height = H;
+
+    // Background
+    ctx.fillStyle = "#F7F8FA";
+    ctx.fillRect(0, 0, W, H);
+
+    // Outer white card
+    var pad = 44;
+    drawRoundRect(ctx, pad, pad, W - pad * 2, H - pad * 2, 28);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fill();
+    ctx.strokeStyle = "#EDEFF3";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Top eyebrow pill + date
+    var x0 = 84, y0 = 96;
+    drawRoundRect(ctx, x0, y0, 250, 42, 21);
+    ctx.fillStyle = "#E8F0FE";
+    ctx.fill();
+    ctx.fillStyle = "#1A5FD0";
+    ctx.font = "700 20px Inter, PingFang SC, sans-serif";
+    ctx.textBaseline = "middle";
+    ctx.fillText("2026级 · " + m.cls.short, x0 + 20, y0 + 21);
+
+    ctx.fillStyle = "#666D78";
+    ctx.font = "600 20px 'JetBrains Mono', monospace";
+    ctx.textAlign = "right";
+    ctx.fillText(m.todayIso.replace(/-/g, "."), W - x0, y0 + 21);
+    ctx.textAlign = "left";
+
+    // Hero text
+    ctx.fillStyle = "#5A616D";
+    ctx.font = "600 24px Inter, PingFang SC, sans-serif";
+    ctx.fillText(m.remDays > 0 ? "你与你的同学还能见" : "全班必修相聚", x0, 186);
+
+    var heroVal = appState.primaryMode === "days" ? String(m.remDays) : String(m.remBlocks);
+    var heroUnit = appState.primaryMode === "days" ? "个上课日" : m.cls.unit;
+    var heroSub = appState.primaryMode === "days"
+      ? ("含 " + m.remBlocks + " " + m.cls.unit)
+      : ("共 " + m.remDays + " 个同窗上课日");
+
+    ctx.fillStyle = "#1F2329";
+    ctx.font = "800 96px 'JetBrains Mono', Inter, sans-serif";
+    ctx.fillText(heroVal, x0, 266);
+    var numW = ctx.measureText(heroVal).width;
+
+    ctx.font = "700 32px Inter, PingFang SC, sans-serif";
+    ctx.fillText(heroUnit, x0 + numW + 16, 282);
+
+    ctx.fillStyle = "#5A616D";
+    ctx.font = "600 22px Inter, PingFang SC, sans-serif";
+    ctx.fillText(heroSub + " · 已同行 " + m.doneDays + " 天", x0, 340);
+
+    // Divider
+    ctx.strokeStyle = "#EDEFF3";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(x0, 378);
+    ctx.lineTo(W - x0, 378);
+    ctx.stroke();
+
+    // Dot matrix
+    var my = 412;
+    var maxW = W - x0 * 2;
+    var nextHighlightIso = m.ticketDay ? m.ticketDay.date : null;
+    var dotSize = m.sems.length > 2 ? 22 : 26;
+    var dotGap = 6;
+    var blkPad = 7;
+    var blkGap = 10;
+
+    m.sems.forEach(function(sem){
+      ctx.fillStyle = "#5A616D";
+      ctx.font = "700 20px Inter, PingFang SC, sans-serif";
+      ctx.fillText(sem.label, x0, my);
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#666D78";
+      ctx.font = "600 18px 'JetBrains Mono', monospace";
+      ctx.fillText(sem.doneBlocks + "/" + sem.totalBlocks + " " + m.cls.unit, W - x0, my);
+      ctx.textAlign = "left";
+      my += 26;
+
+      var cx = x0;
+      var rowH = dotSize + blkPad * 2;
+      sem.blocks.forEach(function(b){
+        var bw = b.days.length * dotSize + (b.days.length - 1) * dotGap + blkPad * 2;
+        if(cx + bw > x0 + maxW && cx > x0){
+          cx = x0;
+          my += rowH + blkGap;
+        }
+        drawRoundRect(ctx, cx, my, bw, rowH, 10);
+        ctx.fillStyle = b.done ? "#EDF9F9" : (b.active ? "#E8F0FE" : "#F3F4F7");
+        ctx.fill();
+
+        b.days.forEach(function(d, di){
+          var dx = cx + blkPad + di * (dotSize + dotGap);
+          var dy = my + blkPad;
+          drawRoundRect(ctx, dx, dy, dotSize, dotSize, 6);
+          if(d.done){
+            ctx.fillStyle = "#0B7C7C";
+            ctx.fill();
+          }else if(d.date === m.todayIso){
+            ctx.fillStyle = "#FFB020";
+            ctx.fill();
+          }else if(d.date === nextHighlightIso){
+            ctx.fillStyle = "#1A5FD0";
+            ctx.fill();
+          }else{
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fill();
+            ctx.strokeStyle = "#CFD9EA";
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+          }
+        });
+        cx += bw + blkGap;
+      });
+      my += rowH + (m.sems.length > 2 ? 26 : 36);
+    });
+
+    // Legend row
+    var ly = 836;
+    var legends = [
+      { c: "#0B7C7C", t: "已同行" },
+      { c: "#FFB020", t: "今天有课" },
+      { c: "#1A5FD0", t: "下次见面" },
+      { c: "#FFFFFF", s: "#CFD9EA", t: "待见面" }
+    ];
+    var lx = x0;
+    legends.forEach(function(lg){
+      drawRoundRect(ctx, lx, ly - 9, 18, 18, 4);
+      ctx.fillStyle = lg.c;
+      ctx.fill();
+      if(lg.s){ ctx.strokeStyle = lg.s; ctx.lineWidth = 1.5; ctx.stroke(); }
+      ctx.fillStyle = "#5A616D";
+      ctx.font = "500 18px Inter, PingFang SC, sans-serif";
+      ctx.fillText(lg.t, lx + 26, ly);
+      lx += 124;
+    });
+
+    // Bottom dark boarding-pass card inside poster
+    var ty = 876, th = 204;
+    drawRoundRect(ctx, x0, ty, maxW, th, 20);
+    var grad = ctx.createLinearGradient(x0, ty, x0 + maxW, ty + th);
+    grad.addColorStop(0, "#12264A");
+    grad.addColorStop(1, "#1A4496");
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    ctx.fillStyle = "#FDE68A";
+    ctx.font = "700 18px Inter, PingFang SC, sans-serif";
+    ctx.fillText(m.ticketDay ? "下次相聚" : "阶段里程碑", x0 + 28, ty + 38);
+
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "700 28px Inter, PingFang SC, sans-serif";
+    var nextTitle = m.ticketDay
+      ? (shortMD(m.ticketDay.date) + " " + weekdayOf(m.ticketDay.date) + " · " + m.ticketDay.items[0].name)
+      : "全班必修课已全部同行完毕";
+    ctx.fillText(nextTitle.slice(0, 22), x0 + 28, ty + 84);
+
+    ctx.fillStyle = "rgba(255,255,255,.78)";
+    ctx.font = "500 20px Inter, PingFang SC, sans-serif";
+    var subInfo = m.ticketDay
+      ? (m.ticketDay.items[0].ts + "–" + m.ticketDay.items[0].te + (m.ticketDay.items[0].room ? " · " + m.ticketDay.items[0].room : ""))
+      : ("目标毕业日 " + m.gradIso);
+    ctx.fillText(subInfo, x0 + 28, ty + 122);
+
+    ctx.fillStyle = "rgba(255,255,255,.92)";
+    ctx.font = "600 19px 'JetBrains Mono', monospace";
+    ctx.fillText("课业 " + m.sessionPct.toFixed(1) + "%  ·  距毕业 " + Math.max(0, m.gradDays) + " 天", x0 + 28, ty + 166);
+
+    // Footer watermark
+    ctx.fillStyle = "#666D78";
+    ctx.font = "500 18px 'JetBrains Mono', Inter, sans-serif";
+    ctx.fillText("mba.rivenmu.cn/countdown", x0, H - 72);
+    ctx.textAlign = "right";
+    ctx.fillText("国科大 26 级 MBA 学习区", W - x0, H - 72);
+    ctx.textAlign = "left";
+  }
+
+  function showPosterMsg(txt){
+    var el = document.getElementById("posterMsg");
+    el.textContent = txt;
+    el.hidden = false;
+    clearTimeout(el._t);
+    el._t = setTimeout(function(){ el.hidden = true; }, 2200);
+  }
+
+  document.getElementById("posterBtn").onclick = function(){
+    if(!currentMetrics) return;
+    renderPosterCanvas(currentMetrics);
+    document.getElementById("posterMsg").hidden = true;
+    document.getElementById("posterModal").hidden = false;
+  };
+  document.getElementById("posterCloseBtn").onclick = function(){
+    document.getElementById("posterModal").hidden = true;
+  };
+  document.getElementById("posterModal").onclick = function(e){
+    if(e.target === this) this.hidden = true;
+  };
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape") document.getElementById("posterModal").hidden = true;
+  });
+  document.getElementById("posterSaveBtn").onclick = function(){
+    if(!currentMetrics) return;
+    var canvas = document.getElementById("posterCanvas");
+    var a = document.createElement("a");
+    a.download = "mba-countdown-" + currentMetrics.cls.id + "-" + currentMetrics.todayIso + ".png";
+    a.href = canvas.toDataURL("image/png");
+    a.click();
+    showPosterMsg("已保存 PNG");
+  };
+  document.getElementById("posterCopyBtn").onclick = function(){
+    var canvas = document.getElementById("posterCanvas");
+    if(!navigator.clipboard || !window.ClipboardItem || !canvas.toBlob){
+      showPosterMsg("当前浏览器不支持直接复制图片，请点保存 PNG");
+      return;
+    }
+    canvas.toBlob(function(blob){
+      if(!blob){ showPosterMsg("生成失败"); return; }
+      navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]).then(function(){
+        showPosterMsg("已复制图片到剪贴板");
+      }).catch(function(){
+        showPosterMsg("复制被拦截，请点保存 PNG");
+      });
+    }, "image/png");
+  };
 
   document.getElementById("copyBtn").onclick = function(){
     if(!currentMetrics) return;

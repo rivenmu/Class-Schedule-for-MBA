@@ -494,7 +494,27 @@ button{font-family:inherit;cursor:pointer}
 .site-head .sh-online i{width:6px;height:6px;border-radius:50%;background:#0B7C7C;display:block}
 .site-head .sh-online[hidden]{display:none}
 .site-head .sh-online.off i{background:#C5CAD3}
-.site-head .sh-acct{display:flex;align-items:center;gap:8px;min-width:0}
+.site-head .sh-acct{position:relative;display:flex;align-items:center;gap:8px;min-width:0}
+.site-head .sh-login-tip{
+  position:absolute;top:calc(100% + 9px);right:0;z-index:130;
+  display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100vw - 24px);
+  padding:6px 10px 6px 12px;border-radius:10px;
+  background:#FFFFFF;border:1px solid #C8DAFC;color:#1F2329;
+  font-size:11.5px;line-height:1.35;box-shadow:0 8px 22px rgba(13,32,84,.12);
+}
+.site-head .sh-login-tip[hidden]{display:none}
+.site-head .sh-login-tip::before{
+  content:"";position:absolute;top:-5px;right:18px;width:8px;height:8px;
+  background:#FFFFFF;border-left:1px solid #C8DAFC;border-top:1px solid #C8DAFC;
+  transform:rotate(45deg);
+}
+.site-head .sh-login-tip b{color:#1A5FD0;font-weight:700}
+.site-head .sh-tip-x{
+  appearance:none;border:0;background:#F3F4F7;color:#5A616D;width:18px;height:18px;
+  border-radius:50%;font-size:13px;line-height:1;padding:0;flex:none;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.site-head .sh-tip-x:hover{background:#DDE1E8;color:#1F2329}
 .site-head #userChip{display:flex;align-items:center;gap:6px;max-width:180px;min-width:0}
 .site-head #userChip[hidden]{display:none}
 .site-head #userChip .sh-avatar{width:24px;height:24px;border-radius:50%;background:#E8F0FE;color:#1A5FD0;
@@ -540,6 +560,8 @@ button{font-family:inherit;cursor:pointer}
 .sh-gate-grid button:focus-visible{outline:2px solid #1A5FD0;outline-offset:2px}
 .sh-gate-grid button b{display:block;font-size:14px;font-weight:700;color:#1F2329}
 .sh-gate-grid button span{display:block;font-size:11px;color:#5A616D;margin-top:3px;line-height:1.4}
+.sh-gate-login-note{margin:14px 0 0;font-size:11.5px;color:#5A616D;font-style:italic;text-align:center}
+.sh-gate-login-note b{color:#1A5FD0;font-style:normal;font-weight:600}
 @media(max-width:600px){
   .sh-gate{padding:12px}
   .sh-gate-card{padding:20px 16px 16px;border-radius:16px}
@@ -555,7 +577,7 @@ button{font-family:inherit;cursor:pointer}
     <a class="sh-brand brand" href="/" title="返回 MBA 学习区首页">
       <span class="sh-logo" aria-hidden="true"></span>
       <span class="sh-name">MBA 学习区</span>
-      <span class="badge">v0.11.17</span>
+      <span class="badge">v0.11.19</span>
       <span class="sh-page">会计练习</span>
     </a>
     <nav class="sh-nav" aria-label="站点导航">
@@ -570,7 +592,11 @@ button{font-family:inherit;cursor:pointer}
       <span class="sh-online" id="onlineChip" title="最近 15 分钟打开过 MBA 学习区的人数" hidden><i></i><span id="onlineCount">在线</span></span>
       <span class="sh-acct">
         <span id="userChip" hidden><i class="sh-avatar" id="userInitial">R</i><b id="userName">已登录</b></span>
-        <button type="button" id="loginBtn" title="登录后可云同步">登录</button>
+        <button type="button" id="loginBtn" title="账号：姓名全拼 · 密码：姓名首字母+身份证后四位">登录</button>
+        <div class="sh-login-tip" id="shLoginTip" hidden role="status">
+          <span>账号 <b>姓名全拼</b> · 密码 <b>首字母+身份证后四位</b></span>
+          <button type="button" class="sh-tip-x" id="shTipClose" aria-label="关闭提醒">×</button>
+        </div>
       </span>
     </div>
   </div>
@@ -583,7 +609,7 @@ button{font-family:inherit;cursor:pointer}
    各页只通过 window.MBA 取状态，不直接摸 localStorage 键名。 */
 (function(){
   var TOK = "mba-id-token", RFT = "mba-refresh-token";
-  var CLS = "mba-class", VIS = "mba-visitor-id";
+  var CLS = "mba-class", VIS = "mba-visitor-id", TIP_OFF = "mba-login-tip-off";
   var host = document.querySelector(".site-head");
   var classAware = !!(host && host.getAttribute("data-shell") === "class");
 
@@ -626,16 +652,23 @@ button{font-family:inherit;cursor:pointer}
   var userChip = document.getElementById("userChip");
   var userName = document.getElementById("userName");
   var userInitial = document.getElementById("userInitial");
+  var loginTip = document.getElementById("shLoginTip");
+  var tipClose = document.getElementById("shTipClose");
 
   function paint(){
     var a = account();
     if(!loginBtn) return;
     loginBtn.textContent = a.authed ? "登出" : "登录";
-    loginBtn.title = a.authed ? "退出登录" : "登录后可云同步";
+    loginBtn.title = a.authed ? "退出登录" : "账号：姓名全拼 · 密码：姓名首字母+身份证后四位";
     if(userChip) userChip.hidden = !a.authed;
     if(userName) userName.textContent = a.name;
     if(userInitial) userInitial.textContent = (a.name || "R").slice(0, 1).toUpperCase();
+    if(loginTip) loginTip.hidden = a.authed || !!lsGet(TIP_OFF);
   }
+  if(tipClose) tipClose.onclick = function(){
+    lsSet(TIP_OFF, "1");
+    if(loginTip) loginTip.hidden = true;
+  };
   function setStatus(text, tone){
     if(!userChip) return;
     userChip.classList.toggle("syncing", tone === "syncing");
@@ -744,7 +777,8 @@ button{font-family:inherit;cursor:pointer}
       + '<p class="sh-gate-sub">课表与同窗进度按班级记，之后可在页面里随时换。</p>'
       + '<div class="sh-gate-grid">' + CLASSES.map(function(c){
           return '<button type="button" data-class="' + c.id + '"><b>' + c.short + '</b><span>' + c.note + '</span></button>';
-        }).join("") + '</div></div>';
+        }).join("") + '</div>'
+      + '<p class="sh-gate-login-note">登录账号：<b>姓名全拼</b> · 初始密码：<b>姓名首字母 + 身份证后四位</b></p></div>';
     gateEl.querySelectorAll("[data-class]").forEach(function(btn){
       btn.onclick = function(){
         var id = btn.getAttribute("data-class");

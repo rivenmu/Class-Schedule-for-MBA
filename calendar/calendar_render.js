@@ -66,16 +66,18 @@
         <img class="cover-bg" src="${cfg.cover.bgImage}" alt="2027 毛笔艺术字渐变封面" />
         <div class="cover-dawn-blend"></div>
         <div class="cover-vignette-top"></div>
-        <div class="cover-logo-bar">${topHeaderHtml}</div>
-        ${pillHtml}
-        <div class="cover-producer-line">
-          <span class="cover-producer-dash"></span>
-          <span class="cover-producer-text">${cfg.cover.producerLine}</span>
-          <span class="cover-producer-dash"></span>
-        </div>
-        <div class="cover-skyline-wrap">${skylineHtml}</div>
         <div class="cover-horizon-bar"></div>
-        ${makeBindingGuide()}
+        <div class="cal-trim">
+          <div class="cover-logo-bar">${topHeaderHtml}</div>
+          ${pillHtml}
+          <div class="cover-producer-line">
+            <span class="cover-producer-dash"></span>
+            <span class="cover-producer-text">${cfg.cover.producerLine}</span>
+            <span class="cover-producer-dash"></span>
+          </div>
+          <div class="cover-skyline-wrap">${skylineHtml}</div>
+          ${makeBindingGuide()}
+        </div>
       </article>
     `;
     return wrapSheet("page-01", "第 01 页 · 封面", "", page);
@@ -122,7 +124,8 @@
 
     const page = `
       <article class="cal-page page-annual">
-        <header class="annual-head">
+        <div class="cal-trim">
+          <header class="annual-head">
           <div class="annual-title-group">
             <span class="annual-year">${cfg.meta.year}</span>
             <span class="annual-sep"></span>
@@ -167,7 +170,8 @@
           </div>
         </footer>
 
-        ${makeBindingGuide()}
+          ${makeBindingGuide()}
+        </div>
       </article>
     `;
     return wrapSheet("page-02", "第 02 页 · 首页背面（2027 全年总览）", "全年总览 · 宣传部监制 + Design By Riven 穆琪 · 227 × 120 mm", page);
@@ -322,7 +326,8 @@
 
     const page = `
       <article class="cal-page page-front">
-        <div class="front-corner-arc"></div>
+        <div class="cal-trim">
+          <div class="front-corner-arc"></div>
         <div class="photo-halo"></div>
         ${renderPhotoStage(m)}
         <div class="photo-corner-accent"></div>
@@ -370,7 +375,8 @@
           </div>
         </section>
 
-        ${makeBindingGuide()}
+          ${makeBindingGuide()}
+        </div>
       </article>
     `;
     return wrapSheet(
@@ -392,7 +398,8 @@
 
     const page = `
       <article class="cal-page page-back ${isFlipped ? "is-flipped" : ""}">
-        <aside class="back-art-panel">
+        <div class="cal-trim">
+          <aside class="back-art-panel">
           <div class="back-art-top">
             <div class="brush-month-group">
               <span class="brush-month-text ${isLongBrush ? "is-long" : ""}">${m.backMonthBrush}</span>
@@ -433,7 +440,8 @@
         <img class="back-silhouette-echo" src="${cfg.meta.campusSilhouette}" alt="" aria-hidden="true" />
         <div class="back-colophon">${cfg.meta.editionShort}</div>
 
-        ${makeBindingGuide()}
+          ${makeBindingGuide()}
+        </div>
       </article>
     `;
     return wrapSheet(

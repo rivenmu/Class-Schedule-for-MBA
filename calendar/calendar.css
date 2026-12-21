@@ -188,6 +188,7 @@ body.show-baseboard .baseboard-tray {
   page-break-after: always; break-after: page;
 }
 .cal-page:last-of-type { page-break-after: auto; break-after: auto; }
+.cal-trim { position: relative; width: var(--page-w); height: var(--page-h); }
 
 .binding-guide { position: absolute; inset: 0 0 auto 0; height: var(--bind-safe); z-index: 50; pointer-events: none; opacity: 0; transition: opacity 0.2s ease; }
 body.show-guides .binding-guide { opacity: 1; }
@@ -276,10 +277,10 @@ body.show-baseboard .binding-hole::before {
 }
 
 .cover-skyline-wrap {
-  position: absolute; left: 4.5mm; right: 4.5mm; bottom: 0; z-index: 4; pointer-events: none;
+  position: absolute; left: 6.5mm; right: 6.5mm; bottom: 0; z-index: 4; pointer-events: none;
   display: flex; justify-content: space-between; align-items: flex-end; gap: 4mm;
 }
-.skyline-piece { height: 33.5mm; width: auto; object-fit: contain; object-position: center bottom; opacity: 0.72; display: block; flex-shrink: 0; }
+.skyline-piece { height: 32.5mm; width: auto; object-fit: contain; object-position: center bottom; opacity: 0.72; display: block; flex-shrink: 0; }
 .cover-horizon-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 1.1mm; background: #122444; opacity: 0.55; z-index: 5; }
 
 /* ======================================================
@@ -292,7 +293,7 @@ body.show-baseboard .binding-hole::before {
     var(--paper);
 }
 .annual-head {
-  position: absolute; top: 14.5mm; left: 7.5mm; right: 7.5mm;
+  position: absolute; top: 14mm; left: 7.5mm; right: 7.5mm;
   display: flex; align-items: center; justify-content: space-between;
   padding-bottom: 2.1mm; border-bottom: 0.32mm solid rgba(20, 43, 82, 0.14); z-index: 4;
 }
@@ -314,9 +315,9 @@ body.show-baseboard .binding-hole::before {
 .annual-brand-right .union-title-art { height: 6.4mm; max-width: 36mm; top: 1.1mm; }
 
 .annual-grid {
-  position: absolute; left: 7.5mm; right: 7.5mm; top: 24mm; bottom: 9.8mm;
+  position: absolute; left: 7.5mm; right: 7.5mm; top: 23.2mm; bottom: 13mm;
   display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(2, 1fr);
-  gap: 2.2mm 3.4mm; z-index: 3;
+  gap: 2mm 3.4mm; z-index: 3;
 }
 .mini-month {
   display: flex; flex-direction: column; padding: 1.3mm 1.6mm 1.1mm;
@@ -347,7 +348,7 @@ body.show-baseboard .binding-hole::before {
 .mini-day.work { background: var(--work-bg); color: var(--work-ink); font-weight: 700; }
 
 .annual-footer {
-  position: absolute; left: 7.5mm; right: 7.5mm; bottom: 2.5mm; padding-top: 1.4mm;
+  position: absolute; left: 7.5mm; right: 7.5mm; bottom: 6.2mm; padding-top: 1.4mm;
   border-top: 0.24mm solid rgba(20, 43, 82, 0.12);
   display: flex; align-items: center; justify-content: space-between; gap: 4mm; z-index: 4;
 }
@@ -387,13 +388,13 @@ body.show-baseboard .binding-hole::before {
   border-radius: 50%; border: 0.3mm solid rgba(27, 140, 216, 0.14); pointer-events: none;
 }
 .photo-halo {
-  position: absolute; left: 4.5mm; top: 15.5mm; width: 141mm; height: 94mm;
+  position: absolute; left: 6mm; top: 14.8mm; width: 139.5mm; height: 93mm;
   border-radius: 3.8mm; border: 0.28mm solid var(--sky-line);
   background: linear-gradient(135deg, rgba(237, 245, 252, 0.68) 0%, rgba(253, 241, 238, 0.36) 100%);
   pointer-events: none; z-index: 1;
 }
 .photo-stage {
-  position: absolute; left: 5.5mm; top: 14.6mm; width: 141mm; height: 94mm;
+  position: absolute; left: 6.8mm; top: 14mm; width: 139.5mm; height: 93mm;
   border-radius: 3.4mm; overflow: hidden; background: #E7EDF5;
   border: 0.24mm solid rgba(20, 43, 82, 0.08); z-index: 2;
   box-shadow: 0 2mm 6mm rgba(20, 43, 82, 0.1);
@@ -414,8 +415,8 @@ body.show-baseboard .binding-hole::before {
   padding: 3.5mm; background: linear-gradient(135deg, #F2F7FC 0%, #FAF7F4 100%);
 }
 .dm-card { display: flex; flex-direction: column; align-items: center; gap: 1.6mm; }
-.dm-card-wide { width: 88mm; flex-shrink: 0; }
-.dm-card-tall { width: 44mm; flex-shrink: 0; }
+.dm-card-wide { width: 87mm; flex-shrink: 0; }
+.dm-card-tall { width: 43.5mm; flex-shrink: 0; }
 .dm-img-box {
   width: 100%; border-radius: 2.6mm; overflow: hidden; background: #E5EDF6;
   border: 0.28mm solid rgba(20, 43, 82, 0.1);
@@ -435,7 +436,7 @@ body.show-baseboard .binding-hole::before {
   display: flex; align-items: center; justify-content: center; gap: 8mm;
   padding: 2.5mm 4mm; background: linear-gradient(135deg, #F2F7FC 0%, #FAF7F4 100%);
 }
-.dp23-card { width: 54mm; flex-shrink: 0; }
+.dp23-card { width: 53mm; flex-shrink: 0; }
 .dp23-card .dm-img-box { aspect-ratio: 2 / 3; }
 
 /* 双横图错落排布（10 月篮协 & 乒羽：两张 4:3 原比例零裁切边角队员） */
@@ -443,7 +444,7 @@ body.show-baseboard .binding-hole::before {
   position: absolute; background: linear-gradient(135deg, #F2F7FC 0%, #FAF7F4 100%);
 }
 .ds-card {
-  position: absolute; width: 67mm; height: 50.25mm; border-radius: 2.6mm; overflow: hidden;
+  position: absolute; width: 66mm; height: 49.5mm; border-radius: 2.6mm; overflow: hidden;
   background: #E5EDF6; border: 0.35mm solid rgba(255, 255, 255, 0.96);
   box-shadow: 0 1.4mm 4mm rgba(20, 43, 82, 0.12);
 }
@@ -451,8 +452,8 @@ body.show-baseboard .binding-hole::before {
 .ds-card-a { left: 2.5mm; top: 2.5mm; }
 .ds-card-b { right: 2.5mm; bottom: 2.5mm; }
 .ds-label { position: absolute; z-index: 4; }
-.ds-label-a { left: 4.5mm; top: 55.5mm; }
-.ds-label-b { right: 4.5mm; bottom: 55.5mm; }
+.ds-label-a { left: 4.5mm; top: 54.5mm; }
+.ds-label-b { right: 4.5mm; bottom: 54.5mm; }
 .ds-deco-ring {
   position: absolute; left: 50%; top: 50%; width: 30mm; height: 30mm;
   transform: translate(-50%, -50%); border-radius: 50%;
@@ -494,14 +495,14 @@ body.show-baseboard .binding-hole::before {
 .md-slot-hint { font-family: var(--font-num); font-size: 4.4pt; color: var(--ink-faint); letter-spacing: 0.04em; }
 
 .photo-corner-accent {
-  position: absolute; left: 140.3mm; top: 102.4mm; width: 7.2mm; height: 7.2mm;
+  position: absolute; left: 139.8mm; top: 100.5mm; width: 7.2mm; height: 7.2mm;
   border-right: 0.6mm solid rgba(196, 75, 49, 0.52); border-bottom: 0.6mm solid rgba(196, 75, 49, 0.52);
   border-radius: 0 0 3.6mm 0; pointer-events: none; z-index: 3;
 }
 
-/* 弹性底栏：左下角班徽与上方照片轻微叠合（~1.8mm），不遮挡人物且底部居中匀称 */
+/* 弹性底栏：距底净边 6.2mm（>= 6mm 安全边距），班徽与上方照片轻叠 ~2.4mm */
 .front-bottom-bar {
-  position: absolute; left: 8mm; right: 79mm; bottom: 3.4mm; z-index: 6;
+  position: absolute; left: 8.5mm; right: 79mm; bottom: 6.2mm; z-index: 6;
   display: flex; align-items: center; justify-content: space-between; gap: 2.5mm;
 }
 .class-crest-pill {
@@ -528,8 +529,8 @@ body.show-baseboard .binding-hole::before {
 .photo-motto-inline.is-compact .motto-line-left { display: none; }
 .photo-motto-inline.is-compact .motto-text { font-size: 6.5pt; letter-spacing: 0.05em; }
 
-/* 右侧栏（69.5mm 宽）：第二十三届 MBA 联合会 + 2026级MBA + 月份 + 清晰无水印日历 */
-.calendar-panel { position: absolute; left: 152mm; right: 5.5mm; top: 14.6mm; bottom: 3.4mm; display: flex; flex-direction: column; z-index: 4; }
+/* 右侧栏（68.5mm 宽，距右边及底边 >= 6.2mm） */
+.calendar-panel { position: absolute; left: 152mm; right: 6.5mm; top: 14mm; bottom: 6.2mm; display: flex; flex-direction: column; z-index: 4; }
 .right-brand-lockup {
   display: flex; align-items: center; justify-content: space-between; gap: 0.9mm;
   padding-bottom: 2.3mm; border-bottom: 0.28mm solid rgba(20, 43, 82, 0.12);
@@ -591,7 +592,7 @@ body.show-baseboard .binding-hole::before {
    ====================================================== */
 .page-back { background: var(--paper); }
 .back-art-panel {
-  position: absolute; left: 6mm; top: 14.6mm; width: 70mm; height: 99mm;
+  position: absolute; left: 6.5mm; top: 14mm; width: 70mm; height: 99.5mm;
   border-radius: 3.8mm; overflow: hidden; background: var(--paper-warm);
   border: 0.28mm solid rgba(20, 43, 82, 0.12); display: flex; flex-direction: column; z-index: 3;
 }
@@ -618,7 +619,7 @@ body.show-baseboard .binding-hole::before {
 .quote-text { font-family: var(--font-poetic); font-size: 7pt; line-height: 1.3; color: var(--ink-navy); letter-spacing: 0.06em; }
 
 .back-notes-panel {
-  position: absolute; left: 81.5mm; right: 7.5mm; top: 15mm; bottom: 5.5mm;
+  position: absolute; left: 82mm; right: 7.5mm; top: 14.4mm; bottom: 9.4mm;
   display: flex; flex-direction: column; z-index: 3;
 }
 .back-notes-head {
@@ -640,21 +641,21 @@ body.show-baseboard .binding-hole::before {
 .writing-area { flex: 1; display: flex; flex-direction: column; justify-content: space-between; margin-top: 0.5mm; padding-bottom: 1.2mm; position: relative; z-index: 2; }
 .writing-line { flex: 1; border-bottom: 0.26mm solid rgba(20, 43, 82, 0.16); position: relative; }
 .writing-line::before { content: ""; position: absolute; left: 0; bottom: -0.5mm; width: 0.85mm; height: 0.85mm; border-radius: 50%; background: rgba(27, 140, 216, 0.34); }
-.back-silhouette-echo { position: absolute; right: 5.5mm; bottom: 0; width: 112mm; height: auto; opacity: 0.08; pointer-events: none; z-index: 1; }
-.back-colophon { position: absolute; right: 7.5mm; bottom: 2mm; font-family: var(--font-num); font-size: 4.4pt; font-weight: 500; letter-spacing: 0.14em; color: rgba(20, 43, 82, 0.34); z-index: 4; }
+.back-silhouette-echo { position: absolute; right: 6.5mm; bottom: 0; width: 112mm; height: auto; opacity: 0.08; pointer-events: none; z-index: 1; }
+.back-colophon { position: absolute; right: 7.5mm; bottom: 6.2mm; font-family: var(--font-num); font-size: 4.4pt; font-weight: 500; letter-spacing: 0.14em; color: rgba(20, 43, 82, 0.34); z-index: 4; }
 
 /* 偶数月背面镜像布局：左 2/3 新年寄语 + 右 1/3 官方水彩地标 */
-.page-back.is-flipped .back-art-panel { left: auto; right: 6mm; }
-.page-back.is-flipped .back-notes-panel { left: 7.5mm; right: 81.5mm; }
-.page-back.is-flipped .back-silhouette-echo { right: auto; left: 5.5mm; }
+.page-back.is-flipped .back-art-panel { left: auto; right: 6.5mm; }
+.page-back.is-flipped .back-notes-panel { left: 7.5mm; right: 82mm; }
+.page-back.is-flipped .back-silhouette-echo { right: auto; left: 6.5mm; }
 .page-back.is-flipped .back-colophon { right: auto; left: 7.5mm; }
 
-/* ============ 真实印刷 PDF 样式 ============ */
-@page { size: 227mm 120mm; margin: 0; }
+/* ============ 真实印刷 PDF 样式（净尺寸 227×120 mm + 四周 3mm 出血 = 233×126 mm） ============ */
+@page { size: 233mm 126mm; margin: 0; }
 
 @media print {
   html, body {
-    width: 227mm; background: #FFFFFF !important; padding: 0 !important; margin: 0 !important;
+    width: 233mm; background: #FFFFFF !important; padding: 0 !important; margin: 0 !important;
     -webkit-print-color-adjust: exact; print-color-adjust: exact;
   }
   .site-head, .toolbar, .sheet-label, .baseboard-tray, .binding-guide { display: none !important; }
@@ -664,9 +665,18 @@ body.show-baseboard .binding-hole::before {
     box-shadow: none !important; border-radius: 0 !important; display: block !important;
   }
   .cal-page {
+    width: 233mm !important; height: 126mm !important;
     border-radius: 0 !important; box-shadow: none !important; margin: 0 !important;
     -webkit-print-color-adjust: exact; print-color-adjust: exact;
   }
+  .cal-trim {
+    position: absolute; left: 3mm; top: 3mm; width: var(--page-w); height: var(--page-h);
+  }
+  .page-cover .cover-bg { top: 0; height: 118mm; object-position: center 46%; }
+  .page-cover .cover-dawn-blend { height: 55mm; }
+  .page-cover .cover-vignette-top { height: 32mm; }
+  .page-cover .cover-horizon-bar { height: 4.1mm; }
+  .back-silhouette-echo { bottom: -3mm; }
   .photo-stage, .ds-card, .class-crest-pill, .back-art-panel, .class-badge-ring { box-shadow: none !important; }
 }
 
