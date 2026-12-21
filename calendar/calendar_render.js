@@ -63,12 +63,11 @@
 
     const page = `
       <article class="cal-page page-cover ${isA ? "is-edition-a" : ""}">
-        <img class="cover-bg" src="${cfg.cover.bgImage}" alt="2027 毛笔艺术字渐变封面" />
-        <div class="cover-dawn-blend"></div>
         <div class="cover-vignette-top"></div>
         <div class="cover-horizon-bar"></div>
         <div class="cal-trim">
           <div class="cover-logo-bar">${topHeaderHtml}</div>
+          <img class="cover-brush-2027" src="${cfg.cover.brush2027Svg}" alt="2027" />
           ${pillHtml}
           <div class="cover-producer-line">
             <span class="cover-producer-dash"></span>
