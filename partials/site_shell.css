@@ -22,7 +22,27 @@
 .site-head .sh-online i{width:6px;height:6px;border-radius:50%;background:#0B7C7C;display:block}
 .site-head .sh-online[hidden]{display:none}
 .site-head .sh-online.off i{background:#C5CAD3}
-.site-head .sh-acct{display:flex;align-items:center;gap:8px;min-width:0}
+.site-head .sh-acct{position:relative;display:flex;align-items:center;gap:8px;min-width:0}
+.site-head .sh-login-tip{
+  position:absolute;top:calc(100% + 9px);right:0;z-index:130;
+  display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100vw - 24px);
+  padding:6px 10px 6px 12px;border-radius:10px;
+  background:#FFFFFF;border:1px solid #C8DAFC;color:#1F2329;
+  font-size:11.5px;line-height:1.35;box-shadow:0 8px 22px rgba(13,32,84,.12);
+}
+.site-head .sh-login-tip[hidden]{display:none}
+.site-head .sh-login-tip::before{
+  content:"";position:absolute;top:-5px;right:18px;width:8px;height:8px;
+  background:#FFFFFF;border-left:1px solid #C8DAFC;border-top:1px solid #C8DAFC;
+  transform:rotate(45deg);
+}
+.site-head .sh-login-tip b{color:#1A5FD0;font-weight:700}
+.site-head .sh-tip-x{
+  appearance:none;border:0;background:#F3F4F7;color:#5A616D;width:18px;height:18px;
+  border-radius:50%;font-size:13px;line-height:1;padding:0;flex:none;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.site-head .sh-tip-x:hover{background:#DDE1E8;color:#1F2329}
 .site-head #userChip{display:flex;align-items:center;gap:6px;max-width:180px;min-width:0}
 .site-head #userChip[hidden]{display:none}
 .site-head #userChip .sh-avatar{width:24px;height:24px;border-radius:50%;background:#E8F0FE;color:#1A5FD0;
@@ -68,6 +88,8 @@
 .sh-gate-grid button:focus-visible{outline:2px solid #1A5FD0;outline-offset:2px}
 .sh-gate-grid button b{display:block;font-size:14px;font-weight:700;color:#1F2329}
 .sh-gate-grid button span{display:block;font-size:11px;color:#5A616D;margin-top:3px;line-height:1.4}
+.sh-gate-login-note{margin:14px 0 0;font-size:11.5px;color:#5A616D;font-style:italic;text-align:center}
+.sh-gate-login-note b{color:#1A5FD0;font-style:normal;font-weight:600}
 @media(max-width:600px){
   .sh-gate{padding:12px}
   .sh-gate-card{padding:20px 16px 16px;border-radius:16px}

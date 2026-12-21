@@ -13,7 +13,11 @@
       <span class="sh-online" id="onlineChip" title="最近 15 分钟打开过 MBA 学习区的人数" hidden><i></i><span id="onlineCount">在线</span></span>
       <span class="sh-acct">
         <span id="userChip" hidden><i class="sh-avatar" id="userInitial">R</i><b id="userName">已登录</b></span>
-        <button type="button" id="loginBtn" title="登录后可云同步">登录</button>
+        <button type="button" id="loginBtn" title="账号：姓名全拼 · 密码：姓名首字母+身份证后四位">登录</button>
+        <div class="sh-login-tip" id="shLoginTip" hidden role="status">
+          <span>账号 <b>姓名全拼</b> · 密码 <b>首字母+身份证后四位</b></span>
+          <button type="button" class="sh-tip-x" id="shTipClose" aria-label="关闭提醒">×</button>
+        </div>
       </span>
     </div>
   </div>

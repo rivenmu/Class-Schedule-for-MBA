@@ -151,4 +151,32 @@ test.describe('countdown dashboard & homepage integration', () => {
     expect(overflow).toBeLessThanOrEqual(1);
     expect(errs).toEqual([]);
   });
+
+  test('renders winter break divider and opens shareable poster modal', async ({ page }) => {
+    const errs = [];
+    page.on('pageerror', (e) => errs.push(String(e)));
+    await gotoDash(page, 'class=quanji&now=2026-12-02T11:30:00');
+
+    await expect(page.locator('.matrix-gap')).toContainText('寒假');
+    await page.locator('#posterBtn').click();
+    await expect(page.locator('#posterModal')).toBeVisible();
+
+    const hasPixels = await page.evaluate(() => {
+      const c = document.getElementById('posterCanvas');
+      if (!c || c.width !== 900 || c.height !== 1200) return false;
+      const d = c.getContext('2d').getImageData(120, 120, 1, 1).data;
+      return d[3] > 0;
+    });
+    expect(hasPixels).toBe(true);
+
+    await page.locator('#posterCloseBtn').click();
+    await expect(page.locator('#posterModal')).toBeHidden();
+
+    // 1080P desktop single-screen fit check (for 2-semester class)
+    await page.setViewportSize({ width: 1920, height: 1080 });
+    await page.waitForTimeout(100);
+    const tlBottom = await page.evaluate(() => document.querySelector('.timeline-card').getBoundingClientRect().bottom);
+    expect(tlBottom).toBeLessThanOrEqual(920);
+    expect(errs).toEqual([]);
+  });
 });

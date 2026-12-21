@@ -3,7 +3,7 @@
    各页只通过 window.MBA 取状态，不直接摸 localStorage 键名。 */
 (function(){
   var TOK = "mba-id-token", RFT = "mba-refresh-token";
-  var CLS = "mba-class", VIS = "mba-visitor-id";
+  var CLS = "mba-class", VIS = "mba-visitor-id", TIP_OFF = "mba-login-tip-off";
   var host = document.querySelector(".site-head");
   var classAware = !!(host && host.getAttribute("data-shell") === "class");
 
@@ -46,16 +46,23 @@
   var userChip = document.getElementById("userChip");
   var userName = document.getElementById("userName");
   var userInitial = document.getElementById("userInitial");
+  var loginTip = document.getElementById("shLoginTip");
+  var tipClose = document.getElementById("shTipClose");
 
   function paint(){
     var a = account();
     if(!loginBtn) return;
     loginBtn.textContent = a.authed ? "登出" : "登录";
-    loginBtn.title = a.authed ? "退出登录" : "登录后可云同步";
+    loginBtn.title = a.authed ? "退出登录" : "账号：姓名全拼 · 密码：姓名首字母+身份证后四位";
     if(userChip) userChip.hidden = !a.authed;
     if(userName) userName.textContent = a.name;
     if(userInitial) userInitial.textContent = (a.name || "R").slice(0, 1).toUpperCase();
+    if(loginTip) loginTip.hidden = a.authed || !!lsGet(TIP_OFF);
   }
+  if(tipClose) tipClose.onclick = function(){
+    lsSet(TIP_OFF, "1");
+    if(loginTip) loginTip.hidden = true;
+  };
   function setStatus(text, tone){
     if(!userChip) return;
     userChip.classList.toggle("syncing", tone === "syncing");
@@ -164,7 +171,8 @@
       + '<p class="sh-gate-sub">课表与同窗进度按班级记，之后可在页面里随时换。</p>'
       + '<div class="sh-gate-grid">' + CLASSES.map(function(c){
           return '<button type="button" data-class="' + c.id + '"><b>' + c.short + '</b><span>' + c.note + '</span></button>';
-        }).join("") + '</div></div>';
+        }).join("") + '</div>'
+      + '<p class="sh-gate-login-note">登录账号：<b>姓名全拼</b> · 初始密码：<b>姓名首字母 + 身份证后四位</b></p></div>';
     gateEl.querySelectorAll("[data-class]").forEach(function(btn){
       btn.onclick = function(){
         var id = btn.getAttribute("data-class");
