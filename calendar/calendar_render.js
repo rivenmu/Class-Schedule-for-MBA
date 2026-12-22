@@ -3,6 +3,7 @@
   const stage = document.getElementById("stage");
   const quickNav = document.getElementById("quick-nav");
   let edition = (typeof location !== "undefined" && new URLSearchParams(location.search).get("edition") === "B") ? "B" : "A";
+  let coverStyle = (typeof location !== "undefined" && new URLSearchParams(location.search).get("cover") === "svg") ? "svg" : "classic";
 
   function makeBindingGuide() {
     let holesHtml = "";
@@ -33,8 +34,191 @@
     `;
   }
 
-  // 1. 第 01 页：封面（A 版：官方白标 + 纪念台历胶囊 + 联合会出品；B 版：顶部纯文字 + 联合会出品）
+  const coverSvgBg = `
+    <svg class="cover-svg-bg" viewBox="0 0 227 120" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="skyMist" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#BEE0DF" />
+          <stop offset="46%" stop-color="#DFEEEC" />
+          <stop offset="100%" stop-color="#F6F3EA" />
+        </linearGradient>
+        <linearGradient id="sunGlow" x1="0.7" y1="0.1" x2="0.3" y2="0.9">
+          <stop offset="0%" stop-color="#FFF9EC" stop-opacity="0.7" />
+          <stop offset="100%" stop-color="#FFF9EC" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="hillTeal" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#7BC4C7" stop-opacity="0.46" />
+          <stop offset="70%" stop-color="#9BD3D4" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#F6F3EA" stop-opacity="0.04" />
+        </linearGradient>
+        <linearGradient id="hillSlate" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#4A80A4" stop-opacity="0.42" />
+          <stop offset="75%" stop-color="#2B587E" stop-opacity="0.28" />
+          <stop offset="100%" stop-color="#1E3F66" stop-opacity="0.12" />
+        </linearGradient>
+        <linearGradient id="hillAmber" x1="0" y1="0" x2="0.4" y2="1">
+          <stop offset="0%" stop-color="#ECC27A" stop-opacity="0.34" />
+          <stop offset="100%" stop-color="#F6F3EA" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="hillMistBand" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+          <stop offset="60%" stop-color="#F4F8F8" stop-opacity="0.42" />
+          <stop offset="100%" stop-color="#F6F3EA" stop-opacity="0.68" />
+        </linearGradient>
+      </defs>
+      <rect x="-3" y="-3" width="233" height="126" fill="url(#skyMist)" />
+      <circle cx="176" cy="24" r="56" fill="url(#sunGlow)" />
+      <path d="M128,24 Q148,18 172,22 T227,18 L227,32 Q190,34 156,28 Z" fill="#FFFFFF" opacity="0.32" />
+      <g fill="none" stroke="#2B527E" stroke-width="0.44" stroke-linecap="round" opacity="0.48">
+        <path d="M162,21 Q164,19 166,21 Q168,19 170,21" />
+        <path d="M175,16 Q176.6,14.4 178.2,16 Q179.8,14.4 181.4,16" />
+        <path d="M185,23 Q186.4,21.6 187.8,23 Q189.2,21.6 190.6,23" />
+      </g>
+      <path d="M-3,102 Q24,91 52,96 Q84,101 114,84 Q144,68 176,76 Q204,83 230,58 L230,123 L-3,123 Z" fill="#B2D8D7" opacity="0.38" />
+      <path d="M-3,108 Q30,97 64,103 Q98,108 134,90 Q168,74 198,84 Q215,90 230,72 L230,123 L-3,123 Z" fill="url(#hillTeal)" />
+      <path d="M126,112 Q158,84 186,88 Q210,92 230,78 L230,123 L126,123 Z" fill="url(#hillAmber)" />
+      <path d="M-3,112 Q42,102 86,108 Q128,113 166,101 Q198,92 230,99 L230,123 L-3,123 Z" fill="url(#hillSlate)" />
+      <rect x="-3" y="88" width="233" height="30" fill="url(#hillMistBand)" />
+      <path d="M-3,115.2 Q64,114.2 128,115.0 Q186,113.8 230,114.6 L230,123 L-3,123 Z" fill="#142B52" opacity="0.92" />
+      <g transform="translate(11, 83.5)">
+        <rect x="0" y="9" width="7.2" height="23" fill="#C44B31" rx="0.3" />
+        <rect x="1.1" y="10.2" width="5" height="4.8" fill="#F6F3EA" opacity="0.92" rx="0.4" />
+        <circle cx="3.6" cy="12.6" r="1.7" fill="none" stroke="#142B52" stroke-width="0.45" />
+        <path d="M3.6,12.6 L3.6,11.4 M3.6,12.6 L4.5,12.6" stroke="#142B52" stroke-width="0.4" stroke-linecap="round" />
+        <rect x="2.4" y="17" width="2.4" height="12" fill="#142B52" opacity="0.45" rx="0.2" />
+        <rect x="7.2" y="16" width="22" height="16" fill="#D25D41" />
+        <rect x="7.2" y="14.8" width="22" height="1.4" fill="#142B52" opacity="0.85" />
+        <g fill="#EBF4F6" opacity="0.85">
+          <rect x="9.5" y="18.5" width="2.6" height="3.2" rx="0.2" /><rect x="13.8" y="18.5" width="2.6" height="3.2" rx="0.2" />
+          <rect x="18.1" y="18.5" width="2.6" height="3.2" rx="0.2" /><rect x="22.4" y="18.5" width="2.6" height="3.2" rx="0.2" />
+          <rect x="9.5" y="23.5" width="2.6" height="3.2" rx="0.2" /><rect x="13.8" y="23.5" width="2.6" height="3.2" rx="0.2" />
+          <rect x="18.1" y="23.5" width="2.6" height="3.2" rx="0.2" /><rect x="22.4" y="23.5" width="2.6" height="3.2" rx="0.2" />
+        </g>
+      </g>
+      <g transform="translate(62, 87.5)">
+        <polygon points="15,0.8 29.5,7.2 0.5,7.2" fill="#E3AA52" stroke="#142B52" stroke-width="0.45" stroke-linejoin="round" />
+        <rect x="0" y="7.0" width="30" height="1.3" fill="#142B52" rx="0.2" />
+        <rect x="1.5" y="8.3" width="27" height="17.8" fill="#2E6487" />
+        <g fill="#DCEEF2">
+          <rect x="3.1" y="9.2" width="2.8" height="1.3" rx="0.15" />
+          <rect x="3.1" y="11.2" width="1.25" height="1.5" /><rect x="4.65" y="11.2" width="1.25" height="1.5" />
+          <rect x="3.1" y="13.0" width="1.25" height="1.5" /><rect x="4.65" y="13.0" width="1.25" height="1.5" />
+          <rect x="8.3" y="9.2" width="2.8" height="1.3" rx="0.15" />
+          <rect x="8.3" y="11.2" width="1.25" height="1.5" /><rect x="9.85" y="11.2" width="1.25" height="1.5" />
+          <rect x="8.3" y="13.0" width="1.25" height="1.5" /><rect x="9.85" y="13.0" width="1.25" height="1.5" />
+          <rect x="13.6" y="9.2" width="2.8" height="1.3" rx="0.15" />
+          <rect x="13.6" y="11.2" width="1.25" height="1.5" /><rect x="15.15" y="11.2" width="1.25" height="1.5" />
+          <rect x="13.6" y="13.0" width="1.25" height="1.5" /><rect x="15.15" y="13.0" width="1.25" height="1.5" />
+          <rect x="18.9" y="9.2" width="2.8" height="1.3" rx="0.15" />
+          <rect x="18.9" y="11.2" width="1.25" height="1.5" /><rect x="20.45" y="11.2" width="1.25" height="1.5" />
+          <rect x="18.9" y="13.0" width="1.25" height="1.5" /><rect x="20.45" y="13.0" width="1.25" height="1.5" />
+          <rect x="24.1" y="9.2" width="2.8" height="1.3" rx="0.15" />
+          <rect x="24.1" y="11.2" width="1.25" height="1.5" /><rect x="25.65" y="11.2" width="1.25" height="1.5" />
+          <rect x="24.1" y="13.0" width="1.25" height="1.5" /><rect x="25.65" y="13.0" width="1.25" height="1.5" />
+        </g>
+        <rect x="0.8" y="15.4" width="28.4" height="1.2" fill="#142B52" rx="0.2" />
+        <g fill="#142B52" opacity="0.45">
+          <rect x="3.0" y="17.2" width="3.0" height="7.6" rx="0.2" />
+          <rect x="8.2" y="17.2" width="3.0" height="7.6" rx="0.2" />
+          <rect x="13.5" y="17.2" width="3.0" height="7.6" rx="0.2" />
+          <rect x="18.8" y="17.2" width="3.0" height="7.6" rx="0.2" />
+          <rect x="24.0" y="17.2" width="3.0" height="7.6" rx="0.2" />
+        </g>
+        <rect x="0.5" y="25.1" width="29" height="1.2" fill="#142B52" rx="0.2" />
+        <rect x="0" y="26.1" width="30" height="1.2" fill="#142B52" rx="0.2" />
+        <path d="M5.2,23.2 C4.6,22.5 3.6,22.9 3.9,23.8 C4.2,24.4 5.2,25.0 5.2,25.0 C5.2,25.0 6.2,24.4 6.5,23.8 C6.8,22.9 5.8,22.5 5.2,23.2 Z" fill="#C44B31" />
+        <text x="8.2" y="24.7" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="2.6" font-weight="700" fill="#F6F3EA" letter-spacing="0.4">@UCAS</text>
+      </g>
+      <g transform="translate(115, 86.5)">
+        <line x1="15.2" y1="0" x2="15.2" y2="14.8" stroke="#142B52" stroke-width="0.6" />
+        <path d="M15.2,0.5 Q18.8,1.5 22.8,2.2 Q19.2,3.7 15.2,4.7 Z" fill="#C44B31" />
+        <rect x="0" y="9.2" width="30.5" height="14.5" fill="#3B6E91" rx="0.25" />
+        <rect x="-0.4" y="8.8" width="31.3" height="0.8" fill="#142B52" rx="0.15" />
+        <g fill="#F6F3EA" opacity="0.65">
+          <rect x="1.8" y="10.8" width="2.0" height="2.4" /><rect x="4.8" y="10.8" width="2.0" height="2.4" /><rect x="7.8" y="10.8" width="2.0" height="2.4" />
+          <rect x="20.7" y="10.8" width="2.0" height="2.4" /><rect x="23.7" y="10.8" width="2.0" height="2.4" /><rect x="26.7" y="10.8" width="2.0" height="2.4" />
+          <rect x="1.8" y="14.2" width="2.0" height="2.4" /><rect x="4.8" y="14.2" width="2.0" height="2.4" /><rect x="7.8" y="14.2" width="2.0" height="2.4" />
+          <rect x="20.7" y="14.2" width="2.0" height="2.4" /><rect x="23.7" y="14.2" width="2.0" height="2.4" /><rect x="26.7" y="14.2" width="2.0" height="2.4" />
+        </g>
+        <path d="M2.5,25.8 L3.2,21.8 Q5.5,20.2 8.2,18.2 Q12.5,14.8 16.2,14.6 Q20,14.8 23.2,17.8 Q26.5,19.5 27.6,22.2 L28.2,25.8 Z" fill="#F0C778" stroke="#142B52" stroke-width="0.45" stroke-linejoin="round" />
+        <g stroke="#142B52" stroke-width="0.5" opacity="0.6" stroke-linecap="round">
+          <line x1="8.2" y1="21.4" x2="11.2" y2="21.2" />
+          <line x1="12.6" y1="21.1" x2="16.4" y2="21.1" />
+          <line x1="17.8" y1="21.2" x2="21.8" y2="21.4" />
+        </g>
+        <rect x="1.5" y="25.6" width="27.5" height="1.1" fill="#2E5F83" rx="0.2" />
+        <rect x="0.5" y="26.6" width="29.5" height="1.2" fill="#142B52" rx="0.2" />
+      </g>
+      <g transform="translate(175, 80.5) scale(0.76)">
+        <rect x="0" y="22" width="12" height="24" fill="#C44B31" />
+        <g fill="#DCEEF2" opacity="0.82">
+          <rect x="2" y="24.5" width="2" height="14" /><rect x="5.2" y="24.5" width="2" height="14" /><rect x="8.4" y="24.5" width="2" height="14" />
+        </g>
+        <rect x="12" y="2" width="16" height="44" fill="#C95238" rx="0.4" />
+        <path d="M16.5,8.5 A3.5,4.2 0 0,1 23.5,8.5 L23.5,14 L16.5,14 Z" fill="#DFEEEC" />
+        <polygon points="14,14 20,11 26,14 26,46 14,46" fill="#3B8AC4" />
+        <polygon points="20,11 26,14 26,46 20,46" fill="#1F5E94" opacity="0.75" />
+        <g stroke="#DCEEF2" stroke-width="0.28" opacity="0.65">
+          <line x1="14" y1="20" x2="26" y2="20" /><line x1="14" y1="26" x2="26" y2="26" />
+          <line x1="14" y1="32" x2="26" y2="32" /><line x1="14" y1="38" x2="26" y2="38" />
+          <line x1="20" y1="11" x2="20" y2="46" />
+        </g>
+        <rect x="28" y="18" width="14" height="28" fill="#D46648" />
+        <g fill="#F6F3EA" opacity="0.82">
+          <rect x="30.2" y="21" width="2.2" height="18" /><rect x="34" y="21" width="2.2" height="18" /><rect x="37.8" y="21" width="2.2" height="18" />
+        </g>
+      </g>
+    </svg>
+  `;
+
+  function renderCoverSvg() {
+    const brandHtml = edition === "A"
+      ? `
+        <img class="front-override-logo" src="${cfg.meta.frontLogoOverride}" alt="国科大经济与管理学院" />
+        <span class="brand-divider"></span>
+        <img class="front-grade-art-a" src="${cfg.meta.gradeArtBrush}" alt="2026级MBA" />
+      `
+      : `
+        <div class="grade-lockup">
+          <img class="grade-emblem" src="${cfg.meta.class2026Emblem}" alt="CLASS OF 2026 · MBA" />
+          <img class="front-grade-art" src="${cfg.meta.gradeArtBrush}" alt="2026级MBA" />
+        </div>
+        <span class="brand-divider"></span>
+        <div class="union-lockup">
+          <img class="union-emblem" src="${cfg.meta.ucasEmblemBlue}" alt="23RD MBA UNION · UCAS" />
+          <img class="union-title-art" src="${cfg.meta.unionTitleArt}" alt="${cfg.meta.unionTitle}" />
+        </div>
+      `;
+
+    const navy2027Src = (cfg.cover && cfg.cover.brush2027NavySvg) || "assets/cover_2027_brush_navy.svg";
+    const page = `
+      <article class="cal-page page-cover-svg">
+        ${coverSvgBg}
+        <div class="cal-trim">
+          <div class="cover-asym-wrap">
+            <div class="cover-asym-brand">${brandHtml}</div>
+            <div class="cover-hero-row">
+              <img class="cover-2027-navy" src="${navy2027Src}" alt="2027" />
+              <span class="cover-seal-dingwei">丁未</span>
+            </div>
+            <div class="cover-title-block">
+              <div class="cover-main-cn">${cfg.cover.topTitle}</div>
+              <div class="cover-sub-producer">
+                <span class="cover-sub-bar"></span>
+                <span>${cfg.cover.producerLine}</span>
+              </div>
+            </div>
+          </div>
+          ${makeBindingGuide()}
+        </div>
+      </article>
+    `;
+    return wrapSheet("page-01", "第 01 页 · 封面", "", page);
+  }
+
+  // 1. 第 01 页：封面（支持 经典渐变 / 远山SVG 切换）
   function renderCover() {
+    if (coverStyle === "svg") return renderCoverSvg();
     const isA = edition === "A";
     const topHeaderHtml = isA
       ? `<img class="cover-override-logo" src="${cfg.meta.coverLogoOverride}" alt="中国科学院大学经济与管理学院" />`
@@ -456,6 +640,8 @@
   const btnPrint = document.getElementById("btn-print");
   const btnEdA = document.getElementById("btn-ed-a");
   const btnEdB = document.getElementById("btn-ed-b");
+  const btnCovClassic = document.getElementById("btn-cov-classic");
+  const btnCovSvg = document.getElementById("btn-cov-svg");
 
   function renderAll() {
     let html = renderCover() + renderAnnualOverview();
@@ -473,12 +659,16 @@
     quickNav.innerHTML = navHtml;
     if (btnEdA) btnEdA.classList.toggle("active", edition === "A");
     if (btnEdB) btnEdB.classList.toggle("active", edition === "B");
+    if (btnCovClassic) btnCovClassic.classList.toggle("active", coverStyle === "classic");
+    if (btnCovSvg) btnCovSvg.classList.toggle("active", coverStyle === "svg");
   }
 
   renderAll();
 
   if (btnEdA) btnEdA.addEventListener("click", () => { if (edition !== "A") { edition = "A"; renderAll(); } });
   if (btnEdB) btnEdB.addEventListener("click", () => { if (edition !== "B") { edition = "B"; renderAll(); } });
+  if (btnCovClassic) btnCovClassic.addEventListener("click", () => { if (coverStyle !== "classic") { coverStyle = "classic"; renderAll(); } });
+  if (btnCovSvg) btnCovSvg.addEventListener("click", () => { if (coverStyle !== "svg") { coverStyle = "svg"; renderAll(); } });
 
   btnBaseboard.addEventListener("click", () => {
     document.body.classList.toggle("show-baseboard");

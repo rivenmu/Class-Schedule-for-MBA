@@ -30,6 +30,7 @@ window.CALENDAR_CONFIG = {
   "cover": {
     "bgImage": "/calendar/assets/cover_2027_brush_bg.png",
     "brush2027Svg": "/calendar/assets/cover_2027_brush.svg",
+    "brush2027NavySvg": "/calendar/assets/cover_2027_brush_navy.svg",
     "skylineImage": "/calendar/assets/cover_ucas_skyline_arch.png",
     "skylineParts": [
       "/calendar/assets/skyline_1_clock.png",
