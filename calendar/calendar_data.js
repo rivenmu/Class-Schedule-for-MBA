@@ -1033,7 +1033,7 @@ window.CALENDAR_CONFIG = {
       "photo": "/calendar/assets/photo_35.jpg",
       "photoPos": "center 45%",
       "badge": "/calendar/assets/photo_27.jpg",
-      "className": "944 数字化转型与数字化创业班",
+      "className": "944 数字化转型与创业班",
       "classMeta": "2026级 MBA",
       "motto": "链接价值 · 让改变发生",
       "backArt": "/calendar/assets/month_07.png",
