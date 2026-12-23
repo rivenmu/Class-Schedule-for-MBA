@@ -700,8 +700,13 @@ body.show-baseboard .binding-hole::before {
   .cal-trim {
     position: absolute; left: 3mm; top: 3mm; width: var(--page-w); height: var(--page-h);
   }
+  .page-annual, .page-front, .page-back { background: var(--paper) !important; }
+  .cover-asym-brand {
+    backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+    background: rgba(255, 255, 255, 0.9) !important;
+  }
   .page-cover .cover-vignette-top { height: 32mm; }
   .page-cover .cover-horizon-bar { height: 4.1mm; }
   .back-silhouette-echo { bottom: -3mm; }
-  .photo-stage, .ds-card, .class-crest-pill, .back-art-panel, .class-badge-ring { box-shadow: none !important; }
+  *, *::before, *::after { box-shadow: none !important; text-shadow: none !important; }
 }
