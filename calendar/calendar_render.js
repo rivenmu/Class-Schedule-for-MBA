@@ -180,7 +180,7 @@
       `
       : `
         <div class="grade-lockup">
-          <img class="grade-emblem" src="${cfg.meta.class2026Emblem}" alt="CLASS OF 2026 · MBA" />
+          <img class="grade-emblem" src="${cfg.meta.class2026Emblem}" alt="中国科学院大学" />
           <img class="front-grade-art" src="${cfg.meta.gradeArtBrush}" alt="2026级MBA" />
         </div>
         <span class="brand-divider"></span>
@@ -191,10 +191,12 @@
       `;
 
     const navy2027Src = (cfg.cover && cfg.cover.brush2027NavySvg) || "assets/cover_2027_brush_navy.svg";
+    const ucasBlueSrc = (cfg.cover && cfg.cover.ucasH1Blue) || "assets/official_logos/ucas_h1_blue.png";
     const page = `
       <article class="cal-page page-cover-svg">
         ${coverSvgBg}
         <div class="cal-trim">
+          <img class="cover-ucas-h1-blue" src="${ucasBlueSrc}" alt="中国科学院大学" />
           <div class="cover-asym-wrap">
             <div class="cover-asym-brand">${brandHtml}</div>
             <div class="cover-hero-row">
@@ -220,26 +222,18 @@
   function renderCover() {
     if (coverStyle === "svg") return renderCoverSvg();
     const isA = edition === "A";
+    const ucasWhiteSrc = (cfg.cover && cfg.cover.ucasH1White) || "assets/official_logos/ucas_h1_white.png";
     const topHeaderHtml = isA
       ? `<img class="cover-override-logo" src="${cfg.meta.coverLogoOverride}" alt="中国科学院大学经济与管理学院" />`
-      : `
-        <span class="cover-top-title">${cfg.cover.topTitle}</span>
-        <div class="cover-top-sub-row">
-          <span class="cover-top-rule"></span>
-          <span class="cover-top-sub">${cfg.cover.topSubtitle}</span>
-          <span class="cover-top-rule"></span>
-        </div>
-      `;
+      : `<img class="cover-ucas-h1-white" src="${ucasWhiteSrc}" alt="中国科学院大学" />`;
 
-    const pillHtml = isA
-      ? `
-        <div class="cover-edition-pill">
-          <span class="cover-edition-dot"></span>
-          <span class="cover-caption-cn">${cfg.cover.captionCn}</span>
-          <span class="cover-edition-dot"></span>
-        </div>
-      `
-      : "";
+    const pillHtml = `
+      <div class="cover-edition-pill">
+        <span class="cover-edition-dot"></span>
+        <span class="cover-caption-cn">${cfg.cover.captionCn}</span>
+        <span class="cover-edition-dot"></span>
+      </div>
+    `;
 
     const skylineHtml = (cfg.cover.skylineParts && cfg.cover.skylineParts.length)
       ? cfg.cover.skylineParts.map((src, i) => `<img class="skyline-piece" src="${src}" alt="国科大地标剪影 ${i + 1}" />`).join("")
@@ -324,7 +318,7 @@
               `
               : `
                 <div class="grade-lockup">
-                  <img class="grade-emblem" src="${cfg.meta.class2026Emblem}" alt="CLASS OF 2026 · MBA" />
+                  <img class="grade-emblem" src="${cfg.meta.class2026Emblem}" alt="中国科学院大学" />
                   <img class="annual-grade-art" src="${cfg.meta.gradeArtBrush}" alt="2026级MBA" />
                 </div>
                 <span class="brand-divider"></span>
@@ -485,7 +479,7 @@
       `
       : `
         <div class="grade-lockup">
-          <img class="grade-emblem" src="${cfg.meta.class2026Emblem}" alt="CLASS OF 2026 · MBA" />
+          <img class="grade-emblem" src="${cfg.meta.class2026Emblem}" alt="中国科学院大学" />
           <img class="front-grade-art" src="${cfg.meta.gradeArtBrush}" alt="2026级MBA" />
         </div>
         <span class="brand-divider"></span>

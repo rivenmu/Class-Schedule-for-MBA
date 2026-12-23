@@ -15,7 +15,7 @@ window.CALENDAR_CONFIG = {
     "casEmblemBlue": "/calendar/assets/logo_18.png",
     "coverLogoOverride": "/calendar/assets/logo_21.png",
     "frontLogoOverride": "/calendar/assets/logo_22.png",
-    "class2026Emblem": "/calendar/assets/class2026_emblem.png",
+    "class2026Emblem": "/calendar/assets/official_logos/cas_emblem_blue.png",
     "unionTitleArt": "/calendar/assets/union_title_brush.png",
     "unionTitle": "第二十三届 MBA 联合会",
     "unionSub": "UCAS SEM · 2027",
@@ -31,6 +31,8 @@ window.CALENDAR_CONFIG = {
     "bgImage": "/calendar/assets/cover_2027_brush_bg.png",
     "brush2027Svg": "/calendar/assets/cover_2027_brush.svg",
     "brush2027NavySvg": "/calendar/assets/cover_2027_brush_navy.svg",
+    "ucasH1Blue": "/calendar/assets/official_logos/ucas_h1_blue.png",
+    "ucasH1White": "/calendar/assets/official_logos/ucas_h1_white.png",
     "skylineImage": "/calendar/assets/cover_ucas_skyline_arch.png",
     "skylineParts": [
       "/calendar/assets/skyline_1_clock.png",
@@ -1346,7 +1348,7 @@ window.CALENDAR_CONFIG = {
       "layout": "single",
       "photo": "/calendar/assets/photo_40.jpg",
       "photoPos": "center 68%",
-      "badge": "/calendar/assets/class2026_emblem.png",
+      "badge": "/calendar/assets/official_logos/cas_emblem_blue.png",
       "className": "投资协会",
       "classMeta": "UCAS SEM CLUB",
       "motto": "洞察价值 · 致远同行",
@@ -1509,7 +1511,7 @@ window.CALENDAR_CONFIG = {
           "label": "乒羽协会"
         }
       ],
-      "badge": "/calendar/assets/class2026_emblem.png",
+      "badge": "/calendar/assets/official_logos/cas_emblem_blue.png",
       "className": "篮球协会 & 乒羽协会",
       "classMeta": "UCAS SEM CLUBS",
       "motto": "无畏逐梦 · 挥拍跃动",
@@ -1681,7 +1683,7 @@ window.CALENDAR_CONFIG = {
           "label": "舞蹈协会"
         }
       ],
-      "badge": "/calendar/assets/class2026_emblem.png",
+      "badge": "/calendar/assets/official_logos/cas_emblem_blue.png",
       "className": "英语协会 & 舞蹈协会",
       "classMeta": "UCAS SEM CLUBS",
       "motto": "声韵同行 · 翩跹向阳",
@@ -1830,7 +1832,7 @@ window.CALENDAR_CONFIG = {
       "layout": "single",
       "photo": "/calendar/assets/photo_39.jpg",
       "photoPos": "center 52%",
-      "badge": "/calendar/assets/class2026_emblem.png",
+      "badge": "/calendar/assets/official_logos/cas_emblem_blue.png",
       "className": "国科大金沙羽林跑团",
       "classMeta": "UCAS SEM CLUB",
       "motto": "沙赛一次 · 沙友一生",
