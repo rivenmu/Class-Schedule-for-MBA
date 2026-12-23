@@ -653,7 +653,7 @@ body.show-baseboard .binding-hole::before {
 /* 封面方案二：纯矢量 SVG 远山融合风（可切换） */
 .page-cover-svg { background: #DFEEEC; color: var(--ink-navy); }
 .cover-svg-bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; pointer-events: none; }
-.cover-asym-wrap { position: absolute; left: 10.5mm; top: 14.5mm; width: 126mm; display: flex; flex-direction: column; align-items: flex-start; gap: 3.2mm; z-index: 6; }
+.cover-asym-wrap { position: absolute; left: 10.5mm; top: 14mm; width: 132mm; display: flex; flex-direction: column; align-items: flex-start; gap: 2.6mm; z-index: 6; }
 .cover-asym-brand {
   display: flex; align-items: center; gap: 1.6mm; padding: 1mm 2.8mm 1mm 1.6mm;
   background: rgba(255, 255, 255, 0.72); border: 0.24mm solid rgba(20, 43, 82, 0.12);
@@ -666,7 +666,7 @@ body.show-baseboard .binding-hole::before {
 .cover-asym-brand .front-override-logo { height: 5.6mm; max-width: 32mm; }
 .cover-asym-brand .front-grade-art-a { height: 3.6mm; max-width: 20mm; }
 .cover-hero-row { display: flex; align-items: flex-start; gap: 2.8mm; margin-top: 1.5mm; }
-.cover-2027-navy { width: 82mm; height: auto; display: block; }
+.cover-2027-navy { width: 96mm; height: auto; display: block; }
 .cover-seal-dingwei {
   font-family: var(--font-serif-cn); font-size: 6.2pt; font-weight: 700; line-height: 1.2;
   color: var(--brick); border: 0.36mm solid var(--brick); border-radius: 0.9mm;
