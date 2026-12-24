@@ -49,6 +49,28 @@
   var loginTip = document.getElementById("shLoginTip");
   var tipClose = document.getElementById("shTipClose");
 
+  var lastIdentified = "";
+  function identifyUmami(a){
+    if(!a || !a.authed || !a.sub || lastIdentified === a.sub) return;
+    if(window.umami && typeof window.umami.identify === "function"){
+      try{
+        window.umami.identify(a.sub, { name: a.name });
+        lastIdentified = a.sub;
+      }catch(e){}
+    }
+  }
+  function loadUmami(){
+    var h = location.hostname, p = location.protocol;
+    if((p !== "https:" && p !== "http:") || h === "127.0.0.1" || h === "localhost") return;
+    if(document.querySelector('script[data-website-id="4b4faa3c-ff68-4c50-be08-b96fa53e4b2c"]')) return;
+    var s = document.createElement("script");
+    s.defer = true;
+    s.src = "/u/script.js";
+    s.setAttribute("data-website-id", "4b4faa3c-ff68-4c50-be08-b96fa53e4b2c");
+    s.setAttribute("data-host-url", "/u");
+    s.onload = function(){ identifyUmami(account()); };
+    document.head.appendChild(s);
+  }
   function paint(){
     var a = account();
     if(!loginBtn) return;
@@ -58,6 +80,7 @@
     if(userName) userName.textContent = a.name;
     if(userInitial) userInitial.textContent = (a.name || "R").slice(0, 1).toUpperCase();
     if(loginTip) loginTip.hidden = a.authed || !!lsGet(TIP_OFF);
+    identifyUmami(a);
   }
   if(tipClose) tipClose.onclick = function(){
     lsSet(TIP_OFF, "1");
@@ -261,6 +284,7 @@
 
   /* 启动：URL 指定班级 > 首次选班；账号先画，登录态由各页按需刷新 */
   (function boot(){
+    loadUmami();
     var q = new URLSearchParams(location.search);
     var fromUrl = q.get("class");
     if(fromUrl) setClass(fromUrl, "url");
