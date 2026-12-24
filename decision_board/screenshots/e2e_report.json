@@ -1,0 +1,377 @@
+{
+  "startedAt": "2026-12-24T17:16:24.601Z",
+  "url": "http://127.0.0.1:53525/decision_board/index.html",
+  "checks": [
+    {
+      "label": "页面标题",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "状态卡 6 张",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "团队列平台实见 4,645",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "个人列平台实见 4,596",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "总览 KPI 8 张",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "决策链路 8 步",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "版本库 7 节点",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "43 行冻结表",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "同市场 10 队表",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "竞对预测 7 行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "模型公式 8 张",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "来源登记 23 份",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "沙盘预设 6 个",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "六情景下拉",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "沙盘明细 10 项",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "Hero 关键真值",
+      "ok": true,
+      "detail": "正式 R2 · 累计收益 3,471.01k€ 10 队第 3 · 距第 1 209.42k€ 正式 R2 · 本回合净利 1,592.13k€ 模型 1,709.23 · 偏差 −117.10k€ R3 送审候选 · 基准净利 4,594.15k€ 现金 2,478.86k€ · 零短贷 · 非实结"
+    },
+    {
+      "label": "总览 KPI 真值",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "沙盘初始 v1.2 基准",
+      "ok": true,
+      "detail": "R3 本回合净利 实时联动 4,594.15k€ 相对 v1.2 同情景 ±0.00k€ · 净利率 23.33% 期末现金 实时联动 2,478.86k€ 长贷期末 19,040k€ · 现金桥闭合 股东回报 ROE 实时联动 59.14"
+    },
+    {
+      "label": "沙盘初始零短贷",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "对比基线开关默认开",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "价格曲线含基线标记",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "轨迹指标切换 ROE",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "轨迹指标切回累计",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "版本 v1.1 模型净利",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "版本 R2 模型净利",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "R2 展开 27 行字段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "版本 R1 模型净利",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "切回 v1.2 详情",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "筛选可填 = 39 行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "筛选有变动 = 4 行（含 v1.0→v1.1 的 #25）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "搜索「长贷」= 1 行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "清空搜索恢复 43 行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "路线高增 C R1–R7 65,554",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "路线衰退 A R1–R7 32,642",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "预设美国失效净利 528.39",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "预设美国失效短贷 1,984.48",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "预设 P130 净利 4,289.76",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "预设切回 v1.2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "拖动 P 芬兰价格联动",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "滑块同步数字框",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "营销分组默认折叠",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "P=300 且 R 美国广告=0 时净利 3,584.50",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "重置 v1.2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "重置价格 270",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "下拉切换美国失效",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "下拉切换逆风 3,052.47",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "情景条切换回基准",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "大客户中标联动净利/现金",
+      "ok": true,
+      "detail": "R3 本回合净利 实时联动 4,575.74k€ 相对 v1.2 同情景 ±0.00k€ · 净利率 23.23% 期末现金 实时联动 3,580.45k€ 长贷期末 19,040"
+    },
+    {
+      "label": "明细显示中标 是",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "取消中标回到基准",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "关闭基线标记后价格曲线无标记",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "重开基线标记",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "图表悬停出现 tooltip",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "移出后 tooltip 隐藏",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "1024 宽无页面横向溢出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "resize 后重绘图表",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "桌面控制台无报错",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "390 宽无页面横向溢出",
+      "ok": true,
+      "detail": "{\"scrollWidth\":390,\"innerWidth\":390,\"controlsCols\":\"324px\",\"kpiCols\":\"358px\"}"
+    },
+    {
+      "label": "390 宽控件单列",
+      "ok": true,
+      "detail": "324px"
+    },
+    {
+      "label": "390 宽 43 行表加载",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "390 宽宽表在自身容器内横向滚动",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "390 宽美国失效预警可见",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "390 宽交互后仍无溢出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "390 宽控制台无报错",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "360 宽无页面横向溢出",
+      "ok": true,
+      "detail": "{\"scrollWidth\":360,\"innerWidth\":360,\"controlsCols\":\"294px\",\"kpiCols\":\"328px\"}"
+    },
+    {
+      "label": "360 宽控件单列",
+      "ok": true,
+      "detail": "294px"
+    },
+    {
+      "label": "360 宽 43 行表加载",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "360 宽宽表在自身容器内横向滚动",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "360 宽美国失效预警可见",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "360 宽交互后仍无溢出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "360 宽控制台无报错",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "screenshots": [
+    "desktop_1440_hero.png",
+    "desktop_1440_overview.png",
+    "desktop_1440_lineage.png",
+    "desktop_1440_competitors.png",
+    "desktop_1440_model.png",
+    "desktop_1440_sandbox.png",
+    "desktop_1440_sandbox_usfail.png",
+    "mobile_390_hero.png",
+    "mobile_390_overview.png",
+    "mobile_390_sandbox.png",
+    "mobile_360_hero.png"
+  ],
+  "finishedAt": "2026-12-24T17:16:39.812Z",
+  "failCount": 0,
+  "passed": true
+}

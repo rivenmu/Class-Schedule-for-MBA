@@ -14,7 +14,7 @@ test.describe('reports hub', () => {
     page.on('pageerror', (e) => errs.push(String(e)));
     await page.goto(`${await root()}/reports/index.html`, { waitUntil: 'networkidle' });
 
-    await expect(page.locator('#reportList .report')).toHaveCount(3);
+    await expect(page.locator('#reportList .report')).toHaveCount(4);
     const card = page.locator('#reportList .report').first();
     await expect(card.locator('h2')).toHaveText('自然辩证法 PPT');
     await expect(card).toHaveAttribute('href', '/dialectics');
@@ -24,6 +24,9 @@ test.describe('reports hub', () => {
     const hybrid = page.locator('#reportList .report').nth(2);
     await expect(hybrid.locator('h2')).toHaveText('数据模型与决策 · 立体版');
     await expect(hybrid).toHaveAttribute('href', '/decision_report/hybrid');
+    const board = page.locator('#reportList .report').nth(3);
+    await expect(board.locator('h2')).toHaveText('尖烽决策透明化看板');
+    await expect(board).toHaveAttribute('href', '/decision_board');
     // 通栏：报告高亮
     await expect(page.locator('.sh-nav a.on')).toContainText('报告');
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

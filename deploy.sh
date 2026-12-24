@@ -56,6 +56,12 @@ cp decision_report/hybrid.html web/decision_report/hybrid.html
 # 主题 A 滚动样板（评审用，确认后再并入主课件）
 cp decision_report/theme_a.html web/decision_report/theme_a.html
 
+# 尖烽决策透明化看板: /decision_board（单文件 + 自托管字体/图标）
+mkdir -p web/decision_board/assets
+cp decision_board/index.html web/decision_board/index.html
+cp -R decision_board/assets/. web/decision_board/assets/
+cp decision_board/favicon.svg web/decision_board/favicon.svg
+
 # 站点图标与自托管字体（nginx 直接服务）
 cp favicon.svg web/favicon.svg
 rm -rf web/assets

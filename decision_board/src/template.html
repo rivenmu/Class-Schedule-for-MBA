@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>决策透明化看板 · 尖烽时刻·末刻奇兵</title>
+<meta name="description" content="尖烽时刻·末刻奇兵 决策透明化看板：官方实结、决策链路与版本库、竞对情报、R3 交互沙盘与模型公式。">
+<link rel="icon" href="/decision_board/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/decision_board/assets/fonts.css">
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+<div class="top-progress" id="topProgress" aria-hidden="true"></div>
+
+<header class="site-head" id="siteHead">
+  <div class="sh-in wrap-wide">
+    <a class="sh-brand" href="/" title="返回 MBA 学习区">
+      <img class="sh-logo" src="/decision_board/assets/logo.svg" alt="" width="28" height="28">
+      <span class="sh-name">MBA 学习区</span>
+      <span class="sh-sep">/</span>
+      <span class="sh-current">决策看板</span>
+      <span class="sh-ver" id="versionBadge">v0.1.0</span>
+    </a>
+    <nav class="sh-nav" id="siteNav" aria-label="页面导航">
+      <a href="#overview" class="active">总览</a>
+      <a href="#lineage">决策链路</a>
+      <a href="#competitors">竞对情报</a>
+      <a href="#sandbox">交互沙盘</a>
+      <a href="#model">模型来源</a>
+    </nav>
+    <div class="sh-right">
+      <span class="deadline-pill"><i></i>R3 截止 12-25 23:00</span>
+      <a class="back-link" href="/reports">报告入口 ↗</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ============================ HERO ============================ -->
+  <section class="hero" id="top">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <div class="hero-main">
+        <div class="eyebrow"><span class="eyebrow-line"></span>第 19 届尖烽时刻初赛 · Cesim Firm · 市场 114</div>
+        <h1>每一步决策，<br><em>都有迹可循。</em></h1>
+        <p class="hero-lead">把「我们是怎么一步步做出每个决策的」摊开：官方实结、冻结版本、校准模型、红队复核、对手预判与可操作的 R3 沙盘。真数实结，假设可查。</p>
+        <div class="hero-chips" id="heroChips"></div>
+        <div class="hero-stats" id="heroStats"></div>
+      </div>
+      <aside class="hero-card" aria-label="目标函数与决策罗盘">
+        <div class="hc-head"><span class="hc-kicker">DECISION COMPASS</span><span class="hc-tag">委托人拍板</span></div>
+        <p class="hc-goal">稳前 4 晋级<br>绝不财务崩溃<span>优先于争第 1</span></p>
+        <div class="hc-rule"></div>
+        <div class="hc-grid" id="heroCompass"></div>
+        <div class="hc-foot">初赛评分：模拟成绩 70% + 团队介绍 30%<br>模拟成绩 = 正式 R7 累计收益</div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============================ 01 总览 ============================ -->
+  <section class="section" id="overview">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-index">01</div>
+        <div class="sec-title">
+          <div class="sec-kicker">OVERVIEW · 决策指挥舱</div>
+          <h2>先看真值，再看分歧。</h2>
+          <p>所有 KPI 默认来自官方 Results 导出（A 类实结）。R3 尚未结算：团队列、个人列、红队意见与冻结送审版本分别标注，不把候选写成结果。</p>
+        </div>
+      </div>
+
+      <div class="status-grid" id="statusGrid"></div>
+
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="grid-2 grid-2-64">
+        <article class="card chart-card">
+          <div class="card-head">
+            <div>
+              <div class="card-kicker">多回合轨迹 · 官方导出</div>
+              <h3 id="trajectoryTitle">累计收益：稳在第 3，被重扩产队追赶</h3>
+            </div>
+            <div class="tabs" id="trajectoryTabs" role="tablist" aria-label="选择指标"></div>
+          </div>
+          <div class="chart-legend" id="trajectoryLegend"></div>
+          <div class="chart-box" id="trajectoryChart"></div>
+          <div class="card-foot" id="trajectoryFoot"></div>
+        </article>
+
+        <article class="card goals-card">
+          <div class="card-kicker">目标函数 · 硬底线 · 弹性区</div>
+          <h3>不拿终局去赌单回合</h3>
+          <div class="goal-list" id="goalList"></div>
+          <div class="mini-quote">
+            <span>“</span>
+            <p>可以不拿第 1，但必须稳住前 4；绝不允许财务崩溃。</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="round-cards" id="roundCards"></div>
+    </div>
+  </section>
+
+  <!-- ============================ 02 决策链路 ============================ -->
+  <section class="section section-alt" id="lineage">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-index">02</div>
+        <div class="sec-title">
+          <div class="sec-kicker">DECISION LINEAGE · A · 决策链路与版本库</div>
+          <h2>我们是怎么决定到这些决策的？</h2>
+          <p>从官方市场前景原文，到参数校准、候选对比、模型推演、红队复核、委托人拍板，再到平台读回与结算复盘——每一环都可上溯到原始文件与哈希。</p>
+        </div>
+        <div class="sec-meta">
+          <span class="chip truth">A 类实结</span>
+          <span class="chip frozen">冻结送审</span>
+          <span class="chip model">模型情景</span>
+          <span class="chip audit">红队复核</span>
+        </div>
+      </div>
+
+      <div class="lineage" id="lineageList"></div>
+
+      <div class="subhead">
+        <div>
+          <h3>版本库</h3>
+          <p>同一回合每次改动都必须升版、复核、重新确认；点击版本查看改了什么。</p>
+        </div>
+        <span class="subhead-note">R1 → R2 → R3 · 共 7 个节点</span>
+      </div>
+      <div class="version-rail" id="versionRail" role="tablist" aria-label="决策版本"></div>
+      <div class="card version-detail" id="versionDetail"></div>
+
+      <div class="subhead">
+        <div>
+          <h3>R3 · 全 43 行冻结值</h3>
+          <p>送审候选 v1.2；同时展示 v1.0 / v1.1 / v1.2 三版数值与逐行差异。</p>
+        </div>
+        <div class="table-tools">
+          <input id="rowsSearch" class="search-input" type="search" placeholder="搜索字段 / 关键词…" aria-label="搜索 43 行字段">
+          <div class="filter-chips" id="rowsFilters"></div>
+        </div>
+      </div>
+      <div class="card table-card">
+        <div class="table-wrap">
+          <table class="data-table rows-table" id="rowsTable">
+            <thead>
+              <tr>
+                <th>#</th><th>冻结字段</th><th>页签</th><th class="num">v1.0</th><th class="num">v1.1</th>
+                <th class="num">v1.2</th><th>变动</th><th>口径 / 依据</th>
+              </tr>
+            </thead>
+            <tbody id="rowsBody"></tbody>
+          </table>
+        </div>
+        <div class="table-foot" id="rowsFoot"></div>
+      </div>
+
+      <div class="grid-2 grid-2-54">
+        <article class="card chart-card">
+          <div class="card-head">
+            <div>
+              <div class="card-kicker">复盘 · R2 v1.0 模型 → 实结</div>
+              <h3>−117.10k€ 从哪来？</h3>
+            </div>
+            <span class="chip model">模型 vs 实结</span>
+          </div>
+          <div class="chart-box" id="r2BridgeChart"></div>
+          <div class="card-foot">来源：<code>分析/假设与复盘台账.md §2.2</code>；实结来自 <code>results-r02.xls</code>。</div>
+        </article>
+        <article class="card">
+          <div class="card-kicker">复盘结论写回模型</div>
+          <h3>为什么会差 117k？</h3>
+          <ul class="fact-list">
+            <li><b>量价、营销、折旧全部命中</b>：收入 13,667.72、营销 850、杂项 1,300、折旧 2,796.72 与模型一致。</li>
+            <li><b>主偏差：Revitalox 实测效率 2.0753</b>，远低于统一效率假设 → 工资 1,443.04 → 1,604.19（<b>+161.15k€</b>）。</li>
+            <li><b>税盾回补 +47.83k€</b>：税前下降使直接税 698.14 → 650.31。</li>
+            <li><b>写回 R3</b>：按产品分别校准效率（P 2.6340 / R 2.0753）；R 效率 = P × 26/33；需求份额按 R2 实际锚定。</li>
+            <li><b>页面派生不作预测</b>：R2 页面曾显示 1,685k€，比实结高 92.87k€。</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 03 竞对情报 ============================ -->
+  <section class="section" id="competitors">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-index">03</div>
+        <div class="sec-title">
+          <div class="sec-kicker">COMPETITOR INTELLIGENCE · B · 竞对监控与下期预测</div>
+          <h2>对手在做什么，下一步可能做什么。</h2>
+          <p>市场 114 全 10 队来自官方 R2 导出；跨市场 310 队来自平台 Results 只读查证。实结、模型情景、概率预测三种口径明确分开。</p>
+        </div>
+      </div>
+
+      <div class="card table-card">
+        <div class="card-head">
+          <div>
+            <div class="card-kicker">A 类实结 · R2 官方导出</div>
+            <h3>市场 114 · 十队横截面</h3>
+          </div>
+          <div class="table-tools">
+            <span class="highlight-key"><i class="key-us"></i>末刻奇兵</span>
+            <span class="highlight-key"><i class="key-gg"></i>头号对手 GoGoGo</span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table team-table" id="teamTable">
+            <thead>
+              <tr>
+                <th class="num">#</th><th>队伍</th><th class="num">累计收益</th><th class="num">本回合净利</th>
+                <th class="num">营业收入</th><th class="num">现金</th><th class="num">长贷 / 利率</th>
+                <th class="num">权益比</th><th class="num">CapEx</th><th class="num">下年厂房 / 新增</th>
+                <th>P / R 价</th><th class="num">产能利用率</th>
+              </tr>
+            </thead>
+            <tbody id="teamBody"></tbody>
+          </table>
+        </div>
+        <div class="table-foot">单位：k€（除价格 €、厂房/产能千单位、利率 %、权益比 %）。下年厂房 = R2 期末厂房壳；新增 = 下年厂房 − 当前厂房壳（仍须配机器才能形成产能）；当前产能 = min(厂房, 机器能力)。名次按官方导出“累计收益”字段降序计算，非平台官方名次。</div>
+      </div>
+
+      <div class="grid-2">
+        <article class="card chart-card">
+          <div class="card-kicker">R2 实结 · 规模与盈利</div>
+          <h3>收入 × 本回合净利</h3>
+          <p class="card-sub">气泡大小 = CapEx；悬停看完整数据。</p>
+          <div class="chart-box" id="scatterChart"></div>
+          <div class="card-foot">来源：<code>results-r02.xls</code>。可看出现金、杠杆与盈利的分化。</div>
+        </article>
+        <article class="card chart-card">
+          <div class="card-kicker">R3 期初承接 · 真实导出推算</div>
+          <h3>厂房壳很大，机器基数很小</h3>
+          <p class="card-sub">浅色 = 厂房壳（×0.95 + 新增）；深色 = 旧机器基数（×0.75）；两行并列、不叠加。</p>
+          <div class="chart-box" id="capacityChart"></div>
+          <div class="card-foot">R3 可用产能 = min(厂房壳, 旧机器 + 本轮新机器)。三队 180k 是厂房壳，不是产量。</div>
+        </article>
+      </div>
+
+      <div class="callout-grid" id="bigThreeCards"></div>
+
+      <div class="card table-card">
+        <div class="card-head">
+          <div>
+            <div class="card-kicker"><span class="chip pred">预测 · 概率区间</span> 非实结</div>
+            <h3>下一步（R3）决策预测</h3>
+          </div>
+          <span class="card-note">来源：<code>分析/竞对与行情跟踪.md §6.1–6.2</code></span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table forecast-table">
+            <thead>
+              <tr><th>队伍</th><th>原型</th><th>拟扩产 / 机器</th><th>价格带</th><th>市场与投放</th><th>风险判断</th></tr>
+            </thead>
+            <tbody id="forecastBody"></tbody>
+          </table>
+        </div>
+        <div class="table-foot">预测只给区间与概率，不做单点押注；结算后必须记录命中/偏离，不得事后改口。权重校准：<code>w ← w×(1+0.1×(hit−0.5))</code>。</div>
+      </div>
+
+      <div class="card routes-card">
+        <div class="card-head">
+          <div>
+            <div class="card-kicker"><span class="chip model">模型情景</span> R4–R7 三路线</div>
+            <h3>R4 是唯一可重仓年份；R6 起停建</h3>
+          </div>
+          <div class="tabs" id="routeTabs" role="tablist" aria-label="选择路线情景"></div>
+        </div>
+        <div class="routes-grid">
+          <div class="routes-chart chart-box" id="routesChart"></div>
+          <div class="table-wrap routes-table-wrap">
+            <table class="data-table" id="routesTable">
+              <thead><tr><th>路线</th><th class="num">R3</th><th class="num">R4</th><th class="num">R5</th><th class="num">R6</th><th class="num">R7</th><th class="num">R4–R7</th><th class="num">R1–R7</th><th class="num">最大短贷</th></tr></thead>
+              <tbody id="routesBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card-foot" id="routesFoot"></div>
+      </div>
+
+      <div class="card benchmark-card">
+        <div class="card-head">
+          <div>
+            <div class="card-kicker"><span class="chip truth">A 类 · 跨市场只读实见</span> 310 队基准</div>
+            <h3>放到 31 个市场里看我们</h3>
+          </div>
+          <span class="card-note">采集：2026-12-24 23:48–23:50 · 平台 Results 只读</span>
+        </div>
+        <div class="benchmark-stats" id="benchmarkStats"></div>
+        <div class="grid-2 grid-2-54">
+          <div class="chart-box" id="priceHistChart"></div>
+          <div class="table-wrap">
+            <table class="data-table" id="benchmarkTable">
+              <thead><tr><th>市场</th><th class="num">中位累计</th><th class="num">中位净利</th><th class="num">中位 P 价</th><th>备注</th></tr></thead>
+              <tbody id="benchmarkBody"></tbody>
+            </table>
+            <div class="table-foot">跨市场 310 队为平台公开 Results 只读汇总；仅用聚合统计，不展示其他市场队名。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card table-card">
+        <div class="card-head">
+          <div>
+            <div class="card-kicker">更新规则</div>
+            <h3>R3 结算后，哪些判断必须改</h3>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table monitor-table">
+            <thead><tr><th>待验证项</th><th>当前事实</th><th>缺口 / 风险</th><th>更新规则</th></tr></thead>
+            <tbody id="monitorBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 04 交互沙盘 ============================ -->
+  <section class="section section-alt" id="sandbox">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-index">04</div>
+        <div class="sec-title">
+          <div class="sec-kicker">INTERACTIVE DECISION LAB · C · 多变量联动沙盘</div>
+          <h2>改一个变量，看整条决策链怎么动。</h2>
+          <p>复用军师 R3 校准模型（逐式移植，已与 Python 六情景 0 误差对账）。拖动价格、投放、产能或融资，实时看净利、ROE、现金、短贷与风险灯；所有结果仍是情景测算，不是平台预测。</p>
+        </div>
+        <div class="sec-meta">
+          <span class="chip model">校准近似模型</span>
+          <span class="chip truth">基线已对账</span>
+        </div>
+      </div>
+
+      <div class="preset-bar" id="presetBar"></div>
+
+      <div class="sandbox-grid">
+        <aside class="card controls-card" aria-label="沙盘参数控制">
+          <div class="controls-head">
+            <div>
+              <div class="card-kicker">CONTROLS</div>
+              <h3>决策变量</h3>
+            </div>
+            <button type="button" class="btn-ghost" id="resetSandbox">重置为 v1.2</button>
+          </div>
+          <div class="scenario-select">
+            <label for="scenarioSelect">外部场景 / 对手策略</label>
+            <select id="scenarioSelect"></select>
+            <p class="ctrl-note" id="scenarioNote"></p>
+          </div>
+          <div id="controlsBody"></div>
+          <div class="controls-foot">
+            <label class="toggle-row">
+              <input type="checkbox" id="bidWon">
+              <span class="toggle-ui"></span>
+              <span class="toggle-text"><b>非洲 35k 大客户中标</b><small>R3 收 10% 预付款；R4 交付 90% 不计入 R3</small></span>
+            </label>
+            <label class="toggle-row">
+              <input type="checkbox" id="showBaseline" checked>
+              <span class="toggle-ui"></span>
+              <span class="toggle-text"><b>对比基线标记</b><small>曲线与情景图中的 v1.2 基准位置</small></span>
+            </label>
+          </div>
+        </aside>
+
+        <div class="sandbox-output">
+          <div class="risk-banner" id="riskBanner"></div>
+          <div class="kpi-grid kpi-grid-4" id="sandboxKpis"></div>
+
+          <div class="grid-2">
+            <article class="card chart-card">
+              <div class="card-head">
+                <div><div class="card-kicker">利润表结构</div><h3>收入 → 净利</h3></div>
+                <span class="card-note" id="profitMarginNote"></span>
+              </div>
+              <div class="structure" id="profitStructure"></div>
+            </article>
+            <article class="card chart-card">
+              <div class="card-head">
+                <div><div class="card-kicker">现金流</div><h3>现金桥</h3></div>
+                <span class="card-note" id="cashNote"></span>
+              </div>
+              <div class="cash-bridge" id="cashBridge"></div>
+            </article>
+          </div>
+
+          <div class="grid-3">
+            <article class="card chart-card">
+              <div class="card-kicker">联动曲线 1</div>
+              <h3>P 芬兰价格 → 净利</h3>
+              <div class="chart-box" id="priceCurve"></div>
+              <div class="card-foot" id="priceCurveFoot"></div>
+            </article>
+            <article class="card chart-card">
+              <div class="card-kicker">联动曲线 2</div>
+              <h3>R 美国广告 → 净利</h3>
+              <div class="chart-box" id="adCurve"></div>
+              <div class="card-foot" id="adCurveFoot"></div>
+            </article>
+            <article class="card chart-card">
+              <div class="card-kicker">情景对比</div>
+              <h3>六情景净利</h3>
+              <div class="scenario-bars" id="scenarioBars"></div>
+            </article>
+          </div>
+
+          <div class="card sandbox-detail">
+            <div class="card-head">
+              <div><div class="card-kicker">明细</div><h3>销量、份额与成本拆分</h3></div>
+              <span class="card-note">单位：千单位 / k€</span>
+            </div>
+            <div class="detail-grid" id="sandboxDetail"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 05 模型与来源 ============================ -->
+  <section class="section" id="model">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-index">05</div>
+        <div class="sec-title">
+          <div class="sec-kicker">MODEL & SOURCES · 方法论与出处</div>
+          <h2>没有一个数，是不能解释的。</h2>
+          <p>公式、弹性、利率曲线、校准依据、已知黑盒与局限全部摊开。这里没有「拍脑袋」——只有已实测的事实、显式假设，以及明确标注的误差边界。</p>
+        </div>
+      </div>
+
+      <div class="formula-grid" id="formulaGrid"></div>
+
+      <div class="card table-card">
+        <div class="card-head">
+          <div><div class="card-kicker">参数</div><h3>R3 参数与校准依据</h3></div>
+          <span class="card-note">官方参数 + 显式假设</span>
+        </div>
+        <div class="table-wrap"><table class="data-table" id="paramsTable"></table></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card table-card">
+          <div class="card-head"><div><div class="card-kicker">情景假设</div><h3>六情景定义</h3></div></div>
+          <div class="table-wrap"><table class="data-table" id="scenarioDefsTable"></table></div>
+        </div>
+        <div class="card table-card">
+          <div class="card-head"><div><div class="card-kicker">压力测试</div><h3>利率再上浮 · 六情景净利</h3></div></div>
+          <div class="table-wrap"><table class="data-table" id="ratePenaltyTable"></table></div>
+          <div class="table-foot">在 clean+1.0pp 之上再叠加 +0.5/+1.0/+1.5pp；六情景全表见原始输出。</div>
+        </div>
+      </div>
+
+      <div class="card table-card">
+        <div class="card-head">
+          <div><div class="card-kicker">无 A 类锚点敏感性</div><h3>美国参考份额 ref_share：5% → 15%</h3></div>
+          <span class="card-note">v1.2 决策不变</span>
+        </div>
+        <div class="table-wrap"><table class="data-table" id="refShareTable"></table></div>
+        <div class="table-foot">美国需求 700/707 与 ref_share 10% 是显式假设，不是实测；5% 时基准净利 2,954.73k、仍零短贷，是全页最重要的不确定性来源之一。</div>
+      </div>
+
+      <div class="subhead">
+        <div><h3>已知黑盒与局限</h3><p>不把这些写清楚，就等于装作模型不会错。</p></div>
+      </div>
+      <div class="limits-grid" id="limitsGrid"></div>
+
+      <div class="card table-card">
+        <div class="card-head">
+          <div><div class="card-kicker">数据出处登记</div><h3>每一份来源、哈希与更新时间</h3></div>
+          <span class="card-note">相对路径（项目根 cesim_jianfeng_shidai/）</span>
+        </div>
+        <div class="table-wrap"><table class="data-table sources-table" id="sourcesTable"></table></div>
+        <div class="table-foot">路径不含本地绝对目录、账号、联系方式或任何凭据。SHA-256 每次构建时重新计算。</div>
+      </div>
+
+      <div class="card glossary-card" id="glossaryCard"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-main">
+      <div class="foot-brand">
+        <img src="/decision_board/assets/logo.svg" alt="" width="26" height="26">
+        <div><b>决策透明化看板</b><span>RIVEN · MBA 学习区 · 尖烽时刻·末刻奇兵</span></div>
+      </div>
+      <div class="foot-links">
+        <a href="#overview">总览</a><a href="#lineage">决策链路</a><a href="#competitors">竞对情报</a>
+        <a href="#sandbox">交互沙盘</a><a href="#model">模型来源</a><a href="/">MBA 学习区 ↗</a>
+      </div>
+    </div>
+    <p class="foot-disclaimer">数据快照：<span id="footCutoff"></span> ｜ 页面构建：<span id="footBuilt"></span> ｜ 版本 <span id="footVersion"></span>。所有预测、模型情景与概率区间均为情景测算，不是平台预测、名次承诺或收益承诺；一切以官方 Results 与冻结决策表为准。</p>
+  </div>
+</footer>
+
+<div class="chart-tip" id="chartTip" role="tooltip"></div>
+<div class="to-top" id="toTop" aria-hidden="true">
+  <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到顶部">↑</button>
+</div>
+
+<script>
+window.SITE_DATA = /*__DATA__*/;
+</script>
+<script>
+/*__MODEL__*/
+</script>
+<script>
+/*__CHARTS__*/
+</script>
+<script>
+/*__APP__*/
+</script>
+</body>
+</html>
