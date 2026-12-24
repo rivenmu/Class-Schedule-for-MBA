@@ -26,6 +26,14 @@
 - reduced-motion：封面标题、02、05、06、13 均直接落到最终可见状态；13 页视频 `display:none`、`paused=true`、不出现 `has-video`。
 - 本地加载期间无 JS error / unhandledrejection（测试中误把封面按钮写成旧 id 属脚本自身错误，已按 `singBtn` 重测通过）。
 
+## 上线核验（2026-12-25）
+
+- 提交 `e104529` 已推送 `origin` 与 `server`；`10.0.0.2:/opt/mba-deploy` 执行 `bash deploy.sh`，`mba-schedule-web` 重建启动，`mba-schedule-api` Running，`http://127.0.0.1:7899/api/health` 返回 `{"ok":true}`。
+- 线上 `https://mba.rivenmu.cn:20001/dialectics_v5` 与 `/dialectics_v5/` 均 HTTP 200、5,690,241 bytes，sha256 `e17dbfd044112c0f90b6f60933e4dd968a7006fd8fc84df811352637add93824`，与本地 `dialectics_v5/index.html` 一致。
+- 线上旧版 `https://mba.rivenmu.cn:20001/dialectics` HTTP 200、231,338 bytes，sha256 `4f55b9d58711cf79b452a163a24ee07b10caec567774c9d340706f16d1bfbb65`，与发布前一致。
+- 生产浏览器实测：标题为「当 AI 接管答案，我们还需要哲学吗？ · 自然辩证法」，14 页全部加载，字体 `loaded`，无 JS error；封面点奇点进入 02；总览直接跳 06 后揭晓热力图与控制按钮正常。
+- 自动化：`tests` Playwright 151/151 通过（先补齐本机缺失的 chromium_headless_shell-1234）；`api` 单测 13/13；`sync_site_shell --check`、`check_tokens.py`、`embed_fonts.py --check`、`sync_countdown_data.mjs --check`、`node --check dialectics_v5/app_extra.js` 全部通过。
+
 ## 已知边界
 
 - Blender 静帧/体积 hero 只覆盖 01 封面与 13 莫比乌斯环；10 的棱镜是页面内 SVG 矢量光路，不是 Blender 玻璃材质渲染。其余页面为 CSS/canvas 动画。
