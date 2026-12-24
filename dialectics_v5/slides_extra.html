@@ -1,0 +1,458 @@
+
+    <!-- ================= 02 · 三个怪象（浅） ================= -->
+    <section class="slide s02 tone-light" aria-label="为什么 AI 越强，我们越需要自然辩证法？" aria-hidden="true">
+      <header class="s02-head">
+        <h2 class="s02-title display">为什么 AI 越强，<br>我们越需要自然辩证法？</h2>
+        <p class="s02-lede">三个真实发生的新闻与职场怪象</p>
+      </header>
+      <div class="s02-list" id="s02List" role="group" aria-label="三个怪象">
+        <button class="s02-row is-on" type="button" data-idx="0" aria-pressed="true">
+          <span class="s02-n">01</span><span class="s02-tag">工具与效率</span>
+          <span class="s02-h">越省时越忙碌</span>
+          <span class="s02-p">多家互联网公司引入 AI 编程与办公助手后，员工<b>产出翻倍</b>，但调研显示<b>平均工时并未减少</b>，考核指标反而水涨船高。</span>
+        </button>
+        <button class="s02-row" type="button" data-idx="1" aria-pressed="false">
+          <span class="s02-n">02</span><span class="s02-tag">真假与边界</span>
+          <span class="s02-h">越精准越模糊</span>
+          <span class="s02-p">美国资深律师用 ChatGPT 撰写诉状，AI 自信地编造出 <b>6 个根本不存在的法院判例</b>，连专业人士都没一眼识破，最终被法官重罚。</span>
+        </button>
+        <button class="s02-row" type="button" data-idx="2" aria-pressed="false">
+          <span class="s02-n">03</span><span class="s02-tag">焦虑与主体</span>
+          <span class="s02-h">越聪明越焦虑</span>
+          <span class="s02-p"><b>好莱坞编剧大罢工</b>抗议 AI 替代创作，国内多家公司缩减初级设计与文案岗位——工具越来越强，<b>人的位置却越来越模糊</b>。</span>
+        </button>
+      </div>
+      <div class="s02-dial" aria-hidden="true">
+        <i class="s02-ring r1"></i><i class="s02-ring r2"></i><i class="s02-ring r3"></i>
+        <i class="s02-orbit o1"></i><i class="s02-orbit o2"></i><i class="s02-orbit o3"></i>
+        <div class="s02-core"><small>破题坐标</small><b>自然辩证法</b><em id="s02DialTag">工具与效率</em></div>
+      </div>
+      <p class="s02-foot">不是三条孤立的新闻：它们分别指向<b>技术的本质</b>、<b>认知的边界</b>，以及<b>人在技术面前的选择</b>。</p>
+    </section>
+
+    <!-- ================= 03 · 图灵盲测（深） ================= -->
+    <section class="slide s03 tone-dark" aria-label="图灵盲测：AI 写得越来越像人，人的独特性还剩什么？" aria-hidden="true">
+      <h2 class="s03-title display">AI 写得越来越像人，<br>人的独特性还剩什么？</h2>
+      <div class="s03-rounds" role="tablist" aria-label="盲测主题">
+        <button class="s03-round is-on" type="button" data-round="0" role="tab" aria-selected="true">情书</button>
+        <button class="s03-round" type="button" data-round="1" role="tab" aria-selected="false">离职告别信</button>
+      </div>
+      <p class="s03-brief">图灵盲测 · 读完 A、B 两段，投给更像真人的那一段</p>
+      <div class="s03-samples" id="s03Samples">
+        <article class="s03-sample" data-k="A" data-ai="1">
+          <div class="s03-sk"><b>A</b><span>第一段</span></div>
+          <span class="s03-stamp">AI</span>
+          <p class="s03-text">那天黄昏你低头整理衣领，风把路灯吹得微微发晃。后来我走过很多相似的街口，总觉得那一刻的光线还留在旧外套的口袋里，怎么也抖不干净。</p>
+        </article>
+        <article class="s03-sample" data-k="B" data-ai="0">
+          <div class="s03-sk"><b>B</b><span>第二段</span></div>
+          <span class="s03-stamp">人类</span>
+          <p class="s03-text">一个白日带走了一点青春，日子虽不能毁坏我印象里你所给我的光明，却慢慢的使我不同了。一个女子在诗人的诗中，永远不会老去，但诗人他自己却老去了。</p>
+        </article>
+      </div>
+      <div class="s03-ctrl">
+        <button class="s03-timer" id="s03Timer" type="button" aria-label="启动 10 秒倒计时" style="--p:1"><span class="num">10</span><small>开始</small></button>
+        <div class="s03-votes" aria-label="投票">
+          <div class="s03-vrow"><span class="s03-lab">A</span><span class="s03-track"><i class="s03-fill"></i></span><em class="s03-cnt">0</em><button class="s03-vbtn" type="button" data-k="A" aria-label="给 A 加一票">+1</button></div>
+          <div class="s03-vrow"><span class="s03-lab">B</span><span class="s03-track"><i class="s03-fill"></i></span><em class="s03-cnt">0</em><button class="s03-vbtn" type="button" data-k="B" aria-label="给 B 加一票">+1</button></div>
+        </div>
+        <div class="s03-act">
+          <button class="s03-reveal" id="s03Reveal" type="button">激光揭晓真相</button>
+          <button class="s03-reset" id="s03Reset" type="button">重置本轮</button>
+        </div>
+      </div>
+      <p class="s03-take" id="s03Take"><b>思考提示</b><span>注意分辨：哪段是工整的氛围描写，哪段带着不可逆的时间流逝与真实牵挂？</span></p>
+    </section>
+
+    <!-- ================= 04 · 集体大脑（浅） ================= -->
+    <section class="slide s04 tone-light" aria-label="一般智力：马克思 1858 年就说过的集体大脑" aria-hidden="true">
+      <canvas class="s04-flow" id="s04Flow" aria-hidden="true"></canvas>
+      <h2 class="s04-title display">AI 为什么这么像人？</h2>
+      <p class="s04-sub">马克思 1858 年就说过的“集体大脑”</p>
+      <div class="s04-col s04-left">
+        <div class="s04-k">马克思《机器论片断》</div>
+        <div class="s04-year">1858</div>
+        <h3>“一般智力”<br>全人类的集体大脑</h3>
+        <p>以前蒸汽机替代的是人的体力；未来全人类几千年攒下的<b>知识、语言和经验</b>，会被直接打包进机器里，变成谁都能调用的“集体大脑”，直接创造财富。</p>
+        <p class="s04-small">马克思早在 1858 年就看透了自动机器背后凝固的集体智慧——今天，这个预言在算力芯片里变成了现实。</p>
+      </div>
+      <button class="s04-fire" id="s04Fire" type="button" aria-pressed="false">激活一般智力</button>
+      <div class="s04-mult" id="s04Mult">1×<small>生产力跃迁</small></div>
+      <div class="s04-col s04-right">
+        <div class="s04-k">大模型的商业现实</div>
+        <div class="s04-year">2026</div>
+        <h3><span class="s04-big">3</span> 人 AI 团队 <small>=</small> 过去 <span class="s04-big">30</span> 人部门</h3>
+        <p>大模型把全人类公开写过的书、诗、论文和对话全“吃”进了芯片，调用集体大脑让生产力跃迁 <b>10 倍</b>。</p>
+        <p class="s04-small">全人类共同创造的知识结晶，一旦被少数大平台私有化，反而会变成新的收费门槛。</p>
+        <p class="s04-note"><b>商业与分配隐忧</b>财富越来越不靠直接工时决定，公共智慧的红利分配面临重塑。</p>
+      </div>
+      <p class="s04-foot">AI 不是凭空降临的“外星物种”，它是全人类几千年集体智慧的芯片化压缩包。</p>
+    </section>
+
+    <!-- ================= 05 · 两条规律（深） ================= -->
+    <section class="slide s05 tone-dark" aria-label="自然辩证法的两条规律在大模型中的展现" aria-hidden="true">
+      <h2 class="s05-title display">自然辩证法的两条规律在大模型中的展现</h2>
+      <div class="s05-tabs" role="tablist" aria-label="规律">
+        <button class="s05-tab is-on" type="button" data-tab="1" role="tab" aria-selected="true">量变产生质变 <span>· 大模型演进史</span></button>
+        <button class="s05-tab" type="button" data-tab="2" role="tab" aria-selected="false">对立统一 <span>· Temperature</span></button>
+      </div>
+
+      <div class="s05-panel is-on" data-panel="1">
+        <div class="s05-copy">
+          <p class="s05-k">量变产生质变</p>
+          <h3>参数、数据和算力的持续堆积，跨越关键节点后彻底改写了 AI 的能力形态。</h3>
+        </div>
+        <div class="s05-stages">
+          <button class="s05-stage is-on" type="button" data-stage="0">
+            <span class="yr">2017</span><span class="nm">Transformer 架构</span><span class="tg">量变起点</span>
+            <span class="ds">自注意力机制诞生，确立大模型底层范式与并行算力基础。</span>
+          </button>
+          <button class="s05-stage" type="button" data-stage="1">
+            <span class="yr">2022</span><span class="nm">GPT-3.5 系列</span><span class="tg">临界质变</span>
+            <span class="ds">RLHF 强化学习突破对话与指令理解，引爆通用 AI 破圈浪潮。</span>
+          </button>
+          <button class="s05-stage" type="button" data-stage="2">
+            <span class="yr">2025</span><span class="nm">DeepSeek-R1</span><span class="tg">算力平权</span>
+            <span class="ds">纯强化学习激活顶尖推理链，开源击穿前沿推理算力成本。</span>
+          </button>
+          <button class="s05-stage" type="button" data-stage="3">
+            <span class="yr">2026</span><span class="nm">AI Agent 爆发</span><span class="tg">自主行动</span>
+            <span class="ds">从被动对话转向自主规划，具备代码工程、工具调用与长链路执行能力。</span>
+          </button>
+        </div>
+        <div class="s05-chart" aria-hidden="true">
+          <svg viewBox="0 0 1300 138" preserveAspectRatio="none">
+            <defs><linearGradient id="s05g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38e8ff" stop-opacity=".25"/><stop offset=".55" stop-color="#8bdff5"/><stop offset="1" stop-color="#e5c890"/></linearGradient></defs>
+            <line x1="0" y1="118" x2="1300" y2="118"/><line x1="0" y1="80" x2="1300" y2="80"/><line x1="0" y1="42" x2="1300" y2="42"/>
+            <path class="s05-ghost" d="M0,117 C180,116 390,114 640,110 C820,104 905,93 975,64 C1045,37 1110,26 1180,18 C1220,15 1260,13 1300,12"/>
+            <path class="s05-curve" id="s05Curve" d="M0,117 C180,116 390,114 640,110 C820,104 905,93 975,64 C1045,37 1110,26 1180,18 C1220,15 1260,13 1300,12"/>
+            <circle class="s05-dot" id="s05Dot" cx="0" cy="117" r="5"/>
+          </svg>
+        </div>
+        <div class="s05-ctl">
+          <span class="lbl">累计参数 · 数据 · 算力</span>
+          <input class="s05-range" id="s05Range" type="range" min="0" max="100" value="12" aria-label="参数规模">
+          <span class="s05-val" id="s05Val">12%</span>
+        </div>
+      </div>
+
+      <div class="s05-panel" data-panel="2">
+        <div class="s05-copy">
+          <p class="s05-k">对立统一 · Temperature</p>
+          <h3>T = 0.0 只选最大概率词，严谨但死板；T = 1.5 概率铺平触发“AI 幻觉”——胡说八道与人类创意底层同源。</h3>
+        </div>
+        <div class="s05-tempmain">
+          <div>
+            <div class="s05-bars" id="s05Bars" aria-hidden="true"></div>
+            <p class="s05-bars-cap">下一词的概率分布</p>
+          </div>
+          <div class="s05-refs" id="s05Trefs">
+            <div class="s05-tref" data-z="0"><b>0.0 · 秩序极<span>绝对确定</span></b><p>只挑最高概率词，零出错但像冷血审计报告，毫无灵气。</p></div>
+            <div class="s05-tref is-on" data-z="1"><b>0.7 · 张力区<span>辩证平衡</span></b><p>确定性与随机性动态共振，兼顾事实准确与表达鲜活。</p></div>
+            <div class="s05-tref" data-z="2"><b>1.5 · 幻觉极<span>高随机发散</span></b><p>概率分布铺平，创意爆发与“一本正经胡说八道”同一开关。</p></div>
+          </div>
+          <div class="s05-preview">
+            <p class="tagline">MBA 季度复盘实时生成</p>
+            <p><span id="s05Typed">本季度核心指标稳中有进，业务基本跑通；下季度重点抓质量与节奏。</span><i class="caret" aria-hidden="true"></i></p>
+          </div>
+        </div>
+        <div class="s05-ctl">
+          <span class="lbl">Temperature 温度</span>
+          <input class="s05-trange" id="s05Temp" type="range" min="0" max="1.5" step="0.01" value="0.7" aria-label="Temperature 温度">
+          <span class="s05-tval" id="s05TVal">0.70</span>
+        </div>
+      </div>
+
+      <p class="s05-concl" id="s05Concl"><b>规律结论</b>量变积累触发阶段性跃迁，确定性与随机性的拉扯孕育出创造力。</p>
+    </section>
+
+    <!-- ================= 06 · 黑箱找茬（深） ================= -->
+    <section class="slide s06 tone-dark" aria-label="相关性不等于因果理解：黑箱找茬" aria-hidden="true">
+      <h2 class="s06-title display">相关性不等于因果理解：<br>为什么“过程”比“猜对答案”更重要？</h2>
+      <div class="s06-left">
+        <p class="s06-k">自然辩证法认识论 · 过程优先</p>
+        <p class="s06-text">真正的科学认识必须揭示<b>因果机制与推导过程</b>（知其然，更要知其所以然）。<b>AlphaFold</b> 获诺奖、<b>风控模型</b>毫秒拦坏账，可一旦出错，黑箱答不出“为什么”。</p>
+        <div class="s06-acc"><small>分类模型准确率</small><b>98.7<em>%</em></b></div>
+      </div>
+      <div class="s06-ctrl">
+        <button class="s06-guess" id="s06Guess" type="button"><span class="num">15s</span>猜规律</button>
+        <button class="s06-heat" id="s06Heat" type="button" aria-pressed="false">揭晓识别热力图</button>
+        <span class="s06-hint">悬停样本：透视黑箱浮点权重</span>
+      </div>
+      <div class="s06-grid" id="s06Grid" aria-label="四张黑箱分类样本">
+        <article class="s06-card sn" data-name="sn1">
+          <div class="s06-scene"></div><div class="s06-heatlayer"></div>
+          <svg class="s06-animal" viewBox="0 0 100 100" aria-hidden="true"><path d="M18 74c2-18 13-30 29-30 4-10 6-17 6-17l10 11 12-9-2 17c9 6 14 16 14 28"/><path d="M46 62l-4 9M66 62l4 9"/><circle cx="55" cy="52" r="1.5"/><circle cx="69" cy="50" r="1.5"/></svg>
+          <span class="s06-label">狼 · 99.1%</span><span class="s06-note">高权重：背景白雪</span>
+        </article>
+        <article class="s06-card sn" data-name="sn2">
+          <div class="s06-scene"></div><div class="s06-heatlayer"></div>
+          <svg class="s06-animal" viewBox="0 0 100 100" aria-hidden="true"><path d="M18 74c2-18 13-30 29-30 4-10 6-17 6-17l10 11 12-9-2 17c9 6 14 16 14 28"/><path d="M46 62l-4 9M66 62l4 9"/><circle cx="55" cy="52" r="1.5"/><circle cx="69" cy="50" r="1.5"/></svg>
+          <span class="s06-label">狼 · 98.4%</span><span class="s06-note">高权重：背景白雪</span>
+        </article>
+        <article class="s06-card sn" data-name="sn3">
+          <div class="s06-scene"></div><div class="s06-heatlayer"></div>
+          <svg class="s06-animal" viewBox="0 0 100 100" aria-hidden="true"><path d="M18 74c2-18 13-30 29-30 4-10 6-17 6-17l10 11 12-9-2 17c9 6 14 16 14 28"/><path d="M46 62l-4 9M66 62l4 9"/><circle cx="55" cy="52" r="1.5"/><circle cx="69" cy="50" r="1.5"/></svg>
+          <span class="s06-label">狼 · 98.9%</span><span class="s06-note">高权重：背景白雪</span>
+        </article>
+        <article class="s06-card gr" data-name="gr">
+          <div class="s06-scene"></div><div class="s06-heatlayer"></div>
+          <svg class="s06-animal" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 76c0-20 13-32 30-32 3-9 5-16 5-16l9 10 11-9-1 17c9 6 14 16 14 28"/><path d="M46 62l-4 9M66 62l4 9"/><circle cx="55" cy="52" r="1.5"/><circle cx="69" cy="50" r="1.5"/></svg>
+          <span class="s06-label">哈士奇 · 97.4%</span><span class="s06-note">背景草地</span>
+        </article>
+      </div>
+      <div class="s06-loupe" id="s06Loupe" aria-hidden="true"><div class="s06-loupe-grid" id="s06LoupeGrid"></div></div>
+      <p class="s06-take" id="s06Take"><b>思考提示</b><span>仔细看画面：除了动物本身，还有什么最显眼的规律？悬停样本可透视黑箱浮点权重。</span></p>
+    </section>
+
+    <!-- ================= 07 · 科学与哲学（浅） ================= -->
+    <section class="slide s07 tone-light" aria-label="科学与哲学的关系" aria-hidden="true">
+      <canvas class="s07-canvas" id="s07Canvas" aria-hidden="true"></canvas>
+      <div class="s07-scrim" aria-hidden="true"></div>
+      <h2 class="s07-title display">科学与哲学的关系：<br>真正的大突破，往往始于“敢质疑常识”</h2>
+      <div class="s07-copy">
+        <p class="s07-k" id="s07K">在旧规则里精算 · 牛顿时代 / 柯达与诺基亚</p>
+        <h3 id="s07H">把既定规则做到 99 分</h3>
+        <p id="s07P">柯达把胶卷画质做到极致，诺基亚把按键手机做得摔不坏——这是优秀的<b>工程与科学执行</b>。</p>
+      </div>
+      <div class="s07-modes" role="tablist" aria-label="三种认识方式">
+        <button class="s07-mode is-on" type="button" data-mode="newton" role="tab" aria-selected="true"><span>01</span><b>在旧规则里精算</b></button>
+        <button class="s07-mode" type="button" data-mode="rel" role="tab" aria-selected="false"><span>02</span><b>质疑前提改写规则</b></button>
+        <button class="s07-mode" type="button" data-mode="ai" role="tab" aria-selected="false"><span>03</span><b>高维拟合历史数据</b></button>
+      </div>
+      <p class="s07-foot">AI 擅长把旧赛道跑通，而哲学思维让我们敢停下来问一句：这条赛道本身还成立吗？</p>
+    </section>
+
+    <!-- ================= 08 · 道德驾驶舱（深） ================= -->
+    <section class="slide s08 tone-dark" aria-label="MBA 道德驾驶舱" aria-hidden="true">
+      <h2 class="s08-title display">AI 让效率翻倍了，<br>为什么职场反而更累、更卷？</h2>
+      <div class="s08-metrics">
+        <div class="s08-metric" data-k="profit">
+          <div class="s08-mtop"><span>短期利润</span><em>Profit</em></div>
+          <div class="s08-mtrack"><i class="s08-mfill"></i></div>
+          <b class="s08-mval">50</b>
+        </div>
+        <div class="s08-metric" data-k="trust">
+          <div class="s08-mtop"><span>组织信任</span><em>Trust</em></div>
+          <div class="s08-mtrack"><i class="s08-mfill"></i></div>
+          <b class="s08-mval">50</b>
+        </div>
+        <div class="s08-metric" data-k="freedom">
+          <div class="s08-mtop"><span>人的自由度</span><em>Freedom</em></div>
+          <div class="s08-mtrack"><i class="s08-mfill"></i></div>
+          <b class="s08-mval">50</b>
+        </div>
+      </div>
+      <div class="s08-stage" id="s08Stage">
+        <div class="s08-level">
+          <p class="s08-k" id="s08Kicker">第 1 关 · 效率与异化</p>
+          <p class="s08-prompt" id="s08Prompt">AI 帮团队省下 3 小时，后台同时推送“敲键频率与屏幕凝视监控”，年度人效可再涨 12%。</p>
+          <div class="s08-opts">
+            <button class="s08-opt" type="button" data-opt="A"><span class="tag">A</span><span id="s08OptAText">上线监控，追效率</span></button>
+            <button class="s08-opt" type="button" data-opt="B"><span class="tag">B</span><span id="s08OptBText">拒绝监控，留出思考空白</span></button>
+          </div>
+          <div class="s08-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+        </div>
+        <div class="s08-result">
+          <div class="s08-radar"><svg id="s08Radar" viewBox="0 0 520 520" aria-hidden="true"></svg></div>
+          <div class="s08-diag">
+            <p class="k">三维诊断</p>
+            <h3 id="s08DiagH">务实博弈派</h3>
+            <p id="s08DiagP">仍在动态走钢丝：每一次效率提升，都要重新校准信任与自由。</p>
+            <button class="s08-again" id="s08Again" type="button">重新投票</button>
+          </div>
+        </div>
+      </div>
+      <p class="s08-take" id="s08Take"><b>哲学思辨</b>当效率成为唯一指标，工具究竟是在解放人，还是在重新奴役人？</p>
+    </section>
+
+    <!-- ================= 09 · 独立思考（深） ================= -->
+    <section class="slide s09 tone-dark" aria-label="哲学视角下的独立思考" aria-hidden="true">
+      <h2 class="s09-title display">哲学视角下的独立思考：<br>我们在用 AI，还是在被 AI 驯化？</h2>
+      <div class="s09-list">
+        <button class="s09-item" type="button" data-i="0" role="switch" aria-checked="false">
+          <span class="s09-n">1</span><span class="s09-tx"><b class="s09-h">思维外包</b><span class="s09-p">写方案前先让 AI 出提纲，已经懒得再从零搭逻辑框架。</span></span><span class="s09-pen">−20%</span><span class="s09-sw" aria-hidden="true"></span>
+        </button>
+        <button class="s09-item" type="button" data-i="1" role="switch" aria-checked="false">
+          <span class="s09-n">2</span><span class="s09-tx"><b class="s09-h">表达趋同</b><span class="s09-p">发重要邮件或评语顺手让 AI 润色，全行业都在说同一种没温度的“AI 腔”。</span></span><span class="s09-pen">−20%</span><span class="s09-sw" aria-hidden="true"></span>
+        </button>
+        <button class="s09-item" type="button" data-i="2" role="switch" aria-checked="false">
+          <span class="s09-n">3</span><span class="s09-tx"><b class="s09-h">校验失守</b><span class="s09-p">AI 吐出的分析看着顺眼，没复核原始数据就直接贴进汇报。</span></span><span class="s09-pen">−20%</span><span class="s09-sw" aria-hidden="true"></span>
+        </button>
+        <button class="s09-item" type="button" data-i="3" role="switch" aria-checked="false">
+          <span class="s09-n">4</span><span class="s09-tx"><b class="s09-h">空屏焦虑</b><span class="s09-p">关掉 AI 插件后，面对空白文档突然不知道第一句怎么落笔。</span></span><span class="s09-pen">−20%</span><span class="s09-sw" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="s09-visual">
+        <canvas class="s09-canvas" id="s09Canvas" aria-hidden="true"></canvas>
+        <div class="s09-read"><b class="s09-pct" id="s09Pct">100%</b><span class="s09-lbl">碳基主体性残留度</span></div>
+        <div class="s09-status" id="s09Status">
+          <span class="s09-pill" id="s09Pill">自主清醒</span>
+          <p class="s09-note" id="s09Note">仍由碳基大脑主导提问、起草与事实复核。</p>
+        </div>
+      </div>
+      <p class="s09-take"><b>沉静警醒</b>比“被 AI 抢走饭碗”更隐蔽的危机，是在日常便利中一步步交出了独立思考的主权。</p>
+    </section>
+
+    <!-- ================= 10 · 必修课（浅） ================= -->
+    <section class="slide s10 tone-light" aria-label="在 AI 时代，哲学是企业管理者的必修课" aria-hidden="true">
+      <h2 class="s10-title display">在 AI 时代，哲学是企业管理者的必修课</h2>
+      <p class="s10-story"><b>脱口秀反转</b>　脱口秀演员于祥宇曾从计算机转读哲学系，当年被调侃“毕业即失业”；放到 AI 时代，当年被笑“没用”的哲学思维，反而成了管理者的硬通货。</p>
+      <div class="s10-prism" aria-hidden="true">
+        <svg viewBox="0 0 660 450" role="presentation">
+          <defs>
+            <linearGradient id="s10Glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".45" stop-color="#b8dbe5" stop-opacity=".62"/><stop offset="1" stop-color="#7fb4c6" stop-opacity=".35"/></linearGradient>
+            <linearGradient id="s10BeamIn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#366f8d" stop-opacity="0"/><stop offset="1" stop-color="#366f8d" stop-opacity=".65"/></linearGradient>
+            <linearGradient id="s10Ray1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2aaacb"/><stop offset="1" stop-color="#2aaacb" stop-opacity="0"/></linearGradient>
+            <linearGradient id="s10Ray2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#45b089"/><stop offset="1" stop-color="#45b089" stop-opacity="0"/></linearGradient>
+            <linearGradient id="s10Ray3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c18a3f"/><stop offset="1" stop-color="#c18a3f" stop-opacity="0"/></linearGradient>
+            <linearGradient id="s10Ray4" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7765b6"/><stop offset="1" stop-color="#7765b6" stop-opacity="0"/></linearGradient>
+            <filter id="s10Soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+          </defs>
+          <path d="M0 211 L276 211" stroke="#2d637d" stroke-width="2" opacity=".55"/>
+          <path d="M0 211 L276 211" stroke="#2d637d" stroke-width="12" opacity=".1" filter="url(#s10Soft)"/>
+          <polygon points="312,54 472,340 152,340" fill="url(#s10Glass)" stroke="#618b9c" stroke-width="1.5"/>
+          <polygon points="312,54 472,340 312,340" fill="#7ab7cb" opacity=".16"/>
+          <line x1="312" y1="54" x2="312" y2="340" stroke="#416f85" stroke-width="1" opacity=".5"/>
+          <line x1="312" y1="54" x2="152" y2="340" stroke="#ffffff" stroke-width="2" opacity=".8"/>
+          <line x1="276" y1="211" x2="312" y2="211" stroke="#d7f2fb" stroke-width="2"/>
+          <path d="M312 211 L612 96" stroke="url(#s10Ray1)" stroke-width="3"/>
+          <path d="M312 211 L612 171" stroke="url(#s10Ray2)" stroke-width="3"/>
+          <path d="M312 211 L612 247" stroke="url(#s10Ray3)" stroke-width="3"/>
+          <path d="M312 211 L612 324" stroke="url(#s10Ray4)" stroke-width="3"/>
+          <path d="M312 211 L612 96" stroke="#6dd6ed" stroke-width="14" opacity=".1" filter="url(#s10Soft)"/>
+          <path d="M312 211 L612 326" stroke="#9e8bda" stroke-width="14" opacity=".1" filter="url(#s10Soft)"/>
+          <circle cx="312" cy="211" r="16" fill="#eaf9ff" opacity=".65" filter="url(#s10Soft)"/>
+          <circle cx="276" cy="211" r="3" fill="#1e596f" opacity=".65"/>
+        </svg>
+      </div>
+      <p class="s10-prism-caption">一束问题入射，四种判断析出</p>
+      <div class="s10-qs" id="s10Qs">
+        <button class="s10-q is-on" type="button" data-q="0" aria-pressed="true">
+          <span class="s10-q-n">01</span><span class="s10-q-k">存在之问<small>核心价值定位</small></span>
+          <span class="s10-q-main"><b class="s10-q-h">我是谁</b><span class="s10-q-p">当写方案、写代码都能外包，团队不可替代的竞争力究竟是什么？</span><span class="s10-q-tag">AI 署名权</span></span>
+        </button>
+        <button class="s10-q" type="button" data-q="1" aria-pressed="false">
+          <span class="s10-q-n">02</span><span class="s10-q-k">认知之问<small>商业决策校验</small></span>
+          <span class="s10-q-main"><b class="s10-q-h">什么叫懂</b><span class="s10-q-p">面对黑箱模型的漂亮预测，管理者如何识破伪相关、守住因果判断？</span><span class="s10-q-tag">可解释性</span></span>
+        </button>
+        <button class="s10-q" type="button" data-q="2" aria-pressed="false">
+          <span class="s10-q-n">03</span><span class="s10-q-k">伦理之问<small>产品合规底线</small></span>
+          <span class="s10-q-main"><b class="s10-q-h">谁来担责</b><span class="s10-q-p">算法歧视、自动驾驶追责，哲学伦理已经直接变成董事会与法务红线。</span><span class="s10-q-tag">自动驾驶追责</span></span>
+        </button>
+        <button class="s10-q" type="button" data-q="3" aria-pressed="false">
+          <span class="s10-q-n">04</span><span class="s10-q-k">公平之问<small>组织利益分配</small></span>
+          <span class="s10-q-main"><b class="s10-q-h">红利归谁</b><span class="s10-q-p">效率大幅提升后，成果怎么在企业与员工之间合理分配，才能留住人心？</span><span class="s10-q-tag">平台垄断</span></span>
+        </button>
+      </div>
+      <p class="s10-foot">过去以为哲学离赚钱很远；在 AI 时代，这四个问题直接决定了企业能走多远。</p>
+    </section>
+
+    <!-- ================= 11 · 人文底色（深） ================= -->
+    <section class="slide s11 tone-dark" aria-label="回到科学的人文底色：读孟建伟教授著作的两点启发" aria-hidden="true">
+      <div class="s11-warmglow" aria-hidden="true"></div>
+      <h2 class="s11-title display">回到科学的人文底色：<br>读孟建伟教授著作的两点启发</h2>
+      <p class="s11-sub">从科学文化哲学出发，重新理解技术、人文与人类智慧的边界</p>
+      <div class="s11-grid">
+        <article class="s11-col">
+          <p class="s11-k">启发一 · 《科学与人文新论》《论科学的人文价值》</p>
+          <h3>科学不只是工具，更是一种文化</h3>
+          <blockquote>“科学不仅仅只是一种知识，更是一种人创造的文化。切断其人性、创造和文化之根，仅仅用知识理性及其逻辑理性来抽象理解科学及其发展规律远远不够。”<cite>—— 孟建伟《科学与人文新论》</cite></blockquote>
+          <ul class="s11-list">
+            <li><b>四维</b>科学自带思想、智力、精神、审美四维人文价值</li>
+            <li><b>共享</b>教育与交流要从“知识传递”走向“意义共享”</li>
+          </ul>
+          <p class="s11-line">别把科技只当冰冷工具，人文温度才是科技不跑偏的根基。</p>
+        </article>
+        <article class="s11-col">
+          <p class="s11-k">启发二 · 科学文化哲学与人机融合思考</p>
+          <h3>架起桥梁，分清“智能”与“智慧”</h3>
+          <blockquote>“真正从整个社会、历史和文化的背景中来理解科学，理解科学的精神和科学的价值，并在科学与人文两种文化之间架起相互理解的桥梁。”<cite>—— 孟建伟 · 科学文化哲学</cite></blockquote>
+          <ul class="s11-list">
+            <li><b>AI 智能</b>算力、记忆、无痛感的最优解</li>
+            <li><b>人类智慧</b>有限生命的痛感、审美直觉与道德担当</li>
+          </ul>
+          <p class="s11-line">算力可以算出最优解，算不出“为什么活着”的意义。</p>
+        </article>
+      </div>
+      <div class="s11-bottom">
+        <div class="s11-radar">
+          <svg id="s11Radar" viewBox="0 0 300 250" aria-hidden="true"></svg>
+          <div class="s11-leg"><span class="ai"><i></i>AI 智能</span><span class="hu"><i></i>人类智慧</span></div>
+        </div>
+        <div class="s11-warmctl">
+          <span>冷工具</span>
+          <button class="s11-toggle" id="s11Toggle" type="button" role="switch" aria-checked="false" aria-label="切换人文温度"></button>
+          <span>人文温度</span>
+        </div>
+        <p class="s11-take"><b>人文启发</b>算力能算出性价比最高的路径，但只有人文智慧能回答这件事值不值得干。</p>
+      </div>
+    </section>
+
+    <!-- ================= 12 · 我眼里的哲学（浅） ================= -->
+    <section class="slide s12 tone-light" aria-label="回到我自己：我眼里的哲学" aria-hidden="true">
+      <h2 class="s12-title display">回到我自己：我眼里的“哲学”是什么？</h2>
+      <p class="s12-sub">在 MBA 的高压工作与技术焦虑里，哲学如何让我更清醒</p>
+      <div class="s12-tabs" role="tablist" aria-label="三副眼镜">
+        <button class="s12-tab is-on" type="button" data-lens="0" role="tab" aria-selected="true"><span>01</span>怕被 AI 替代<em>清醒</em></button>
+        <button class="s12-tab" type="button" data-lens="1" role="tab" aria-selected="false"><span>02</span>行业内卷与翻车<em>格局</em></button>
+        <button class="s12-tab" type="button" data-lens="2" role="tab" aria-selected="false"><span>03</span>效率拉满后的空虚<em>定力</em></button>
+      </div>
+      <div class="s12-stage" id="s12Stage">
+        <article class="sp-card sp-plain" id="spPlain">
+          <div class="sp-kicker"><span>普通工具视角</span><span class="sp-lens-tag" id="spPlainTag">陷入焦虑</span></div>
+          <h3 id="spPlainTitle">困局一 · 怕被 AI 替代的焦虑</h3>
+          <p class="sp-main" id="spPlainBody">拼命学一百个新工具，生怕明天就被淘汰，越追越慌。</p>
+          <p class="sp-foot" id="spPlainFoot">死胡同：用更快的速度追赶永远在迭代的工具表层。</p>
+        </article>
+        <div class="sp-mid" aria-hidden="true"><div class="sp-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
+        <article class="sp-card sp-phil" id="spPhil">
+          <div class="sp-kicker"><span>自然辩证法与哲学视角</span><span class="sp-lens-tag" id="spPhilTag">第一副眼镜 · 清醒</span></div>
+          <h3 id="spPhilTitle">提出真问题与把控前提的能力不会过时</h3>
+          <p class="sp-main" id="spPhilBody"><b>工具永远迭代，提出真问题与把控前提的能力不会过时</b>——先问“这件事值不值得做”，再问“用什么 AI 做”。</p>
+          <p class="sp-foot" id="spPhilFoot">破局点：从工具焦虑抽身，守住定义问题与价值判断的主动权。</p>
+        </article>
+      </div>
+      <p class="s12-take">哲学让我变得更清醒，让我确认在努力奔跑的时候没有跑错方向。</p>
+    </section>
+
+    <!-- ================= 14 · 终章（深） ================= -->
+    <section class="slide s14 tone-dark" aria-label="终章：致敬思想，永葆好奇" aria-hidden="true">
+      <canvas class="s14-canvas" id="s14Canvas" aria-hidden="true"></canvas>
+      <div class="s14-inner">
+        <p class="s14-k">Q &amp; A · 敬请指正</p>
+        <h2 class="s14-title display">致敬思想，<br>永葆好奇</h2>
+        <p class="s14-quote">科学没有人文是盲目的，人文没有科学是跛足的；<br>哲学，是让两者看见彼此的光。</p>
+      </div>
+      <div class="s14-meta">
+        <p class="s14-sp">主讲：穆琪</p>
+        <p class="s14-mem">小组成员：吴新蕾 · 刘沣叶 · 姜晨卉 · 穆宇鑫 · 孟凡杰 · 黄敏冲 · 马丹妹 · 金教仁 · 刘熠娜 · 李世豪</p>
+      </div>
+      <button class="s14-refbtn" id="s14RefBtn" type="button" aria-expanded="false">学术参考索引 →</button>
+      <div class="s14-scrim" id="s14Scrim" aria-hidden="true"></div>
+      <aside class="s14-drawer" id="s14Drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="学术参考索引">
+        <button class="s14-close" id="s14Close" type="button" aria-label="关闭学术参考索引">×</button>
+        <h3>学术参考索引</h3>
+        <dl class="s14-dles">
+          <dt>教材</dt><dd>《自然辩证法概论》<span>高等教育出版社</span></dd>
+          <dt>经典</dt><dd>马克思《1857–1858 年经济学手稿（机器论片断）》<br>恩格斯《自然辩证法》</dd>
+          <dt>孟建伟</dt><dd>《论科学的人文价值》《科学与人文新论》《走向第三种科学哲学》《构造相对论的哲学思辨》《关于人类智慧与人工智能融合的哲学思考》</dd>
+        </dl>
+      </aside>
+    </section>
+
+    <!-- ================= deck UI & overview ================= -->
+    <div class="deck-ui" id="deckUI">
+      <div class="ui-right">
+        <button class="ui-btn" id="deckPrev" type="button" aria-label="上一页">‹</button>
+        <span class="ui-num"><b id="pageNow">01</b> / <span id="pageAll">14</span></span>
+        <button class="ui-btn" id="deckNext" type="button" aria-label="下一页">›</button>
+        <button class="ui-ov" id="deckOvBtn" type="button" aria-haspopup="dialog">总览 O</button>
+      </div>
+    </div>
+    <div class="deck-progress" aria-hidden="true"><i id="progressBar"></i></div>
+    <div class="deck-overview" id="deckOverview" aria-hidden="true" role="dialog">
+      <h3>十四个问题</h3>
+      <p class="ov-sub">← → 翻页　·　O 关闭　·　点击任意一页直达</p>
+      <div class="ov-grid" id="ovGrid"></div>
+    </div>

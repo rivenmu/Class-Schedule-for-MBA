@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>当 AI 接管答案，我们还需要哲学吗？ · 自然辩证法</title>
+<style>
+/* ============================================================
+   V5 · 玄黑光学 · 全量 14 页（黑白相间）
+   ============================================================ */
+@font-face{font-family:"V5 Serif";src:url(data:font/woff2;base64,__FONT_SERIF__) format("woff2");font-weight:900;font-display:block}
+@font-face{font-family:"V5 Grotesk";src:url(data:font/woff2;base64,__FONT_SG500__) format("woff2");font-weight:500;font-display:block}
+@font-face{font-family:"V5 Grotesk";src:url(data:font/woff2;base64,__FONT_SG700__) format("woff2");font-weight:700;font-display:block}
+
+:root{
+  --ink:#050814;
+  --ink-deep:#02040b;
+  --ice:#9fe8ff;
+  --ice-dim:#5f8caa;
+  --gold:#e5c890;
+  --gold-dim:#8d7444;
+  --crimson:#f43f5e;
+  --ivory:#f2ecdf;
+  --ivory-ink:#17130c;
+  --text:#f6faff;
+  --muted:#8ea1ba;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --serif:"V5 Serif","Songti SC","STSong",serif;
+  --latin:"V5 Grotesk","Inter",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000}
+body{font-family:var(--sans);color:var(--text);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,p,ol,li,figure{margin:0;padding:0}
+ol{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+img{display:block}
+::selection{background:rgba(229,200,144,.25)}
+
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:#02040b}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;will-change:transform}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;visibility:hidden;opacity:0;pointer-events:none}
+.slide.is-active{visibility:visible;opacity:1;pointer-events:auto;z-index:2}
+
+/* ------------------------------------------------------------
+   01 · COVER
+   ------------------------------------------------------------ */
+.slide-cover{background:radial-gradient(62% 78% at 71% 48%, #0c1b36 0%, #050814 58%, #03050b 100%)}
+.cover-art{position:absolute;left:820px;top:152px;width:1200px;height:675px;pointer-events:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 30%);mask-image:linear-gradient(90deg,transparent 0%,#000 30%)}
+.cover-head{position:absolute;left:96px;top:104px;z-index:4;pointer-events:none}
+.cover-kicker{font-size:18px;font-weight:500;letter-spacing:.32em;color:var(--gold);opacity:.85;margin-bottom:32px}
+.cover-title{font-family:var(--serif);font-weight:900;font-size:122px;line-height:1.1;letter-spacing:.005em;color:#f7fbff}
+.cover-title .line{display:block;white-space:nowrap}
+.cover-title .line.warm{background:linear-gradient(90deg,#ffffff 0%,#e6d5ae 62%,#a68f60 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cover-sub{margin-top:32px;font-size:26px;line-height:1.5;letter-spacing:.03em;color:#99acc6;font-weight:400}
+
+.cover-meta{position:absolute;left:96px;bottom:64px;z-index:4}
+.cover-speaker{font-family:var(--serif);font-weight:900;font-size:28px;letter-spacing:.02em}
+.cover-team{margin-top:16px;font-size:18px;letter-spacing:.03em;color:#7f93ae;line-height:1.5}
+
+.cover-sing{position:absolute;left:1230px;top:350px;width:380px;height:380px;border-radius:50%;z-index:5;cursor:pointer;background:transparent}
+.cover-sing:focus-visible{outline:2px solid var(--gold);outline-offset:10px}
+.cover-sing .pulse{position:absolute;left:50%;top:50%;width:240px;height:240px;margin:-120px 0 0 -120px;border-radius:50%;border:1px solid rgba(159,232,255,.28);pointer-events:none}
+.slide-cover.is-active .cover-sing .pulse{animation:singPulse 4.6s ease-out infinite}
+.slide-cover.is-active .cover-sing .pulse.p2{animation-delay:2.3s}
+@keyframes singPulse{0%{transform:scale(.72);opacity:.7}70%{opacity:.08}100%{transform:scale(1.55);opacity:0}}
+
+.cover-cta{position:absolute;left:1240px;top:886px;width:360px;text-align:center;z-index:5;font-size:19px;letter-spacing:.22em;color:var(--gold);pointer-events:none;opacity:.95}
+.cover-cta .dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--gold);margin:0 10px 2px}
+.cover-page{position:absolute;right:64px;bottom:34px;z-index:5;font-family:var(--latin);font-size:16px;letter-spacing:.16em;color:rgba(240,247,255,.45)}
+.cover-page i{font-style:normal;opacity:.35;margin:0 6px}
+
+/* one-shot entrance */
+.slide-cover.is-active .cover-kicker{animation:coverRise .9s cubic-bezier(.16,.84,.24,1) both}
+.slide-cover.is-active .cover-title .line{animation:coverLineIn 1.15s cubic-bezier(.16,.84,.24,1) both}
+.slide-cover.is-active .cover-title .line:nth-child(2){animation-delay:.12s}
+.slide-cover.is-active .cover-sub{animation:coverRise 1s .42s cubic-bezier(.16,.84,.24,1) both}
+.slide-cover.is-active .cover-meta{animation:coverRise 1s .62s cubic-bezier(.16,.84,.24,1) both}
+.slide-cover.is-active .cover-art{animation:coverArtIn 1.8s .08s cubic-bezier(.22,.8,.24,1) both}
+.slide-cover.is-active .cover-cta{animation:coverRise .9s .95s cubic-bezier(.16,.84,.24,1) both}
+@keyframes coverLineIn{0%{opacity:0;transform:translateY(30px);filter:blur(12px)}100%{opacity:1;transform:none;filter:blur(0)}}
+@keyframes coverRise{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:none}}
+@keyframes coverArtIn{0%{opacity:0;transform:scale(1.035)}100%{opacity:1;transform:scale(1)}}
+
+/* ------------------------------------------------------------
+   13 · 人机融合智慧
+   ------------------------------------------------------------ */
+.slide-fuse{background:#050814}
+.slide-fuse.is-fused{background:radial-gradient(70% 70% at 50% 45%, #0a1a30 0%, #050814 66%, #03060e 100%)}
+.slide-fuse .grid-bg{position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(130,190,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(130,190,255,.05) 1px,transparent 1px);
+  background-size:96px 96px}
+.half{position:absolute;inset:0;overflow:hidden}
+.half-ai{clip-path:inset(0 calc(100% - var(--pct)) 0 0)}
+.half-human{clip-path:inset(0 0 0 var(--pct));background:linear-gradient(180deg,#f4eee1 0%,#eee7d8 100%);color:var(--ivory-ink)}
+.half-ai::before{content:"";position:absolute;left:-200px;top:-200px;width:1200px;height:1100px;border-radius:50%;background:radial-gradient(closest-side,rgba(56,232,255,.11),rgba(56,232,255,0) 70%)}
+.half-human::before{content:"";position:absolute;right:-120px;bottom:-260px;width:1100px;height:1000px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,216,142,.55),rgba(255,216,142,0) 72%)}
+.half-caption{position:absolute;bottom:76px;z-index:3}
+.half-ai .half-caption{left:96px}
+.half-human .half-caption{right:96px;text-align:right}
+.half-word{font-family:var(--serif);font-weight:900;font-size:148px;line-height:1;letter-spacing:-.035em}
+.half-ai .half-word{color:#f6fbff;text-shadow:0 0 70px rgba(56,232,255,.15)}
+.half-human .half-word{color:#17130c}
+.half-sub{margin-top:26px;font-size:23px;letter-spacing:.3em;color:#7c9bba}
+.half-human .half-sub{color:#706040}
+
+.blade{position:absolute;top:0;bottom:0;left:var(--pct);width:1px;transform:translateX(-50%);z-index:8;pointer-events:none;
+  background:linear-gradient(180deg,transparent 0%,rgba(229,200,144,.75) 16%,#ffffff 46%,rgba(95,225,255,.9) 78%,transparent 100%);
+  box-shadow:0 0 22px rgba(190,230,255,.55),0 0 90px rgba(56,232,255,.3)}
+.blade::before{content:"";position:absolute;left:-28px;top:0;bottom:0;width:57px;background:linear-gradient(90deg,transparent,rgba(140,220,255,.12),transparent);filter:blur(8px)}
+.grip{position:absolute;left:var(--pct);top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;z-index:12;
+  background:#f4efe4;color:#0c1320;box-shadow:0 8px 28px rgba(0,0,0,.45),0 0 0 1px rgba(229,200,144,.35),0 0 45px rgba(56,232,255,.22);cursor:ew-resize}
+.grip:hover{background:#fffaf0}
+.grip:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
+.grip svg{width:24px;height:24px;display:block;margin:0 auto}
+.grip .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.fuse-head{position:absolute;left:96px;top:44px;z-index:40;font-family:var(--serif);font-weight:900;font-size:62px;line-height:1.16;letter-spacing:-.01em;color:#f8fbff;mix-blend-mode:difference;pointer-events:none}
+.fuse-head span{display:block}
+.fuse-warn{position:absolute;left:50%;top:238px;transform:translateX(-50%);z-index:20;max-width:1100px;padding:13px 28px;border-radius:999px;
+  background:rgba(5,8,20,.78);border:1px solid rgba(244,63,94,.45);color:#ff98a8;font-size:21px;letter-spacing:.02em;text-align:center;
+  opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s}
+.fuse-warn.show{opacity:1;visibility:visible}
+
+.fuse-btn{position:absolute;left:50%;top:326px;transform:translateX(-50%);z-index:22;min-width:320px;padding:22px 44px;border-radius:999px;
+  border:1px solid rgba(229,200,144,.5);background:rgba(5,8,20,.62);color:var(--gold);font-size:22px;letter-spacing:.16em;
+  opacity:.32;cursor:default;transition:opacity .3s ease,box-shadow .3s ease,background .3s ease}
+.fuse-btn.is-ready{opacity:1;cursor:pointer;box-shadow:0 0 0 1px rgba(229,200,144,.15),0 0 60px rgba(229,200,144,.25)}
+.fuse-btn.is-ready:hover{background:rgba(229,200,144,.13);box-shadow:0 0 0 1px rgba(229,200,144,.4),0 0 80px rgba(229,200,144,.3)}
+.fuse-btn:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
+.fuse-hint{position:absolute;left:50%;top:412px;transform:translateX(-50%);z-index:22;font-size:15px;letter-spacing:.16em;color:rgba(240,247,255,.5);mix-blend-mode:difference;pointer-events:none}
+.fuse-page{position:absolute;right:56px;bottom:30px;z-index:22;font-family:var(--latin);font-size:16px;letter-spacing:.16em;color:rgba(240,247,255,.45);mix-blend-mode:difference}
+
+/* fused state */
+.split-layer{position:absolute;inset:0;z-index:10;transition:opacity .45s ease,visibility .45s}
+.slide-fuse.is-fused .split-layer{opacity:0;visibility:hidden;pointer-events:none}
+.fused-layer{position:absolute;inset:0;z-index:12;visibility:hidden;opacity:0;transition:opacity .55s ease,visibility .55s;pointer-events:none}
+.slide-fuse.is-fused .fused-layer{visibility:visible;opacity:1;pointer-events:auto}
+.mobius-art{position:absolute;left:50%;top:118px;width:1180px;height:664px;margin-left:-590px;pointer-events:none;opacity:0;filter:blur(10px)}
+.slide-fuse.is-fused .mobius-art{animation:mobiusIn 1.15s .05s cubic-bezier(.16,.84,.24,1) both}
+@keyframes mobiusIn{0%{opacity:0;filter:blur(14px);transform:scale(.94)}100%{opacity:1;filter:blur(0);transform:scale(1)}}
+.mobius-video{position:absolute;left:50%;top:118px;width:1180px;height:664px;margin-left:-590px;z-index:9;object-fit:fill;pointer-events:none;mix-blend-mode:screen;background:#000;opacity:0;transition:opacity .35s ease}
+.slide-fuse.is-fused .mobius-video.is-playing{opacity:1}
+.slide-fuse.has-video .mobius-art{animation:none!important;opacity:0!important;filter:none!important;transform:none!important}
+
+.fused-actions{position:absolute;right:96px;top:44px;z-index:30}
+.resep{font-size:16px;letter-spacing:.12em;color:#a7b8cc;border-bottom:1px solid rgba(167,184,204,.4);padding-bottom:3px;cursor:pointer}
+.resep:hover{color:var(--gold);border-color:var(--gold)}
+
+.outcomes{position:absolute;left:96px;right:96px;bottom:64px;display:grid;grid-template-columns:repeat(4,1fr);gap:34px;z-index:20}
+.outcome{border-top:1px solid rgba(229,200,144,.42);padding-top:18px;opacity:0;transform:translateY(18px)}
+.slide-fuse.is-fused .outcome{animation:outcomeIn .85s cubic-bezier(.16,.84,.24,1) both;animation-delay:calc(.18s + var(--i)*.09s)}
+@keyframes outcomeIn{0%{opacity:0;transform:translateY(18px)}100%{opacity:1;transform:none}}
+.outcome .no{font-family:var(--latin);font-size:14px;letter-spacing:.2em;color:var(--gold);opacity:.85}
+.outcome h3{margin-top:10px;font-family:var(--serif);font-weight:900;font-size:27px;line-height:1.3;color:#f5f9ff;letter-spacing:-.005em}
+.outcome p{margin-top:9px;font-size:16.5px;line-height:1.45;color:#8ea1b8;letter-spacing:.01em}
+.mobius-note{position:absolute;left:0;right:0;top:752px;z-index:21;display:flex;align-items:center;justify-content:center;gap:18px;white-space:nowrap;font-size:20px;letter-spacing:.04em;color:#9db1c8;opacity:0}
+.slide-fuse.is-fused .mobius-note{animation:outcomeIn .9s .72s cubic-bezier(.16,.84,.24,1) both}
+.mobius-note b{font-family:var(--serif);font-weight:900;font-size:22px;letter-spacing:.02em;color:var(--gold);white-space:nowrap}
+.mobius-note i{display:inline-block;width:1px;height:18px;background:rgba(229,200,144,.5)}
+
+/* ------------------------------------------------------------
+   transition
+   ------------------------------------------------------------ */
+.wipe{position:fixed;inset:0;pointer-events:none;z-index:100;visibility:hidden}
+.wipe.on{visibility:visible}
+.iris{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,#fff9e8 0%,#cfe7f5 35%,#7ea7c2 74%,#2a4d6c 100%);opacity:0}
+
+/* ------------------------------------------------------------
+   reduced motion
+   ------------------------------------------------------------ */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.001ms!important;transition-delay:0s!important}
+  .cover-sing .pulse{display:none}
+  .mobius-video{display:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="deck-viewport" id="viewport">
+  <div class="deck-stage" id="deckStage">
+
+    <!-- ================= 01 · 封面 ================= -->
+    <section class="slide slide-cover tone-dark is-active" id="slideCover" aria-label="封面" aria-hidden="false">
+      <img class="cover-art" src="data:image/webp;base64,__COVER__" alt="" aria-hidden="true">
+      <div class="cover-head">
+        <p class="cover-kicker">自然辩证法 · 课堂报告</p>
+        <h1 class="cover-title">
+          <span class="line">当&nbsp;AI&nbsp;接管答案</span>
+          <span class="line warm">我们还需要哲学吗？</span>
+        </h1>
+        <p class="cover-sub">借助硅基帮助，重读自然辩证法与孟老师著作后引发的碳基思考</p>
+      </div>
+
+      <button class="cover-sing" id="singBtn" type="button" aria-label="点击奇点进入">
+        <span class="pulse" aria-hidden="true"></span>
+        <span class="pulse p2" aria-hidden="true"></span>
+      </button>
+      <p class="cover-cta"><span class="dot"></span>点击奇点 · 进入<span class="dot"></span></p>
+
+      <div class="cover-meta">
+        <p class="cover-speaker">主讲：穆琪</p>
+        <p class="cover-team">小组成员：吴新蕾 · 刘沣叶 · 姜晨卉 · 穆宇鑫 · 孟凡杰 · 黄敏冲 · 马丹妹 · 金教仁 · 刘熠娜 · 李世豪</p>
+      </div>
+      <div class="cover-page">01<i>/</i>14</div>
+    </section>
+
+    <!-- ================= 13 · 人机融合智慧 ================= -->
+    <section class="slide slide-fuse tone-dark" id="slideFuse" aria-label="人机融合智慧" aria-hidden="true">
+      <div class="grid-bg" aria-hidden="true"></div>
+
+      <h2 class="fuse-head">
+        <span>超越零和博弈，</span>
+        <span>以“人机融合智慧”驾驭算力</span>
+      </h2>
+
+      <video class="mobius-video" id="mobiusVideo" muted loop playsinline preload="auto" tabindex="-1" aria-hidden="true">
+        <source src="data:video/mp4;base64,__VIDEO_MP4__" type="video/mp4">
+        <source src="data:video/webm;base64,__VIDEO_WEBM__" type="video/webm">
+      </video>
+
+      <div class="split-layer" id="splitLayer">
+        <div class="half half-ai">
+          <div class="half-caption">
+            <div class="half-word">硅基智能</div>
+            <p class="half-sub">算力 · 检索 · 关联</p>
+          </div>
+        </div>
+        <div class="half half-human">
+          <div class="half-caption">
+            <div class="half-word">碳基智慧</div>
+            <p class="half-sub">发问 · 校验 · 担当</p>
+          </div>
+        </div>
+
+        <div class="blade" aria-hidden="true"></div>
+        <button class="grip" id="grip" type="button" role="slider" aria-label="左右拖动，调整硅基与碳基的比例"
+                aria-valuemin="8" aria-valuemax="92" aria-valuenow="50">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6 3 12l6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="sr">拖动光刃</span>
+        </button>
+
+        <div class="fuse-warn" id="fuseWarn" role="status" aria-live="polite"></div>
+        <button class="fuse-btn" id="fuseBtn" type="button" disabled>点击融合 · 人机共生</button>
+        <p class="fuse-hint">左右拖动演示失衡 · 归中后点击融合</p>
+      </div>
+
+      <div class="fused-layer" id="fusedLayer" aria-hidden="true">
+        <img class="mobius-art" src="data:image/webp;base64,__MOBIUS__" alt="莫比乌斯环：一条带子经半扭转后首尾相接" aria-describedby="mobiusNote">
+        <p class="mobius-note" id="mobiusNote"><b>莫比乌斯环</b><i aria-hidden="true"></i><span>只有一个面、一条边：沿带子走一圈，冰蓝的一面会翻成钛金的一面。</span></p>
+        <div class="fused-actions"><button class="resep" id="resepBtn" type="button">重新分离</button></div>
+        <ol class="outcomes">
+          <li class="outcome" style="--i:0">
+            <span class="no">01</span>
+            <h3>提真问题，而非只找答案</h3>
+            <p>（答案正在免费，定义问题最稀缺）</p>
+          </li>
+          <li class="outcome" style="--i:1">
+            <span class="no">02</span>
+            <h3>穿透黑箱，追问因果逻辑</h3>
+            <p>（拿 AI 做参谋，保留人类因果校验）</p>
+          </li>
+          <li class="outcome" style="--i:2">
+            <span class="no">03</span>
+            <h3>用人文信任构建长期壁垒</h3>
+            <p>（效率赢本季度，信任护十年周期）</p>
+          </li>
+          <li class="outcome" style="--i:3">
+            <span class="no">04</span>
+            <h3>算力可以外包，担当不可外包</h3>
+            <p>（油门交给芯片，方向盘握在自己手里）</p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="fuse-page">13<i style="font-style:normal;opacity:.35;margin:0 6px">/</i>14</div>
+    </section>
+
+  </div>
+</div>
+
+<div class="wipe" id="wipe" aria-hidden="true"><div class="iris" id="iris"></div></div>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var cover = $('#slideCover'), fuse = $('#slideFuse');
+  var stage = $('#deckStage');
+  var scale = 1, ox = 0, oy = 0;
+  var current = 0, busy = false;
+  function reduceMotion(){ return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+
+  function fit(){
+    var w = window.innerWidth, h = window.innerHeight;
+    scale = Math.min(w / 1920, h / 1080);
+    ox = (w - 1920 * scale) / 2;
+    oy = (h - 1080 * scale) / 2;
+    stage.style.transform = 'translate(' + ox + 'px,' + oy + 'px) scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+
+  function activate(i){
+    current = i;
+    slides.forEach(function(s, k){ s.classList.toggle('is-active', k === i); s.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
+    syncMobiusVideo();
+    if (typeof afterActivate === 'function') afterActivate(i);
+  }
+
+  /* ---------- iris transition (cover -> fuse) ---------- */
+  var iris = $('#iris'), wipe = $('#wipe');
+  function goFuse(){
+    if (busy || current !== 0) return;
+    if (reduceMotion()) { activate(1); return; }
+    busy = true;
+    var cx = ox + 1420 * scale, cy = oy + 500 * scale;
+    var R = Math.hypot(Math.max(cx, window.innerWidth - cx), Math.max(cy, window.innerHeight - cy)) + 10;
+    wipe.classList.add('on');
+    iris.style.opacity = '1';
+    var a = iris.animate(
+      [{ clipPath: 'circle(0px at ' + cx + 'px ' + cy + 'px)' }, { clipPath: 'circle(' + R + 'px at ' + cx + 'px ' + cy + 'px)' }],
+      { duration: 620, easing: 'cubic-bezier(.72,0,.2,1)', fill: 'both' }
+    );
+    window.setTimeout(function(){ activate(1); }, 330);
+    var b = iris.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'ease-out', fill: 'both' });
+    Promise.all([b.finished]).then(function(){
+      a.cancel(); b.cancel(); iris.style.opacity = '0'; wipe.classList.remove('on'); busy = false;
+    }).catch(function(){ busy = false; });
+  }
+  $('#singBtn').addEventListener('click', goFuse);
+
+  function backToCover(){
+    if (busy) return;
+    if (reduceMotion()) { activate(0); return; }
+    busy = true;
+    var a = stage.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: 'both' });
+    a.finished.then(function(){
+      activate(0);
+      var b = stage.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-out', fill: 'both' });
+      return b.finished;
+    }).then(function(){
+      stage.getAnimations().forEach(function(x){ x.cancel(); });
+      busy = false;
+    }).catch(function(){ busy = false; });
+  }
+
+  /* ---------- fusion split-layer ---------- */
+  var pct = 50, fused = false, dragging = false;
+  var grip = $('#grip'), fuseWarn = $('#fuseWarn'), fuseBtn = $('#fuseBtn'), resep = $('#resepBtn');
+  var video = $('#mobiusVideo');
+  function fadeVideo(on){
+    if (!video) return;
+    video.classList.toggle('is-playing', !!on);
+    fuse.classList.toggle('has-video', !!on);
+    if (!on) video.pause();
+  }
+  function syncMobiusVideo(){
+    if (!video) return;
+    if (current === 12 && fused && !reduceMotion()) {
+      video.muted = true;
+      var attempt = video.play();
+      if (attempt && typeof attempt.catch === 'function') attempt.catch(function(){ fadeVideo(false); });
+    } else {
+      video.pause();
+      if (!fused || reduceMotion()) fadeVideo(false);
+    }
+  }
+  if (video) {
+    video.addEventListener('playing', function(){
+      if (current === 12 && fused && !reduceMotion()) fadeVideo(true);
+      else { fadeVideo(false); video.pause(); }
+    });
+    video.addEventListener('error', function(){ fadeVideo(false); }, true);
+    if (window.matchMedia) {
+      var motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var onMotionChange = function(){ syncMobiusVideo(); };
+      if (motionQuery.addEventListener) motionQuery.addEventListener('change', onMotionChange);
+      else if (motionQuery.addListener) motionQuery.addListener(onMotionChange);
+    }
+  }
+  var WARN_L = '排斥工具：只靠碳基硬扛，效率严重掉队，很难在新时代立足';
+  var WARN_R = '盲从算法：全盘交出判断，思维退化，沦为冰冷工具的附庸';
+  function setPct(v){
+    pct = Math.max(8, Math.min(92, v));
+    fuse.style.setProperty('--pct', pct.toFixed(2) + '%');
+    grip.setAttribute('aria-valuenow', String(Math.round(pct)));
+    var ready = !fused && pct >= 42 && pct <= 58;
+    fuseWarn.textContent = '';
+    fuseWarn.classList.remove('show');
+    if (pct < 38) { fuseWarn.textContent = WARN_L; fuseWarn.classList.add('show'); }
+    else if (pct > 62) { fuseWarn.textContent = WARN_R; fuseWarn.classList.add('show'); }
+    fuseBtn.disabled = !ready;
+    fuseBtn.classList.toggle('is-ready', ready);
+  }
+  function fuseNow(){
+    if (fused) return;
+    if (!(pct >= 42 && pct <= 58)) return;
+    fused = true;
+    pct = 50;
+    fuse.style.setProperty('--pct', '50%');
+    fuseWarn.classList.remove('show'); fuseWarn.textContent = '';
+    fuseBtn.classList.remove('is-ready'); fuseBtn.disabled = true;
+    fuse.classList.add('is-fused');
+    fuse.setAttribute('aria-label', '人机融合智慧 · 已融合');
+    document.getElementById('fusedLayer').setAttribute('aria-hidden', 'false');
+    syncMobiusVideo();
+  }
+  function separate(){
+    fused = false;
+    fuse.classList.remove('is-fused');
+    fuse.setAttribute('aria-label', '人机融合智慧');
+    document.getElementById('fusedLayer').setAttribute('aria-hidden', 'true');
+    syncMobiusVideo();
+    if (video) { try { video.currentTime = 0; } catch (e) {} }
+    setPct(50);
+  }
+  function down(e){
+    if (fused) return;
+    e.preventDefault();
+    dragging = true;
+    if (grip.setPointerCapture) { try { grip.setPointerCapture(e.pointerId); } catch (err) {} }
+  }
+  grip.addEventListener('pointerdown', down);
+  window.addEventListener('pointermove', function(e){
+    if (!dragging) return;
+    var sx = (e.clientX - ox) / scale;
+    setPct(sx / 1920 * 100);
+  });
+  window.addEventListener('pointerup', function(){ dragging = false; });
+  grip.addEventListener('keydown', function(e){
+    if (fused) return;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault(); e.stopPropagation();
+      setPct(pct + (e.key === 'ArrowLeft' ? -6 : 6));
+    } else if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault(); e.stopPropagation();
+      if (pct >= 42 && pct <= 58) fuseNow();
+    }
+  });
+  fuseBtn.addEventListener('click', fuseNow);
+  resep.addEventListener('click', separate);
+
+  /* full-deck keyboard + scenes are installed by the extra script below */
+
+  /*__EXTRA__*/
+  setPct(50);
+})();
+</script>
+</body>
+</html>

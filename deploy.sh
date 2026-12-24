@@ -31,6 +31,10 @@ rm -rf web/study
 mkdir -p web/dialectics
 cp dialectics/index.html web/dialectics/index.html
 
+# 辩证法 v5 全量重构（独立路由 /dialectics_v5；旧 /dialectics 原样保留）
+mkdir -p web/dialectics_v5
+cp dialectics_v5/index.html web/dialectics_v5/index.html
+
 # 同窗进度 / 课业与毕业倒计时: /countdown
 mkdir -p web/countdown
 cp countdown/index.html web/countdown/index.html
