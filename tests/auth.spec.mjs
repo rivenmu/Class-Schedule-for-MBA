@@ -35,6 +35,8 @@ test.describe('cloud login glue', () => {
     await page.goto(await appUrl(), { waitUntil: 'networkidle' });
     await expect(page.locator('#loginBtn')).toHaveText('登录');
     await page.locator('#loginBtn').click();
+    await expect(page.locator('#shLoginModal')).toBeVisible();
+    await page.locator('#shLoginGo').click();
     await expect(page.locator('#toast.show')).toContainText('Logto');
   });
 

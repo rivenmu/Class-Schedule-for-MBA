@@ -3,7 +3,7 @@
    各页只通过 window.MBA 取状态，不直接摸 localStorage 键名。 */
 (function(){
   var TOK = "mba-id-token", RFT = "mba-refresh-token";
-  var CLS = "mba-class", VIS = "mba-visitor-id", TIP_OFF = "mba-login-tip-off";
+  var CLS = "mba-class", VIS = "mba-visitor-id", MODAL_OFF = "mba-login-modal-off";
   var host = document.querySelector(".site-head");
   var classAware = !!(host && host.getAttribute("data-shell") === "class");
 
@@ -46,8 +46,6 @@
   var userChip = document.getElementById("userChip");
   var userName = document.getElementById("userName");
   var userInitial = document.getElementById("userInitial");
-  var loginTip = document.getElementById("shLoginTip");
-  var tipClose = document.getElementById("shTipClose");
 
   var lastIdentified = "";
   function identifyUmami(a){
@@ -79,13 +77,8 @@
     if(userChip) userChip.hidden = !a.authed;
     if(userName) userName.textContent = a.name;
     if(userInitial) userInitial.textContent = (a.name || "R").slice(0, 1).toUpperCase();
-    if(loginTip) loginTip.hidden = a.authed || !!lsGet(TIP_OFF);
     identifyUmami(a);
   }
-  if(tipClose) tipClose.onclick = function(){
-    lsSet(TIP_OFF, "1");
-    if(loginTip) loginTip.hidden = true;
-  };
   function setStatus(text, tone){
     if(!userChip) return;
     userChip.classList.toggle("syncing", tone === "syncing");
@@ -111,12 +104,53 @@
     // 课表页自己结束 Logto 会话；其他页面由通栏兜底。只清本地令牌会让下次登录被静默登回。
     if(document.dispatchEvent(ev)) endLogtoSession();
   }
-  if(loginBtn) loginBtn.onclick = function(){
-    if(account().authed){ logoutLocal(); return; }
+  function proceedLogin(){
     var ev = new CustomEvent("mba:login", { cancelable: true });
     var keep = !document.dispatchEvent(ev);
     if(keep) return; // 页面自己处理（课表页原地 PKCE 登录）
     location.href = "/schedule?login=1&from=" + encodeURIComponent(location.pathname + location.search);
+  }
+  var loginModalEl = null;
+  function openLoginModal(){
+    if(loginModalEl) return;
+    loginModalEl = document.createElement("div");
+    loginModalEl.className = "sh-login-modal";
+    loginModalEl.id = "shLoginModal";
+    loginModalEl.innerHTML = '<div class="sh-login-card" role="dialog" aria-modal="true" aria-labelledby="shLoginTitle">'
+      + '<h3 id="shLoginTitle">登录提示</h3>'
+      + '<div class="sh-login-rules">'
+      + '<div>登录账号：<b>姓名全拼</b><span>例：张三 → zhangsan</span></div>'
+      + '<div>初始密码：<b>姓名首字母 + 身份证后四位</b><span>例：张三 → zs1234</span></div>'
+      + '</div>'
+      + '<label class="sh-login-opt"><input type="checkbox" id="shLoginNoMore"> 下次不再提示</label>'
+      + '<div class="sh-login-acts">'
+      + '<button type="button" class="sh-login-cancel" id="shLoginCancel">取消</button>'
+      + '<button type="button" class="sh-login-go" id="shLoginGo">知道了，去登录</button>'
+      + '</div></div>';
+    var close = function(){
+      if(loginModalEl){ loginModalEl.remove(); loginModalEl = null; }
+      document.removeEventListener("keydown", onKey);
+    };
+    var onKey = function(e){
+      if(e.key === "Escape") close();
+    };
+    loginModalEl.onclick = function(e){ if(e.target === loginModalEl) close(); };
+    loginModalEl.querySelector("#shLoginCancel").onclick = close;
+    loginModalEl.querySelector("#shLoginGo").onclick = function(){
+      var cb = loginModalEl.querySelector("#shLoginNoMore");
+      if(cb && cb.checked) lsSet(MODAL_OFF, "1");
+      close();
+      proceedLogin();
+    };
+    document.addEventListener("keydown", onKey);
+    document.body.appendChild(loginModalEl);
+    var goBtn = loginModalEl.querySelector("#shLoginGo");
+    if(goBtn) goBtn.focus();
+  }
+  if(loginBtn) loginBtn.onclick = function(){
+    if(account().authed){ logoutLocal(); return; }
+    if(lsGet(MODAL_OFF)){ proceedLogin(); return; }
+    openLoginModal();
   };
 
   /* ---------- 在线人数（公开心跳，合并课表+会计） ---------- */

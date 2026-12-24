@@ -123,6 +123,10 @@ test.describe('countdown dashboard & homepage integration', () => {
     await gotoDash(page, 'class=quanji&now=2026-12-02T11:30:00');
     await expect(page.locator('#loginBtn')).toHaveText('登录');
     await page.locator('#loginBtn').click();
+    await expect(page.locator('#shLoginModal')).toBeVisible();
+    await expect(page.locator('#shLoginModal')).toContainText('姓名全拼');
+    await expect(page.locator('#shLoginModal')).toContainText('身份证后四位');
+    await page.locator('#shLoginGo').click();
     await page.waitForURL(/\/schedule\?login=1&from=/, { timeout: 5000 });
     expect(decodeURIComponent(page.url())).toContain('from=/countdown');
   });
