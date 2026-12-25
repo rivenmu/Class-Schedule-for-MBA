@@ -682,6 +682,11 @@ body.show-baseboard .binding-hole::before {
 @page { size: 233mm 126mm; margin: 0; }
 
 @media print {
+  :root {
+    --sky: #1E7FC0;
+    --ink-muted: #526480;
+    --ink-faint: #72839B;
+  }
   html, body {
     width: 233mm; background: #FFFFFF !important; padding: 0 !important; margin: 0 !important;
     -webkit-print-color-adjust: exact; print-color-adjust: exact;
@@ -699,6 +704,9 @@ body.show-baseboard .binding-hole::before {
   }
   .cal-trim {
     position: absolute; left: 3mm; top: 3mm; width: var(--page-w); height: var(--page-h);
+  }
+  .page-cover {
+    background: linear-gradient(180deg, #0F2242 0%, #122E58 18%, #1868AA 42%, #4897CB 56%, #E2AF86 72%, #ECC197 86%, #F3CFA3 100%) !important;
   }
   .page-annual, .page-front, .page-back { background: var(--paper) !important; }
   .cover-asym-brand {
