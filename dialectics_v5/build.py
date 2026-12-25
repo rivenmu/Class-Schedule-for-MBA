@@ -15,6 +15,8 @@ TOKENS = {
     '__MOBIUS__': ('mobius_still.webp', 'image/webp'),
     '__VIDEO_MP4__': ('mobius_loop.mp4', 'video/mp4'),
     '__VIDEO_WEBM__': ('mobius_loop.webm', 'video/webm'),
+    '__SILICON_BUST__': ('silicon_bust.webp', 'image/webp'),
+    '__CARBON_BUST__': ('carbon_bust.webp', 'image/webp'),
 }
 
 def main():

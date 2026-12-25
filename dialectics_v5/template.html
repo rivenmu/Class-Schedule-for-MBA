@@ -101,6 +101,15 @@ img{display:block}
 .half-human{clip-path:inset(0 0 0 var(--pct));background:linear-gradient(180deg,#f4eee1 0%,#eee7d8 100%);color:var(--ivory-ink)}
 .half-ai::before{content:"";position:absolute;left:-200px;top:-200px;width:1200px;height:1100px;border-radius:50%;background:radial-gradient(closest-side,rgba(56,232,255,.11),rgba(56,232,255,0) 70%)}
 .half-human::before{content:"";position:absolute;right:-120px;bottom:-260px;width:1100px;height:1000px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,216,142,.55),rgba(255,216,142,0) 72%)}
+.half-bust{position:absolute;top:158px;width:740px;height:740px;object-fit:contain;pointer-events:none;z-index:2;user-select:none;
+  -webkit-mask-image:radial-gradient(ellipse 47% 50% at 50% 51%,#000 66%,transparent 96%);
+  mask-image:radial-gradient(ellipse 47% 50% at 50% 51%,#000 66%,transparent 96%);
+  will-change:transform}
+.bust-ai{left:98px;filter:contrast(1.06) brightness(1.02)}
+.bust-human{right:98px;filter:contrast(1.02)}
+.slide-fuse.is-active:not(.is-fused) .bust-ai{animation:bustFloat 7.2s ease-in-out infinite}
+.slide-fuse.is-active:not(.is-fused) .bust-human{animation:bustFloat 7.2s -3.6s ease-in-out infinite}
+@keyframes bustFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .half-caption{position:absolute;bottom:76px;z-index:3}
 .half-ai .half-caption{left:96px}
 .half-human .half-caption{right:96px;text-align:right}
@@ -233,12 +242,14 @@ img{display:block}
 
       <div class="split-layer" id="splitLayer">
         <div class="half half-ai">
+          <img class="half-bust bust-ai" src="data:image/webp;base64,__SILICON_BUST__" alt="" aria-hidden="true">
           <div class="half-caption">
             <div class="half-word">硅基智能</div>
             <p class="half-sub">算力 · 检索 · 关联</p>
           </div>
         </div>
         <div class="half half-human">
+          <img class="half-bust bust-human" src="data:image/webp;base64,__CARBON_BUST__" alt="" aria-hidden="true">
           <div class="half-caption">
             <div class="half-word">碳基智慧</div>
             <p class="half-sub">发问 · 校验 · 担当</p>
