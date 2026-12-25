@@ -46,8 +46,9 @@ img{display:block}
    01 · COVER
    ------------------------------------------------------------ */
 .slide-cover{background:radial-gradient(62% 78% at 71% 48%, #0c1b36 0%, #050814 58%, #03050b 100%)}
-.cover-art{position:absolute;left:820px;top:152px;width:1200px;height:675px;pointer-events:none;
+.cover-art{position:absolute;left:820px;top:152px;width:1200px;height:675px;pointer-events:none;opacity:0;
   -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 30%);mask-image:linear-gradient(90deg,transparent 0%,#000 30%)}
+.cover-canvas{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none;z-index:2;opacity:1}
 .cover-head{position:absolute;left:96px;top:104px;z-index:4;pointer-events:none}
 .cover-kicker{font-size:18px;font-weight:500;letter-spacing:.32em;color:var(--gold);opacity:.85;margin-bottom:32px}
 .cover-title{font-family:var(--serif);font-weight:900;font-size:122px;line-height:1.1;letter-spacing:.005em;color:#f7fbff}
@@ -66,7 +67,6 @@ img{display:block}
 .cover-sing .pulse{position:absolute;left:50%;top:50%;width:240px;height:240px;margin:-120px 0 0 -120px;border-radius:50%;border:1px solid rgba(159,232,255,.28);pointer-events:none;transition:border-color .35s ease}
 .cover-sing-glow{position:absolute;left:50%;top:50%;width:140px;height:140px;margin:-70px 0 0 -70px;border-radius:50%;background:radial-gradient(circle,rgba(159,232,255,.16),rgba(229,200,144,.08) 45%,transparent 72%);opacity:.4;transition:opacity .35s ease,transform .35s ease;pointer-events:none}
 .cover-sing:hover .cover-sing-glow{opacity:1;transform:scale(1.35)}
-.cover-canvas{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none;z-index:2;opacity:.75}
 .slide-cover.is-active .cover-sing .pulse{animation:singPulse 4.6s ease-out infinite}
 .slide-cover.is-active .cover-sing .pulse.p2{animation-delay:2.3s}
 @keyframes singPulse{0%{transform:scale(.72);opacity:.7}70%{opacity:.08}100%{transform:scale(1.55);opacity:0}}
@@ -82,7 +82,7 @@ img{display:block}
 .slide-cover.is-active .cover-title .line:nth-child(2){animation-delay:.12s}
 .slide-cover.is-active .cover-sub{animation:coverRise 1s .42s cubic-bezier(.16,.84,.24,1) both}
 .slide-cover.is-active .cover-meta{animation:coverRise 1s .62s cubic-bezier(.16,.84,.24,1) both}
-.slide-cover.is-active .cover-art{animation:coverArtIn 1.8s .08s cubic-bezier(.22,.8,.24,1) both}
+.slide-cover.is-active .cover-canvas{animation:coverArtIn 1.4s .06s cubic-bezier(.22,.8,.24,1) both}
 .slide-cover.is-active .cover-cta{animation:coverRise .9s .95s cubic-bezier(.16,.84,.24,1) both}
 @keyframes coverLineIn{0%{opacity:0;transform:translateY(30px);filter:blur(12px)}100%{opacity:1;transform:none;filter:blur(0)}}
 @keyframes coverRise{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:none}}
@@ -179,6 +179,8 @@ img{display:block}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.001ms!important;transition-delay:0s!important}
   .cover-sing .pulse{display:none}
+  .cover-art{opacity:1}
+  .cover-canvas{display:none!important}
   .mobius-video{display:none!important}
 }
 
@@ -1712,35 +1714,188 @@ img{display:block}
     if (sc && sc.key && sc.key(e)) e.preventDefault();
   });
 
-  /* --------------------------- 01 封面粒子呼吸 --------------------------- */
+  /* --------------------------- 01 封面 3D 双链与黑曜石球体 --------------------------- */
   (function(){
     var s = slides[0]; var cv = document.getElementById('coverCanvas');
     if (!cv) return;
     var ctx = cv.getContext('2d'); cv.width = 1920; cv.height = 1080;
-    var nodes = [];
-    for (var k = 0; k < 2; k++) for (var i = 0; i < 64; i++) nodes.push({ s: k, u: i / 63, r: _rand(0.8, 2.0), ph: _rand(0, _TAU), gold: k === 1 });
-    var mx = 1420, my = 500, inside = false;
-    s.addEventListener('pointermove', function(e){ var p = toStageCoords(e.clientX, e.clientY); mx = p.x; my = p.y; inside = true; });
-    s.addEventListener('pointerleave', function(){ inside = false; });
-    function draw(now){
-      ctx.clearRect(0, 0, 1920, 1080);
-      var cx = 1420, cy = 490, R = 285, H = 400, rotY = now * 0.14, tilt = 0.34;
-      var cosY = Math.cos(rotY), sinY = Math.sin(rotY), cosX = Math.cos(tilt), sinX = Math.sin(tilt);
-      for (var i = 0; i < nodes.length; i++) {
-        var n = nodes[i];
-        var ang = n.u * _TAU * 1.45 + n.s * Math.PI + now * 0.2;
-        var x = Math.cos(ang) * R, z = Math.sin(ang) * R, y0 = (n.u - 0.5) * H;
-        var x1 = x * cosY - z * sinY, z1 = x * sinY + z * cosY;
-        var y1 = y0 * cosX - z1 * sinX, z2 = y0 * sinX + z1 * cosX;
-        var px = cx + x1, py = cy + y1;
-        if (inside) {
-          var dx = px - mx, dy = py - my, d = Math.hypot(dx, dy);
-          if (d < 220) { var f = (1 - d / 220) * 18; px += dx / (d + 1) * f; py += dy / (d + 1) * f; }
+    var dust = [];
+    for (var i = 0; i < 160; i++) {
+      var isHelix = i < 110;
+      dust.push({
+        isHelix: isHelix,
+        s: i % 2,
+        u: Math.random(),
+        angOff: _rand(-0.35, 0.35),
+        rOff: _rand(-34, 34),
+        yOff: _rand(-18, 18),
+        gx: _rand(1020, 1860),
+        gy: _rand(110, 880),
+        r: isHelix ? _rand(0.9, 2.3) : _rand(0.6, 1.5),
+        ph: _rand(0, _TAU),
+        gold: i % 2 === 1
+      });
+    }
+    var mx = 1424, my = 489, tmx = 1424, tmy = 489, inside = false;
+    s.addEventListener('pointermove', function(e){ var p = toStageCoords(e.clientX, e.clientY); tmx = p.x; tmy = p.y; inside = true; });
+    s.addEventListener('pointerleave', function(){ inside = false; tmx = 1424; tmy = 489; });
+
+    function projectHelix(u, strand, rotY, tilt, cx, cy, envScale){
+      var v = u * 2 - 1;
+      var y = v * 332;
+      // taper smoothly near the poles like the sculpted optical sphere envelope
+      var env = Math.sin(u * Math.PI);
+      var rad = (122 + 152 * Math.pow(env, 0.62)) * envScale;
+      var ang = u * _TAU * 2.25 + strand * Math.PI + rotY;
+      var x = Math.cos(ang) * rad;
+      var z = Math.sin(ang) * rad;
+      // slight diagonal tilt around Z then pitch around X for 3D perspective
+      var rz = 0.08;
+      var x0 = x * Math.cos(rz) - y * Math.sin(rz);
+      var y0 = x * Math.sin(rz) + y * Math.cos(rz);
+      var y1 = y0 * Math.cos(tilt) - z * Math.sin(tilt);
+      var z1 = y0 * Math.sin(tilt) + z * Math.cos(tilt);
+      var persp = 1150 / (1150 - z1 * 0.55);
+      return { x: cx + x0 * persp, y: cy + y1 * persp, z: z1, persp: persp, env: env, rad: rad };
+    }
+
+    function drawHelixHalf(strand, rotY, tilt, cx, cy, front, now){
+      var segs = 260;
+      var isGold = strand === 1;
+      var glowRGB = isGold ? '255,228,162' : '142,226,255';
+      var coreRGB = isGold ? '255,248,228' : '212,248,255';
+      var runs = [], cur = null, prevPt = null;
+      for (var i = 0; i <= segs; i++) {
+        var u = i / segs;
+        var pt = projectHelix(u, strand, rotY, tilt, cx, cy, 1);
+        var inFront = pt.z >= 0;
+        var item = { x: pt.x, y: pt.y, z: pt.z, u: u };
+        if (inFront === front) {
+          if (!cur) { cur = []; if (prevPt) cur.push(prevPt); runs.push(cur); }
+          cur.push(item);
+        } else if (cur) {
+          cur.push(item);
+          cur = null;
         }
-        var depth = _clamp((z2 + R) / (2 * R), 0, 1);
-        var tw = 0.5 + 0.5 * Math.sin(now * 2 + n.ph);
-        ctx.fillStyle = n.gold ? 'rgba(229,200,144,' + (0.14 + depth * 0.34 * tw).toFixed(3) + ')' : 'rgba(90,224,255,' + (0.12 + depth * 0.32 * tw).toFixed(3) + ')';
-        ctx.beginPath(); ctx.arc(px, py, n.r * (0.7 + depth * 0.65), 0, _TAU); ctx.fill();
+        prevPt = item;
+      }
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      for (var r = 0; r < runs.length; r++) {
+        var pts = runs[r];
+        if (pts.length < 2) continue;
+        var avgU = pts[Math.floor(pts.length / 2)].u;
+        var endFade = Math.pow(Math.sin(avgU * Math.PI), 0.32);
+        var pulse = 0.92 + 0.08 * Math.sin(now * 2.0 + strand * 2.2 + r);
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (var j = 1; j < pts.length; j++) ctx.lineTo(pts[j].x, pts[j].y);
+        // soft wide optical halo
+        ctx.strokeStyle = 'rgba(' + glowRGB + ',' + ((front ? 0.22 : 0.08) * endFade * pulse).toFixed(3) + ')';
+        ctx.lineWidth = front ? 12 : 6.5;
+        ctx.stroke();
+        // medium glow sheath
+        ctx.strokeStyle = 'rgba(' + glowRGB + ',' + ((front ? 0.44 : 0.16) * endFade * pulse).toFixed(3) + ')';
+        ctx.lineWidth = front ? 5.2 : 3.2;
+        ctx.stroke();
+        // crisp laser-smooth optical core
+        ctx.strokeStyle = 'rgba(' + coreRGB + ',' + ((front ? 0.95 : 0.36) * endFade * pulse).toFixed(3) + ')';
+        ctx.lineWidth = front ? 2.4 : 1.5;
+        ctx.stroke();
+      }
+    }
+
+    function drawSphere(cx, cy, R){
+      // ambient outer aura
+      var aura = ctx.createRadialGradient(cx, cy, R * 0.4, cx, cy, R * 2.55);
+      aura.addColorStop(0, 'rgba(72,145,180,.14)');
+      aura.addColorStop(0.45, 'rgba(229,200,144,.045)');
+      aura.addColorStop(1, 'rgba(5,8,20,0)');
+      ctx.fillStyle = aura; ctx.beginPath(); ctx.arc(cx, cy, R * 2.55, 0, _TAU); ctx.fill();
+
+      // sculpted obsidian sphere matching Blender optical look
+      var sg = ctx.createRadialGradient(cx - R * 0.28, cy - R * 0.34, R * 0.08, cx + R * 0.1, cy + R * 0.1, R * 1.06);
+      sg.addColorStop(0, '#363b42');
+      sg.addColorStop(0.32, '#1e242c');
+      sg.addColorStop(0.68, '#10151d');
+      sg.addColorStop(0.92, '#22211d');
+      sg.addColorStop(1, '#312b20');
+      ctx.fillStyle = sg;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, _TAU); ctx.fill();
+
+      // subtle warm bounce on lower-right limb + cool rim on upper-left limb
+      ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, _TAU); ctx.clip();
+      var warmBounce = ctx.createRadialGradient(cx + R * 0.52, cy + R * 0.56, R * 0.05, cx + R * 0.38, cy + R * 0.42, R * 0.95);
+      warmBounce.addColorStop(0, 'rgba(229,192,126,.28)');
+      warmBounce.addColorStop(0.55, 'rgba(180,145,92,.06)');
+      warmBounce.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = warmBounce; ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+
+      var coolRim = ctx.createRadialGradient(cx - R * 0.55, cy - R * 0.48, R * 0.05, cx - R * 0.3, cy - R * 0.25, R * 0.85);
+      coolRim.addColorStop(0, 'rgba(130,218,242,.18)');
+      coolRim.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = coolRim; ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+      ctx.restore();
+
+      // delicate optical edge highlight
+      ctx.strokeStyle = 'rgba(210,228,242,.16)';
+      ctx.lineWidth = 1.1;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, _TAU); ctx.stroke();
+    }
+
+    function draw(now){
+      mx += (tmx - mx) * 0.06; my += (tmy - my) * 0.06;
+      var cx = 1424 + (mx - 1424) * 0.018;
+      var cy = 489 + (my - 489) * 0.018;
+      var rotY = now * 0.42;
+      var tilt = 0.23 + (my - 489) * 0.00018;
+      ctx.clearRect(0, 0, 1920, 1080);
+
+      // outer gyroscope rings
+      ctx.save();
+      ctx.strokeStyle = 'rgba(232,242,250,.72)'; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.arc(cx, cy, 340, 0, _TAU); ctx.stroke();
+      ctx.strokeStyle = 'rgba(180,212,232,.36)'; ctx.lineWidth = 1.1;
+      ctx.beginPath(); ctx.ellipse(cx, cy, 304, 300, Math.sin(now * 0.12) * 0.08, 0, _TAU); ctx.stroke();
+      ctx.restore();
+
+      // back-half double helix ribbons (behind sphere)
+      drawHelixHalf(0, rotY, tilt, cx, cy, false, now);
+      drawHelixHalf(1, rotY, tilt, cx, cy, false, now);
+
+      // subtle faint inner meridian ring behind sphere
+      ctx.strokeStyle = 'rgba(159,232,255,.10)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(cx, cy, 146, 0, _TAU); ctx.stroke();
+
+      // central obsidian sphere
+      drawSphere(cx, cy, 104);
+
+      // front-half double helix ribbons (passing cleanly in front of sphere)
+      drawHelixHalf(0, rotY, tilt, cx, cy, true, now);
+      drawHelixHalf(1, rotY, tilt, cx, cy, true, now);
+
+      // drifting stardust & helix particles with gentle cursor repulsion
+      for (var i = 0; i < dust.length; i++) {
+        var d = dust[i], px, py, depth = 0.65;
+        if (d.isHelix) {
+          var hp = projectHelix(d.u, d.s, rotY + d.angOff + now * 0.04, tilt, cx, cy, 1 + d.rOff / 320);
+          px = hp.x; py = hp.y + d.yOff;
+          depth = _clamp((hp.z + 310) / 620, 0, 1);
+          // hide back particles directly occluded by the obsidian sphere
+          if (hp.z < 0 && Math.hypot(px - cx, py - cy) < 103) continue;
+        } else {
+          px = d.gx + Math.sin(now * 0.25 + d.ph) * 6;
+          py = d.gy + Math.cos(now * 0.2 + d.ph) * 6;
+          depth = 0.45;
+        }
+        if (inside) {
+          var dx = px - mx, dy = py - my, dist = Math.hypot(dx, dy);
+          if (dist < 180) { var f = (1 - dist / 180) * 14; px += dx / (dist + 1) * f; py += dy / (dist + 1) * f; }
+        }
+        var tw = 0.55 + 0.45 * Math.sin(now * 2.2 + d.ph);
+        var a = (0.18 + depth * 0.68) * tw;
+        ctx.fillStyle = d.gold ? 'rgba(255,244,218,' + a.toFixed(3) + ')' : 'rgba(205,244,255,' + a.toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(px, py, d.r * (0.65 + depth * 0.55), 0, _TAU); ctx.fill();
       }
     }
     _scenes[0] = { tick: draw };

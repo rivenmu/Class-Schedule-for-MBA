@@ -46,8 +46,9 @@ img{display:block}
    01 · COVER
    ------------------------------------------------------------ */
 .slide-cover{background:radial-gradient(62% 78% at 71% 48%, #0c1b36 0%, #050814 58%, #03050b 100%)}
-.cover-art{position:absolute;left:820px;top:152px;width:1200px;height:675px;pointer-events:none;
+.cover-art{position:absolute;left:820px;top:152px;width:1200px;height:675px;pointer-events:none;opacity:0;
   -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 30%);mask-image:linear-gradient(90deg,transparent 0%,#000 30%)}
+.cover-canvas{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none;z-index:2;opacity:1}
 .cover-head{position:absolute;left:96px;top:104px;z-index:4;pointer-events:none}
 .cover-kicker{font-size:18px;font-weight:500;letter-spacing:.32em;color:var(--gold);opacity:.85;margin-bottom:32px}
 .cover-title{font-family:var(--serif);font-weight:900;font-size:122px;line-height:1.1;letter-spacing:.005em;color:#f7fbff}
@@ -66,7 +67,6 @@ img{display:block}
 .cover-sing .pulse{position:absolute;left:50%;top:50%;width:240px;height:240px;margin:-120px 0 0 -120px;border-radius:50%;border:1px solid rgba(159,232,255,.28);pointer-events:none;transition:border-color .35s ease}
 .cover-sing-glow{position:absolute;left:50%;top:50%;width:140px;height:140px;margin:-70px 0 0 -70px;border-radius:50%;background:radial-gradient(circle,rgba(159,232,255,.16),rgba(229,200,144,.08) 45%,transparent 72%);opacity:.4;transition:opacity .35s ease,transform .35s ease;pointer-events:none}
 .cover-sing:hover .cover-sing-glow{opacity:1;transform:scale(1.35)}
-.cover-canvas{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none;z-index:2;opacity:.75}
 .slide-cover.is-active .cover-sing .pulse{animation:singPulse 4.6s ease-out infinite}
 .slide-cover.is-active .cover-sing .pulse.p2{animation-delay:2.3s}
 @keyframes singPulse{0%{transform:scale(.72);opacity:.7}70%{opacity:.08}100%{transform:scale(1.55);opacity:0}}
@@ -82,7 +82,7 @@ img{display:block}
 .slide-cover.is-active .cover-title .line:nth-child(2){animation-delay:.12s}
 .slide-cover.is-active .cover-sub{animation:coverRise 1s .42s cubic-bezier(.16,.84,.24,1) both}
 .slide-cover.is-active .cover-meta{animation:coverRise 1s .62s cubic-bezier(.16,.84,.24,1) both}
-.slide-cover.is-active .cover-art{animation:coverArtIn 1.8s .08s cubic-bezier(.22,.8,.24,1) both}
+.slide-cover.is-active .cover-canvas{animation:coverArtIn 1.4s .06s cubic-bezier(.22,.8,.24,1) both}
 .slide-cover.is-active .cover-cta{animation:coverRise .9s .95s cubic-bezier(.16,.84,.24,1) both}
 @keyframes coverLineIn{0%{opacity:0;transform:translateY(30px);filter:blur(12px)}100%{opacity:1;transform:none;filter:blur(0)}}
 @keyframes coverRise{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:none}}
@@ -179,6 +179,8 @@ img{display:block}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.001ms!important;transition-delay:0s!important}
   .cover-sing .pulse{display:none}
+  .cover-art{opacity:1}
+  .cover-canvas{display:none!important}
   .mobius-video{display:none!important}
 }
 </style>
