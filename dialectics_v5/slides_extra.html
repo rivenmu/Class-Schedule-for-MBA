@@ -22,9 +22,9 @@
           <span class="s02-p"><b>好莱坞编剧大罢工</b>抗议 AI 替代创作，国内多家公司缩减初级设计与文案岗位——工具越来越强，<b>人的位置却越来越模糊</b>。</span>
         </button>
       </div>
-      <div class="s02-dial" aria-hidden="true">
-        <i class="s02-ring r1"></i><i class="s02-ring r2"></i><i class="s02-ring r3"></i>
-        <i class="s02-orbit o1"></i><i class="s02-orbit o2"></i><i class="s02-orbit o3"></i>
+      <div class="s02-dial" id="s02Dial" data-focus="0" aria-hidden="true">
+        <i class="s02-ring r1" data-ring="0"></i><i class="s02-ring r2" data-ring="1"></i><i class="s02-ring r3" data-ring="2"></i>
+        <i class="s02-orbit o1" data-ring="0"></i><i class="s02-orbit o2" data-ring="1"></i><i class="s02-orbit o3" data-ring="2"></i>
         <div class="s02-core"><small>破题坐标</small><b>自然辩证法</b><em id="s02DialTag">工具与效率</em></div>
       </div>
       <p class="s02-foot">不是三条孤立的新闻：它们分别指向<b>技术的本质</b>、<b>认知的边界</b>，以及<b>人在技术面前的选择</b>。</p>
@@ -32,6 +32,7 @@
 
     <!-- ================= 03 · 图灵盲测（深） ================= -->
     <section class="slide s03 tone-dark" aria-label="图灵盲测：AI 写得越来越像人，人的独特性还剩什么？" aria-hidden="true">
+      <canvas class="s03-radar" id="s03Radar" aria-hidden="true"></canvas>
       <h2 class="s03-title display">AI 写得越来越像人，<br>人的独特性还剩什么？</h2>
       <div class="s03-rounds" role="tablist" aria-label="盲测主题">
         <button class="s03-round is-on" type="button" data-round="0" role="tab" aria-selected="true">情书</button>
@@ -66,19 +67,24 @@
 
     <!-- ================= 04 · 集体大脑（浅） ================= -->
     <section class="slide s04 tone-light" aria-label="一般智力：马克思 1858 年就说过的集体大脑" aria-hidden="true">
-      <canvas class="s04-flow" id="s04Flow" aria-hidden="true"></canvas>
+      <canvas class="s04-inject" id="s04Inject" aria-hidden="true"></canvas>
       <h2 class="s04-title display">AI 为什么这么像人？</h2>
       <p class="s04-sub">马克思 1858 年就说过的“集体大脑”</p>
-      <div class="s04-col s04-left">
+      <div class="s04-col s04-left glass-card">
         <div class="s04-k">马克思《机器论片断》</div>
         <div class="s04-year">1858</div>
         <h3>“一般智力”<br>全人类的集体大脑</h3>
         <p>以前蒸汽机替代的是人的体力；未来全人类几千年攒下的<b>知识、语言和经验</b>，会被直接打包进机器里，变成谁都能调用的“集体大脑”，直接创造财富。</p>
         <p class="s04-small">马克思早在 1858 年就看透了自动机器背后凝固的集体智慧——今天，这个预言在算力芯片里变成了现实。</p>
       </div>
+      <div class="s04-bridge" aria-hidden="true">
+        <canvas class="s04-flow" id="s04Flow"></canvas>
+        <span class="s04-bridge-tag">知识压缩 → 算力调用</span>
+      </div>
       <button class="s04-fire" id="s04Fire" type="button" aria-pressed="false">激活一般智力</button>
       <div class="s04-mult" id="s04Mult">1×<small>生产力跃迁</small></div>
-      <div class="s04-col s04-right">
+      <div class="s04-col s04-right" id="s04Right">
+        <canvas class="s04-cloud" id="s04Cloud" aria-hidden="true"></canvas>
         <div class="s04-k">大模型的商业现实</div>
         <div class="s04-year">2026</div>
         <h3><span class="s04-big">3</span> 人 AI 团队 <small>=</small> 过去 <span class="s04-big">30</span> 人部门</h3>
@@ -120,18 +126,37 @@
             <span class="ds">从被动对话转向自主规划，具备代码工程、工具调用与长链路执行能力。</span>
           </button>
         </div>
-        <div class="s05-chart" aria-hidden="true">
-          <svg viewBox="0 0 1300 138" preserveAspectRatio="none">
-            <defs><linearGradient id="s05g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38e8ff" stop-opacity=".25"/><stop offset=".55" stop-color="#8bdff5"/><stop offset="1" stop-color="#e5c890"/></linearGradient></defs>
-            <line x1="0" y1="118" x2="1300" y2="118"/><line x1="0" y1="80" x2="1300" y2="80"/><line x1="0" y1="42" x2="1300" y2="42"/>
-            <path class="s05-ghost" d="M0,117 C180,116 390,114 640,110 C820,104 905,93 975,64 C1045,37 1110,26 1180,18 C1220,15 1260,13 1300,12"/>
-            <path class="s05-curve" id="s05Curve" d="M0,117 C180,116 390,114 640,110 C820,104 905,93 975,64 C1045,37 1110,26 1180,18 C1220,15 1260,13 1300,12"/>
-            <circle class="s05-dot" id="s05Dot" cx="0" cy="117" r="5"/>
-          </svg>
+        <div class="s05-viz">
+          <div class="s05-net-wrap" aria-hidden="true">
+            <canvas class="s05-net" id="s05Net"></canvas>
+            <span class="s05-viz-cap">涌现连接网络 · 跨 70% 触发临界点亮</span>
+          </div>
+          <div class="s05-chart" aria-hidden="true">
+            <svg viewBox="0 0 640 280">
+              <defs>
+                <linearGradient id="s05g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38e8ff" stop-opacity=".35"/><stop offset=".6" stop-color="#38e8ff"/><stop offset="1" stop-color="#e5c890"/></linearGradient>
+                <linearGradient id="s05a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38e8ff" stop-opacity=".16"/><stop offset="1" stop-color="#38e8ff" stop-opacity="0"/></linearGradient>
+              </defs>
+              <line x1="0" y1="244" x2="640" y2="244"/><line x1="0" y1="168" x2="640" y2="168"/><line x1="0" y1="92" x2="640" y2="92"/>
+              <line class="s05-thrline" x1="448" y1="18" x2="448" y2="244"/>
+              <text class="s05-thrlbl" x="456" y="34">70% 临界跃迁</text>
+              <text class="s05-axlbl" x="0" y="268">2017</text>
+              <text class="s05-axlbl" x="190" y="268">2022</text>
+              <text class="s05-axlbl" x="424" y="268">2025</text>
+              <text class="s05-axlbl" x="606" y="268">2026</text>
+              <path class="s05-area" d="M0,240 C190,238 330,230 412,190 C464,162 492,82 532,48 C568,28 606,24 640,22 L640,244 L0,244 Z"/>
+              <path class="s05-ghost" d="M0,240 C190,238 330,230 412,190 C464,162 492,82 532,48 C568,28 606,24 640,22"/>
+              <path class="s05-curve" id="s05Curve" d="M0,240 C190,238 330,230 412,190 C464,162 492,82 532,48 C568,28 606,24 640,22"/>
+              <circle class="s05-dot" id="s05Dot" cx="0" cy="240" r="6"/>
+            </svg>
+          </div>
         </div>
         <div class="s05-ctl">
           <span class="lbl">累计参数 · 数据 · 算力</span>
-          <input class="s05-range" id="s05Range" type="range" min="0" max="100" value="12" aria-label="参数规模">
+          <div class="s05-track-wrap">
+            <input class="s05-range" id="s05Range" type="range" min="0" max="100" value="12" aria-label="参数规模">
+            <i class="s05-thr" aria-hidden="true"></i>
+          </div>
           <span class="s05-val" id="s05Val">12%</span>
         </div>
       </div>
@@ -142,32 +167,39 @@
           <h3>T = 0.0 只选最大概率词，严谨但死板；T = 1.5 概率铺平触发“AI 幻觉”——胡说八道与人类创意底层同源。</h3>
         </div>
         <div class="s05-tempmain">
-          <div>
+          <div class="s05-bars-col">
             <div class="s05-bars" id="s05Bars" aria-hidden="true"></div>
             <p class="s05-bars-cap">下一词的概率分布</p>
           </div>
           <div class="s05-refs" id="s05Trefs">
             <div class="s05-tref" data-z="0"><b>0.0 · 秩序极<span>绝对确定</span></b><p>只挑最高概率词，零出错但像冷血审计报告，毫无灵气。</p></div>
             <div class="s05-tref is-on" data-z="1"><b>0.7 · 张力区<span>辩证平衡</span></b><p>确定性与随机性动态共振，兼顾事实准确与表达鲜活。</p></div>
-            <div class="s05-tref" data-z="2"><b>1.5 · 幻觉极<span>高随机发散</span></b><p>概率分布铺平，创意爆发与“一本正经胡说八道”同一开关。</p></div>
+            <div class="s05-tref danger" data-z="2"><b>1.5 · 幻觉极<span>高随机发散</span></b><p>概率分布铺平，创意爆发与“一本正经胡说八道”同一开关。</p></div>
           </div>
-          <div class="s05-preview">
+          <div class="s05-preview glass-card">
             <p class="tagline">MBA 季度复盘实时生成</p>
             <p><span id="s05Typed">本季度核心指标稳中有进，业务基本跑通；下季度重点抓质量与节奏。</span><i class="caret" aria-hidden="true"></i></p>
           </div>
         </div>
         <div class="s05-ctl">
           <span class="lbl">Temperature 温度</span>
-          <input class="s05-trange" id="s05Temp" type="range" min="0" max="1.5" step="0.01" value="0.7" aria-label="Temperature 温度">
+          <div class="s05-track-wrap">
+            <input class="s05-trange" id="s05Temp" type="range" min="0" max="1.5" step="0.01" value="0.7" aria-label="Temperature 温度">
+            <div class="s05-ticks"><span style="left:0">0.0</span><span style="left:46.7%">0.7</span><span style="left:100%">1.5</span></div>
+          </div>
           <span class="s05-tval" id="s05TVal">0.70</span>
         </div>
       </div>
 
+      <canvas class="s05-osc" id="s05Osc" aria-hidden="true"></canvas>
+      <div class="s05-spec" id="s05Spec" aria-hidden="true"></div>
       <p class="s05-concl" id="s05Concl"><b>规律结论</b>量变积累触发阶段性跃迁，确定性与随机性的拉扯孕育出创造力。</p>
     </section>
 
     <!-- ================= 06 · 黑箱找茬（深） ================= -->
     <section class="slide s06 tone-dark" aria-label="相关性不等于因果理解：黑箱找茬" aria-hidden="true">
+      <canvas class="s06-helix" id="s06Helix" aria-hidden="true"></canvas>
+      <canvas class="s06-rain" id="s06Rain" aria-hidden="true"></canvas>
       <h2 class="s06-title display">相关性不等于因果理解：<br>为什么“过程”比“猜对答案”更重要？</h2>
       <div class="s06-left">
         <p class="s06-k">自然辩证法认识论 · 过程优先</p>
@@ -180,17 +212,17 @@
         <span class="s06-hint">悬停样本：透视黑箱浮点权重</span>
       </div>
       <div class="s06-grid" id="s06Grid" aria-label="四张黑箱分类样本">
-        <article class="s06-card sn" data-name="sn1">
+        <article class="s06-card sn w1" data-name="sn1">
           <div class="s06-scene"></div><div class="s06-heatlayer"></div>
           <svg class="s06-animal" viewBox="0 0 100 100" aria-hidden="true"><path d="M18 74c2-18 13-30 29-30 4-10 6-17 6-17l10 11 12-9-2 17c9 6 14 16 14 28"/><path d="M46 62l-4 9M66 62l4 9"/><circle cx="55" cy="52" r="1.5"/><circle cx="69" cy="50" r="1.5"/></svg>
           <span class="s06-label">狼 · 99.1%</span><span class="s06-note">高权重：背景白雪</span>
         </article>
-        <article class="s06-card sn" data-name="sn2">
+        <article class="s06-card sn w2" data-name="sn2">
           <div class="s06-scene"></div><div class="s06-heatlayer"></div>
           <svg class="s06-animal" viewBox="0 0 100 100" aria-hidden="true"><path d="M18 74c2-18 13-30 29-30 4-10 6-17 6-17l10 11 12-9-2 17c9 6 14 16 14 28"/><path d="M46 62l-4 9M66 62l4 9"/><circle cx="55" cy="52" r="1.5"/><circle cx="69" cy="50" r="1.5"/></svg>
           <span class="s06-label">狼 · 98.4%</span><span class="s06-note">高权重：背景白雪</span>
         </article>
-        <article class="s06-card sn" data-name="sn3">
+        <article class="s06-card sn w3" data-name="sn3">
           <div class="s06-scene"></div><div class="s06-heatlayer"></div>
           <svg class="s06-animal" viewBox="0 0 100 100" aria-hidden="true"><path d="M18 74c2-18 13-30 29-30 4-10 6-17 6-17l10 11 12-9-2 17c9 6 14 16 14 28"/><path d="M46 62l-4 9M66 62l4 9"/><circle cx="55" cy="52" r="1.5"/><circle cx="69" cy="50" r="1.5"/></svg>
           <span class="s06-label">狼 · 98.9%</span><span class="s06-note">高权重：背景白雪</span>
@@ -201,7 +233,8 @@
           <span class="s06-label">哈士奇 · 97.4%</span><span class="s06-note">背景草地</span>
         </article>
       </div>
-      <div class="s06-loupe" id="s06Loupe" aria-hidden="true"><div class="s06-loupe-grid" id="s06LoupeGrid"></div></div>
+      <canvas class="s06-loupe-cv" id="s06LoupeCv" aria-hidden="true"></canvas>
+      <div class="s06-ring" id="s06Ring" aria-hidden="true"></div>
       <p class="s06-take" id="s06Take"><b>思考提示</b><span>仔细看画面：除了动物本身，还有什么最显眼的规律？悬停样本可透视黑箱浮点权重。</span></p>
     </section>
 
@@ -210,7 +243,7 @@
       <canvas class="s07-canvas" id="s07Canvas" aria-hidden="true"></canvas>
       <div class="s07-scrim" aria-hidden="true"></div>
       <h2 class="s07-title display">科学与哲学的关系：<br>真正的大突破，往往始于“敢质疑常识”</h2>
-      <div class="s07-copy">
+      <div class="s07-copy glass-card" id="s07Copy">
         <p class="s07-k" id="s07K">在旧规则里精算 · 牛顿时代 / 柯达与诺基亚</p>
         <h3 id="s07H">把既定规则做到 99 分</h3>
         <p id="s07P">柯达把胶卷画质做到极致，诺基亚把按键手机做得摔不坏——这是优秀的<b>工程与科学执行</b>。</p>
@@ -263,6 +296,7 @@
           </div>
         </div>
       </div>
+      <canvas class="s08-ecg" id="s08Ecg" aria-hidden="true"></canvas>
       <p class="s08-take" id="s08Take"><b>哲学思辨</b>当效率成为唯一指标，工具究竟是在解放人，还是在重新奴役人？</p>
     </section>
 
@@ -299,32 +333,7 @@
       <h2 class="s10-title display">在 AI 时代，哲学是企业管理者的必修课</h2>
       <p class="s10-story"><b>脱口秀反转</b>　脱口秀演员于祥宇曾从计算机转读哲学系，当年被调侃“毕业即失业”；放到 AI 时代，当年被笑“没用”的哲学思维，反而成了管理者的硬通货。</p>
       <div class="s10-prism" aria-hidden="true">
-        <svg viewBox="0 0 660 450" role="presentation">
-          <defs>
-            <linearGradient id="s10Glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".45" stop-color="#b8dbe5" stop-opacity=".62"/><stop offset="1" stop-color="#7fb4c6" stop-opacity=".35"/></linearGradient>
-            <linearGradient id="s10BeamIn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#366f8d" stop-opacity="0"/><stop offset="1" stop-color="#366f8d" stop-opacity=".65"/></linearGradient>
-            <linearGradient id="s10Ray1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2aaacb"/><stop offset="1" stop-color="#2aaacb" stop-opacity="0"/></linearGradient>
-            <linearGradient id="s10Ray2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#45b089"/><stop offset="1" stop-color="#45b089" stop-opacity="0"/></linearGradient>
-            <linearGradient id="s10Ray3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c18a3f"/><stop offset="1" stop-color="#c18a3f" stop-opacity="0"/></linearGradient>
-            <linearGradient id="s10Ray4" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7765b6"/><stop offset="1" stop-color="#7765b6" stop-opacity="0"/></linearGradient>
-            <filter id="s10Soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
-          </defs>
-          <path d="M0 211 L276 211" stroke="#2d637d" stroke-width="2" opacity=".55"/>
-          <path d="M0 211 L276 211" stroke="#2d637d" stroke-width="12" opacity=".1" filter="url(#s10Soft)"/>
-          <polygon points="312,54 472,340 152,340" fill="url(#s10Glass)" stroke="#618b9c" stroke-width="1.5"/>
-          <polygon points="312,54 472,340 312,340" fill="#7ab7cb" opacity=".16"/>
-          <line x1="312" y1="54" x2="312" y2="340" stroke="#416f85" stroke-width="1" opacity=".5"/>
-          <line x1="312" y1="54" x2="152" y2="340" stroke="#ffffff" stroke-width="2" opacity=".8"/>
-          <line x1="276" y1="211" x2="312" y2="211" stroke="#d7f2fb" stroke-width="2"/>
-          <path d="M312 211 L612 96" stroke="url(#s10Ray1)" stroke-width="3"/>
-          <path d="M312 211 L612 171" stroke="url(#s10Ray2)" stroke-width="3"/>
-          <path d="M312 211 L612 247" stroke="url(#s10Ray3)" stroke-width="3"/>
-          <path d="M312 211 L612 324" stroke="url(#s10Ray4)" stroke-width="3"/>
-          <path d="M312 211 L612 96" stroke="#6dd6ed" stroke-width="14" opacity=".1" filter="url(#s10Soft)"/>
-          <path d="M312 211 L612 326" stroke="#9e8bda" stroke-width="14" opacity=".1" filter="url(#s10Soft)"/>
-          <circle cx="312" cy="211" r="16" fill="#eaf9ff" opacity=".65" filter="url(#s10Soft)"/>
-          <circle cx="276" cy="211" r="3" fill="#1e596f" opacity=".65"/>
-        </svg>
+        <canvas class="s10-prism-cv" id="s10PrismCv"></canvas>
       </div>
       <p class="s10-prism-caption">一束问题入射，四种判断析出</p>
       <div class="s10-qs" id="s10Qs">
@@ -350,6 +359,7 @@
 
     <!-- ================= 11 · 人文底色（深） ================= -->
     <section class="slide s11 tone-dark" aria-label="回到科学的人文底色：读孟建伟教授著作的两点启发" aria-hidden="true">
+      <canvas class="s11-fluid" id="s11Fluid" aria-hidden="true"></canvas>
       <div class="s11-warmglow" aria-hidden="true"></div>
       <h2 class="s11-title display">回到科学的人文底色：<br>读孟建伟教授著作的两点启发</h2>
       <p class="s11-sub">从科学文化哲学出发，重新理解技术、人文与人类智慧的边界</p>
@@ -391,6 +401,7 @@
 
     <!-- ================= 12 · 我眼里的哲学（浅） ================= -->
     <section class="slide s12 tone-light" aria-label="回到我自己：我眼里的哲学" aria-hidden="true">
+      <canvas class="s12-canvas" id="s12Canvas" aria-hidden="true"></canvas>
       <h2 class="s12-title display">回到我自己：我眼里的“哲学”是什么？</h2>
       <p class="s12-sub">在 MBA 的高压工作与技术焦虑里，哲学如何让我更清醒</p>
       <div class="s12-tabs" role="tablist" aria-label="三副眼镜">
@@ -442,8 +453,10 @@
     </section>
 
     <!-- ================= deck UI & overview ================= -->
+    <div class="laser-layer" id="laserLayer" aria-hidden="true"><canvas id="laserCanvas"></canvas></div>
     <div class="deck-ui" id="deckUI">
       <div class="ui-right">
+        <button class="ui-laser" id="laserBtn" type="button" aria-pressed="false" title="激光笔 (L)">激光 L</button>
         <button class="ui-btn" id="deckPrev" type="button" aria-label="上一页">‹</button>
         <span class="ui-num"><b id="pageNow">01</b> / <span id="pageAll">14</span></span>
         <button class="ui-btn" id="deckNext" type="button" aria-label="下一页">›</button>
@@ -453,6 +466,6 @@
     <div class="deck-progress" aria-hidden="true"><i id="progressBar"></i></div>
     <div class="deck-overview" id="deckOverview" aria-hidden="true" role="dialog">
       <h3>十四个问题</h3>
-      <p class="ov-sub">← → 翻页　·　O 关闭　·　点击任意一页直达</p>
+      <p class="ov-sub">← → 翻页　·　O 总览　·　L 激光笔　·　R 重置本页　·　F 全屏</p>
       <div class="ov-grid" id="ovGrid"></div>
     </div>

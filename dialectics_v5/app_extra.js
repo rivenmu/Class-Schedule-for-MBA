@@ -1,9 +1,12 @@
 
   /* ==================================================================
-     V5 FULL DECK · scenes, navigation, overview
+     V5 FULL DECK · full animation, hover & interaction parity
      ================================================================== */
   var _qa = function(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
   var _clamp = function(v, a, b){ return Math.min(b, Math.max(a, v)); };
+  var _lerp = function(a, b, t){ return a + (b - a) * t; };
+  var _rand = function(a, b){ return a + Math.random() * (b - a); };
+  var _TAU = Math.PI * 2;
   var _scenes = {};
   var _ovOpen = false, _ovBuilt = false;
   var _pageNow = document.getElementById('pageNow');
@@ -12,7 +15,82 @@
   var _deckNext = document.getElementById('deckNext');
   var _deckOvBtn = document.getElementById('deckOvBtn');
   var _overview = document.getElementById('deckOverview');
+  var _aurora = document.getElementById('auroraScan');
+  var _laserBtn = document.getElementById('laserBtn');
+  var _laserCv = document.getElementById('laserCanvas');
+  var _laserCtx = _laserCv ? _laserCv.getContext('2d') : null;
+  var _laserOn = false, _laserVisible = false, _laserDirty = false, _laserHideAt = 0;
+  var _laserPos = { x: 960, y: 540 }, _laserTrail = [];
+  if (_laserCv) { _laserCv.width = 1920; _laserCv.height = 1080; }
+
   var _ovTitles = ['当 AI 接管答案，我们还需要哲学吗？','三个怪象：越省时越忙碌？','图灵盲测：人的独特性还剩什么？','一般智力：全人类的集体大脑','自然辩证法的两条规律','黑箱找茬：相关性不等于因果','科学与哲学：敢质疑常识','MBA 道德驾驶舱','独立思考：用 AI，还是被 AI 驯化？','哲学是企业管理者的必修课','科学的人文底色：孟建伟的两点启发','我眼里的“哲学”是什么？','人机融合智慧','致敬思想，永葆好奇'];
+
+  function _pulseAurora(){
+    if (!_aurora || reduceMotion()) return;
+    _aurora.classList.remove('on');
+    void _aurora.offsetWidth;
+    _aurora.classList.add('on');
+  }
+
+  function _toggleFullscreen(){
+    if (!document.fullscreenElement) {
+      if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function(){});
+    } else if (document.exitFullscreen) {
+      document.exitFullscreen().catch(function(){});
+    }
+  }
+
+  function _toggleLaser(force){
+    _laserOn = typeof force === 'boolean' ? force : !_laserOn;
+    document.body.classList.toggle('laser-mode', _laserOn);
+    if (_laserBtn) { _laserBtn.classList.toggle('on', _laserOn); _laserBtn.setAttribute('aria-pressed', _laserOn ? 'true' : 'false'); }
+    if (!_laserOn) {
+      _laserVisible = false; _laserTrail = []; _laserHideAt = 0;
+      if (_laserDirty && _laserCtx) { _laserCtx.clearRect(0, 0, 1920, 1080); _laserDirty = false; }
+    }
+  }
+  function _drawLaser(now){
+    if (!_laserCtx) return;
+    if (!_laserOn && !_laserVisible && _laserTrail.length === 0) return;
+    var alive = _laserVisible || now < _laserHideAt;
+    _laserTrail = _laserTrail.filter(function(p){ return now - p.t < 520; });
+    if (!alive && _laserTrail.length === 0) {
+      if (_laserDirty) { _laserCtx.clearRect(0, 0, 1920, 1080); _laserDirty = false; }
+      return;
+    }
+    _laserCtx.clearRect(0, 0, 1920, 1080);
+    _laserDirty = true;
+    var n = _laserTrail.length;
+    for (var i = 0; i < n; i++) {
+      var p = _laserTrail[i];
+      var age = 1 - (now - p.t) / 520;
+      if (age <= 0) continue;
+      var a = age * (i / Math.max(1, n - 1)) * 0.52;
+      _laserCtx.fillStyle = 'rgba(244,63,94,' + a.toFixed(3) + ')';
+      _laserCtx.beginPath(); _laserCtx.arc(p.x, p.y, 3 + age * 5, 0, _TAU); _laserCtx.fill();
+    }
+    if (_laserVisible || (n && now - _laserTrail[n - 1].t < 400)) {
+      var g = _laserCtx.createRadialGradient(_laserPos.x, _laserPos.y, 0, _laserPos.x, _laserPos.y, 42);
+      g.addColorStop(0, 'rgba(255,255,255,0.95)');
+      g.addColorStop(0.18, 'rgba(255,140,160,0.9)');
+      g.addColorStop(0.5, 'rgba(244,63,94,0.35)');
+      g.addColorStop(1, 'rgba(244,63,94,0)');
+      _laserCtx.fillStyle = g;
+      _laserCtx.beginPath(); _laserCtx.arc(_laserPos.x, _laserPos.y, 42, 0, _TAU); _laserCtx.fill();
+    }
+  }
+  if (_laserBtn) _laserBtn.addEventListener('click', function(){ _toggleLaser(); });
+  stage.addEventListener('pointermove', function(e){
+    if (!_laserOn) return;
+    var p = toStageCoords(e.clientX, e.clientY);
+    _laserPos.x = p.x; _laserPos.y = p.y; _laserVisible = true;
+    _laserTrail.push({ x: p.x, y: p.y, t: performance.now() });
+    if (_laserTrail.length > 26) _laserTrail.shift();
+  });
+  stage.addEventListener('pointerleave', function(){
+    if (!_laserOn) return;
+    _laserVisible = false; _laserHideAt = performance.now() + 400;
+  });
 
   function _buildOverview(){
     if (_ovBuilt) return; _ovBuilt = true;
@@ -36,6 +114,7 @@
     _qa('.ov-item', _overview).forEach(function(el, i){ el.classList.toggle('is-current', i === current); });
     if (_ovOpen) { var cur = _overview.querySelector('.ov-item.is-current'); if (cur) cur.focus(); }
   }
+  var _prevSlideIdx = -1;
   function _go(i){
     i = _clamp(i, 0, slides.length - 1);
     if (i === current || busy) return;
@@ -51,6 +130,12 @@
   if (_overview) _overview.addEventListener('click', function(e){ if (e.target === _overview) _setOverview(false); });
 
   function afterActivate(i){
+    if (_prevSlideIdx >= 0 && _prevSlideIdx !== i) {
+      var prevSc = _scenes[_prevSlideIdx];
+      if (prevSc && prevSc.exit) { try { prevSc.exit(); } catch (err) {} }
+      if (!reduceMotion()) _pulseAurora();
+    }
+    _prevSlideIdx = i;
     var s = slides[i];
     if (!s) return;
     stage.dataset.tone = (i === 12) ? 'split' : (s.classList.contains('tone-light') ? 'light' : 'dark');
@@ -59,10 +144,18 @@
     if (_deckPrev) _deckPrev.disabled = i === 0;
     if (_deckNext) _deckNext.disabled = i === slides.length - 1;
     if (_ovOpen) _setOverview(false);
+    if (!reduceMotion()) {
+      s.classList.remove('depth-in');
+      void s.offsetWidth;
+      s.classList.add('depth-in');
+    }
     var sc = _scenes[i];
     if (sc && sc.enter) { try { sc.enter(); } catch (err) {} }
     if (reduceMotion() && sc && sc.tick) sc.tick(performance.now() / 1000, 0);
   }
+
+  /* register fuse slide reset */
+  _scenes[12] = { reset: function(){ if (typeof separate === 'function') separate(); } };
 
   /* global keyboard */
   window.addEventListener('keydown', function(e){
@@ -77,9 +170,17 @@
     }
     if (e.key === 'Escape') { if (_ovOpen) { e.preventDefault(); _setOverview(false); } return; }
     if (e.key === 'o' || e.key === 'O') { e.preventDefault(); _setOverview(!_ovOpen); return; }
+    if (e.key === 'f' || e.key === 'F') { e.preventDefault(); _toggleFullscreen(); return; }
+    if (e.key === 'l' || e.key === 'L') { e.preventDefault(); _toggleLaser(); return; }
+    if (e.key === 'r' || e.key === 'R') {
+      e.preventDefault();
+      var rsc = _scenes[current];
+      if (rsc && rsc.reset) rsc.reset();
+      return;
+    }
     if (_ovOpen) return;
-    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); _stepNext(); return; }
-    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); _stepPrev(); return; }
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === 'ArrowDown') { e.preventDefault(); _stepNext(); return; }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp' || e.key === 'ArrowUp') { e.preventDefault(); _stepPrev(); return; }
     if (e.key === 'Home') { e.preventDefault(); _go(0); return; }
     if (e.key === 'End') { e.preventDefault(); _go(slides.length - 1); return; }
     if (e.key === ' ') {
@@ -90,22 +191,68 @@
     if (sc && sc.key && sc.key(e)) e.preventDefault();
   });
 
+  /* --------------------------- 01 封面粒子呼吸 --------------------------- */
+  (function(){
+    var s = slides[0]; var cv = document.getElementById('coverCanvas');
+    if (!cv) return;
+    var ctx = cv.getContext('2d'); cv.width = 1920; cv.height = 1080;
+    var nodes = [];
+    for (var k = 0; k < 2; k++) for (var i = 0; i < 64; i++) nodes.push({ s: k, u: i / 63, r: _rand(0.8, 2.0), ph: _rand(0, _TAU), gold: k === 1 });
+    var mx = 1420, my = 500, inside = false;
+    s.addEventListener('pointermove', function(e){ var p = toStageCoords(e.clientX, e.clientY); mx = p.x; my = p.y; inside = true; });
+    s.addEventListener('pointerleave', function(){ inside = false; });
+    function draw(now){
+      ctx.clearRect(0, 0, 1920, 1080);
+      var cx = 1420, cy = 490, R = 285, H = 400, rotY = now * 0.14, tilt = 0.34;
+      var cosY = Math.cos(rotY), sinY = Math.sin(rotY), cosX = Math.cos(tilt), sinX = Math.sin(tilt);
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i];
+        var ang = n.u * _TAU * 1.45 + n.s * Math.PI + now * 0.2;
+        var x = Math.cos(ang) * R, z = Math.sin(ang) * R, y0 = (n.u - 0.5) * H;
+        var x1 = x * cosY - z * sinY, z1 = x * sinY + z * cosY;
+        var y1 = y0 * cosX - z1 * sinX, z2 = y0 * sinX + z1 * cosX;
+        var px = cx + x1, py = cy + y1;
+        if (inside) {
+          var dx = px - mx, dy = py - my, d = Math.hypot(dx, dy);
+          if (d < 220) { var f = (1 - d / 220) * 18; px += dx / (d + 1) * f; py += dy / (d + 1) * f; }
+        }
+        var depth = _clamp((z2 + R) / (2 * R), 0, 1);
+        var tw = 0.5 + 0.5 * Math.sin(now * 2 + n.ph);
+        ctx.fillStyle = n.gold ? 'rgba(229,200,144,' + (0.14 + depth * 0.34 * tw).toFixed(3) + ')' : 'rgba(90,224,255,' + (0.12 + depth * 0.32 * tw).toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(px, py, n.r * (0.7 + depth * 0.65), 0, _TAU); ctx.fill();
+      }
+    }
+    _scenes[0] = { tick: draw };
+  })();
+
   /* --------------------------- 02 三个怪象 --------------------------- */
   (function(){
     var s = slides[1]; var rows = _qa('.s02-row', s); var tag = document.getElementById('s02DialTag');
+    var dial = document.getElementById('s02Dial');
     var labels = ['工具与效率','真假与边界','焦虑与主体'];
     function focus(i){
+      i = _clamp(i, 0, rows.length - 1);
       rows.forEach(function(r){ var on = Number(r.dataset.idx) === i; r.classList.toggle('is-on', on); r.setAttribute('aria-pressed', on ? 'true' : 'false'); });
       if (tag) tag.textContent = labels[i];
+      if (dial) dial.setAttribute('data-focus', String(i));
     }
-    rows.forEach(function(r){ r.addEventListener('click', function(){ focus(Number(r.dataset.idx)); }); r.addEventListener('mouseenter', function(){ focus(Number(r.dataset.idx)); }); });
+    rows.forEach(function(r){
+      r.addEventListener('click', function(){ focus(Number(r.dataset.idx)); });
+      r.addEventListener('mouseenter', function(){ focus(Number(r.dataset.idx)); });
+    });
     focus(0);
-    _scenes[1] = { focus: focus };
+    _scenes[1] = {
+      focus: focus,
+      reset: function(){ focus(0); },
+      key: function(e){ if (e.key >= '1' && e.key <= '3') { focus(Number(e.key) - 1); return true; } return false; }
+    };
   })();
 
   /* --------------------------- 03 图灵盲测 --------------------------- */
   (function(){
     var s = slides[2]; var rounds = _qa('.s03-round', s); var samples = _qa('.s03-sample', s);
+    var radarCv = document.getElementById('s03Radar'); var rctx = radarCv ? radarCv.getContext('2d') : null;
+    if (radarCv) { radarCv.width = 1920; radarCv.height = 1080; }
     var timerBtn = document.getElementById('s03Timer'); var timerNum = timerBtn.querySelector('.num');
     var revealBtn = document.getElementById('s03Reveal'); var resetBtn = document.getElementById('s03Reset');
     var take = document.getElementById('s03Take'); var fills = _qa('.s03-fill', s); var counts = _qa('.s03-cnt', s);
@@ -148,6 +295,30 @@
     function reveal(){
       if (revealed) return; revealed = true; tRunning = false; s.classList.add('is-revealed'); revealBtn.disabled = true; revealBtn.textContent = '已揭晓'; voteBtns.forEach(function(b){ b.disabled = true; }); setTake();
     }
+    function drawRadar(now){
+      if (!rctx) return;
+      rctx.clearRect(0, 0, 1920, 1080);
+      for (var side = 0; side < 2; side++) {
+        var cx = side === 0 ? 430 : 1490, cy = 540, R = 430;
+        var base = side === 0 ? -0.7 : Math.PI + 0.7;
+        var a0 = now * 0.22 * (side === 0 ? 1 : -1) + base;
+        rctx.save(); rctx.translate(cx, cy);
+        rctx.strokeStyle = 'rgba(45,212,191,.07)'; rctx.lineWidth = 1;
+        [140, 240, 330, 410].forEach(function(rr){ rctx.beginPath(); rctx.arc(0, 0, rr, 0, _TAU); rctx.stroke(); });
+        for (var i = 0; i < 24; i++) {
+          var a = i / 24 * _TAU;
+          rctx.beginPath(); rctx.moveTo(Math.cos(a) * 410, Math.sin(a) * 410); rctx.lineTo(Math.cos(a) * (i % 6 === 0 ? 380 : 398), Math.sin(a) * (i % 6 === 0 ? 380 : 398)); rctx.stroke();
+        }
+        var grd = rctx.createRadialGradient(0, 0, 0, 0, 0, R);
+        grd.addColorStop(0, 'rgba(45,212,191,.06)'); grd.addColorStop(1, 'rgba(45,212,191,0)');
+        rctx.fillStyle = grd; rctx.beginPath(); rctx.moveTo(0, 0); rctx.arc(0, 0, R, a0 - 0.34, a0); rctx.closePath(); rctx.fill();
+        rctx.strokeStyle = 'rgba(45,212,191,.28)'; rctx.lineWidth = 1.4;
+        rctx.beginPath(); rctx.moveTo(0, 0); rctx.lineTo(Math.cos(a0) * R, Math.sin(a0) * R); rctx.stroke();
+        rctx.fillStyle = 'rgba(244,63,94,.8)';
+        for (var j = 0; j < 3; j++) { var ba = j * 2.1 + 0.4, br = 120 + j * 90; rctx.beginPath(); rctx.arc(Math.cos(ba) * br, Math.sin(ba) * br, 2.3, 0, _TAU); rctx.fill(); }
+        rctx.restore();
+      }
+    }
     rounds.forEach(function(b){ b.addEventListener('click', function(){ setRound(Number(b.dataset.round)); }); });
     voteBtns.forEach(function(b){ b.addEventListener('click', function(){ castVote(b.dataset.k); }); });
     revealBtn.addEventListener('click', reveal);
@@ -156,11 +327,13 @@
     setRound(0);
     _scenes[2] = {
       tick: function(now, dt){
+        drawRadar(now);
         if (!tRunning || tLeft <= 0) return;
         tLeft = Math.max(0, tLeft - dt);
         renderTimer();
         if (tLeft <= 0) tRunning = false;
       },
+      reset: function(){ setRound(0); },
       key: function(e){
         if (e.key === 'a' || e.key === 'A') { castVote('A'); return true; }
         if (e.key === 'b' || e.key === 'B') { castVote('B'); return true; }
@@ -171,54 +344,155 @@
 
   /* --------------------------- 04 集体大脑 --------------------------- */
   (function(){
-    var s = slides[3]; var cv = document.getElementById('s04Flow'); var ctx = cv.getContext('2d');
-    cv.width = 1920; cv.height = 1080;
-    var fire = document.getElementById('s04Fire'); var mult = document.getElementById('s04Mult');
-    var active = false, progress = 0; var parts = [];
-    for (var i = 0; i < 110; i++) { parts.push({ sx: Math.random() < .5 ? Math.random() * 760 : 1200 + Math.random() * 700, sy: 180 + Math.random() * 740, d: Math.random(), sp: .28 + Math.random() * .38, a: Math.random() * Math.PI * 2, r: 1.2 + Math.random() * 2.2, g: Math.random() < .45 }); }
-    function draw(now, dt){
-      ctx.clearRect(0, 0, 1920, 1080);
-      if (!active) return;
-      if (progress < 1) progress = Math.min(1, progress + dt * .42);
-      var eased = 1 - Math.pow(1 - progress, 3);
-      mult.innerHTML = Math.round(1 + eased * 9) + '×<small>生产力跃迁</small>';
-      var cx = 960, cy = 520;
-      for (var k = 0; k < parts.length; k++) {
-        var p = parts[k]; var phase = (progress * p.sp + p.d) % 1;
-        var x = p.sx + (cx - p.sx) * Math.pow(phase, 1.7); var y = p.sy + (cy - p.sy) * Math.pow(phase, 1.7);
-        var ang = phase * 3.6 + p.a;
-        var xx = x + Math.cos(ang) * 70 * phase; var yy = y + Math.sin(ang) * 60 * phase;
-        var alpha = Math.max(0, 1 - phase) * .62;
-        ctx.fillStyle = p.g ? 'rgba(181,127,61,' + alpha.toFixed(3) + ')' : 'rgba(37,126,158,' + alpha.toFixed(3) + ')';
-        ctx.beginPath(); ctx.arc(xx, yy, p.r * (1 - phase * .5), 0, Math.PI * 2); ctx.fill();
+    var flowCv = document.getElementById('s04Flow'), fctx = flowCv.getContext('2d');
+    var cloudCv = document.getElementById('s04Cloud'), cctx = cloudCv.getContext('2d');
+    var injectCv = document.getElementById('s04Inject'), ictx = injectCv.getContext('2d');
+    flowCv.width = 376; flowCv.height = 130;
+    cloudCv.width = 440; cloudCv.height = 440;
+    injectCv.width = 1920; injectCv.height = 1080;
+    var fire = document.getElementById('s04Fire'), mult = document.getElementById('s04Mult'), right = document.getElementById('s04Right');
+    var flow = [];
+    for (var i = 0; i < 42; i++) flow.push({ x: _rand(0, 376), v: _rand(24, 62), y: _rand(-20, 20), r: _rand(1.2, 2.8) });
+    var cloud = [];
+    for (var j = 0; j < 100; j++) {
+      var th = _rand(0, _TAU), ph = Math.acos(_rand(-1, 1)), rr = _rand(0.35, 1);
+      cloud.push({ x: Math.sin(ph) * Math.cos(th) * rr, y: Math.cos(ph) * rr, z: Math.sin(ph) * Math.sin(th) * rr, s: _rand(0.8, 2.1) });
+    }
+    var fireAt = 0, parts = [], chargeTimer = 0;
+    function ignite(){
+      clearTimeout(chargeTimer);
+      fireAt = performance.now() / 1000;
+      parts = [];
+      for (var i = 0; i < 60; i++) {
+        parts.push({ sx: _rand(340, 740), sy: _rand(280, 740), ex: _rand(1200, 1740), ey: _rand(260, 720), delay: _rand(0, 0.24), dur: _rand(0.65, 1.05), r: _rand(2.6, 5.2), ctrl: _rand(-240, 120), gold: i % 3 !== 0 });
       }
-      if (progress >= 1) {
-        var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, 230);
-        g.addColorStop(0, 'rgba(65,161,191,.08)'); g.addColorStop(1, 'rgba(65,161,191,0)');
-        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, 230, 0, Math.PI * 2); ctx.fill();
+      fire.setAttribute('aria-pressed', 'true'); fire.textContent = '一般智力已接入';
+      mult.innerHTML = '1×<small>生产力跃迁</small>'; mult.classList.remove('is-boost');
+      right.classList.remove('is-charged'); void right.offsetWidth;
+      chargeTimer = setTimeout(function(){ right.classList.add('is-charged'); mult.classList.add('is-boost'); }, 580);
+    }
+    function drawFlow(now, dt){
+      var w = 376, h = 130, cy = h * 0.5;
+      fctx.clearRect(0, 0, w, h);
+      fctx.strokeStyle = 'rgba(29,78,216,.28)'; fctx.lineWidth = 1;
+      fctx.beginPath(); fctx.moveTo(0, cy - 28); fctx.lineTo(w, cy - 28); fctx.stroke();
+      fctx.beginPath(); fctx.moveTo(0, cy + 28); fctx.lineTo(w, cy + 28); fctx.stroke();
+      fctx.setLineDash([2, 8]); fctx.strokeStyle = 'rgba(160,120,60,.34)';
+      fctx.beginPath(); fctx.moveTo(0, cy); fctx.lineTo(w, cy); fctx.stroke(); fctx.setLineDash([]);
+      for (var i = 0; i < flow.length; i++) {
+        var p = flow[i]; p.x += p.v * dt;
+        if (p.x > w + 12) { p.x = -12; p.y = _rand(-20, 20); }
+        var t = p.x / w, gold = t > 0.5;
+        var a = 0.45 + 0.42 * Math.sin(now * 3 + p.y);
+        fctx.fillStyle = gold ? 'rgba(181,127,61,' + a.toFixed(3) + ')' : 'rgba(29,110,168,' + a.toFixed(3) + ')';
+        if (!gold) {
+          var s = p.r * 1.6; fctx.save(); fctx.translate(p.x, cy + p.y); fctx.rotate(now * 1.6 + p.r);
+          fctx.strokeStyle = fctx.fillStyle; fctx.lineWidth = 1.1; fctx.strokeRect(-s, -s, s * 2, s * 2); fctx.restore();
+        } else { fctx.beginPath(); fctx.arc(p.x, cy + p.y, p.r, 0, _TAU); fctx.fill(); }
       }
     }
-    fire.addEventListener('click', function(){
-      if (active) return; active = true; progress = 0; fire.setAttribute('aria-pressed', 'true'); fire.textContent = '一般智力已接入';
-    });
-    _scenes[3] = { tick: draw, reset: function(){ active = false; progress = 0; fire.setAttribute('aria-pressed', 'false'); fire.textContent = '激活一般智力'; mult.innerHTML = '1×<small>生产力跃迁</small>'; ctx.clearRect(0,0,1920,1080); } };
+    function drawCloud(now){
+      var w = 440, h = 440, cx = w * 0.54, cy = h * 0.5, R = 148;
+      var ay = now * 0.18, ax = now * 0.09, c1 = Math.cos(ay), s1 = Math.sin(ay), c2 = Math.cos(ax), s2 = Math.sin(ax);
+      cctx.clearRect(0, 0, w, h);
+      var proj = cloud.map(function(p){
+        var x = p.x * c1 - p.z * s1, z = p.x * s1 + p.z * c1, y = p.y * c2 - z * s2; z = p.y * s2 + z * c2;
+        return { x: cx + x * R, y: cy + y * R, z: z, s: p.s };
+      });
+      cctx.strokeStyle = 'rgba(229,200,144,0.12)'; cctx.lineWidth = 0.65; cctx.beginPath();
+      for (var i = 0; i < proj.length; i++) for (var j = i + 1; j < proj.length; j++) {
+        var dx = proj[i].x - proj[j].x, dy = proj[i].y - proj[j].y;
+        if (dx * dx + dy * dy < 950) { cctx.moveTo(proj[i].x, proj[i].y); cctx.lineTo(proj[j].x, proj[j].y); }
+      }
+      cctx.stroke();
+      for (var k = 0; k < proj.length; k++) {
+        var pt = proj[k], depth = _clamp((pt.z + 1.2) / 2.4, 0, 1);
+        cctx.fillStyle = 'rgba(229,200,144,' + (0.24 + depth * 0.62).toFixed(3) + ')';
+        cctx.beginPath(); cctx.arc(pt.x, pt.y, pt.s * (0.6 + depth * 0.7), 0, _TAU); cctx.fill();
+      }
+      var g = cctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.35);
+      g.addColorStop(0, 'rgba(229,200,144,.1)'); g.addColorStop(1, 'rgba(229,200,144,0)');
+      cctx.fillStyle = g; cctx.beginPath(); cctx.arc(cx, cy, R * 1.35, 0, _TAU); cctx.fill();
+    }
+    function drawInject(now){
+      ictx.clearRect(0, 0, 1920, 1080);
+      if (!fireAt) return;
+      var elapsed = Math.max(0, now - fireAt);
+      if (elapsed > 2.2) { mult.innerHTML = '10×<small>生产力跃迁</small>'; fireAt = 0; parts = []; return; }
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts[i], t = _clamp((elapsed - p.delay) / p.dur, 0, 1);
+        if (t <= 0 || t >= 1) continue;
+        var e = t * t * (3 - 2 * t), tp = Math.max(0, t - 0.08), ep = tp * tp * (3 - 2 * tp);
+        var cx1 = (p.sx + p.ex) / 2, cy1 = Math.min(p.sy, p.ey) + p.ctrl;
+        var it = 1 - e, itp = 1 - ep;
+        var x = it * it * p.sx + 2 * it * e * cx1 + e * e * p.ex, y = it * it * p.sy + 2 * it * e * cy1 + e * e * p.ey;
+        var xp = itp * itp * p.sx + 2 * itp * ep * cx1 + ep * ep * p.ex, yp = itp * itp * p.sy + 2 * itp * ep * cy1 + ep * ep * p.ey;
+        var a = Math.sin(Math.PI * t);
+        var tg = ictx.createLinearGradient(xp, yp, x, y);
+        if (p.gold) { tg.addColorStop(0, 'rgba(229,170,60,0)'); tg.addColorStop(1, 'rgba(245,198,92,' + (a * 0.92).toFixed(3) + ')'); }
+        else { tg.addColorStop(0, 'rgba(29,78,216,0)'); tg.addColorStop(1, 'rgba(56,232,255,' + (a * 0.95).toFixed(3) + ')'); }
+        ictx.strokeStyle = tg; ictx.lineWidth = p.r * 0.9; ictx.lineCap = 'round';
+        ictx.beginPath(); ictx.moveTo(xp, yp); ictx.lineTo(x, y); ictx.stroke();
+        var rad = p.r * (1.8 + a * 1.4), halo = ictx.createRadialGradient(x, y, 0, x, y, rad * 2.2);
+        if (p.gold) { halo.addColorStop(0, 'rgba(255,248,220,' + (a * 0.98).toFixed(3) + ')'); halo.addColorStop(0.35, 'rgba(235,182,76,' + (a * 0.82).toFixed(3) + ')'); halo.addColorStop(1, 'rgba(229,170,60,0)'); }
+        else { halo.addColorStop(0, 'rgba(255,255,255,' + (a * 0.98).toFixed(3) + ')'); halo.addColorStop(0.35, 'rgba(38,184,255,' + (a * 0.85).toFixed(3) + ')'); halo.addColorStop(1, 'rgba(29,78,216,0)'); }
+        ictx.fillStyle = halo; ictx.beginPath(); ictx.arc(x, y, rad * 2.2, 0, _TAU); ictx.fill();
+      }
+      if (elapsed > 0.25) {
+        var pr = _clamp((elapsed - 0.25) / 1.15, 0, 1);
+        var v = 1 + 9 * (1 - Math.pow(2, -9 * pr));
+        mult.innerHTML = (pr >= 1 ? 10 : Math.max(1, Math.round(v))) + '×<small>生产力跃迁</small>';
+      }
+    }
+    fire.addEventListener('click', ignite);
+    _scenes[3] = {
+      tick: function(now, dt){ drawFlow(now, dt); drawCloud(now); drawInject(now); },
+      reset: function(){
+        clearTimeout(chargeTimer); fireAt = 0; parts = [];
+        fire.setAttribute('aria-pressed', 'false'); fire.textContent = '激活一般智力';
+        mult.innerHTML = '1×<small>生产力跃迁</small>'; mult.classList.remove('is-boost');
+        right.classList.remove('is-charged'); ictx.clearRect(0, 0, 1920, 1080);
+      }
+    };
   })();
 
   /* --------------------------- 05 两条规律 --------------------------- */
   (function(){
     var s = slides[4]; var tabs = _qa('.s05-tab', s); var panels = _qa('.s05-panel', s);
-    var tab = 1, p = .12, temp = .7, zone = 1;
+    var tab = 1, p = .12, bloomAt = -99, temp = .7, zone = 1;
     var range = document.getElementById('s05Range'), val = document.getElementById('s05Val');
     var curve = document.getElementById('s05Curve'), dot = document.getElementById('s05Dot');
+    var netCv = document.getElementById('s05Net'), nctx = netCv.getContext('2d');
+    var oscCv = document.getElementById('s05Osc'), octx = oscCv.getContext('2d');
+    var spec = document.getElementById('s05Spec');
+    netCv.width = 612; netCv.height = 296;
+    oscCv.width = 1728; oscCv.height = 52;
     var stages = _qa('.s05-stage', s);
     var tempRange = document.getElementById('s05Temp'), tempVal = document.getElementById('s05TVal');
     var trefs = _qa('.s05-tref', s); var bars = document.getElementById('s05Bars');
     var typed = document.getElementById('s05Typed'); var concl = document.getElementById('s05Concl');
     var TYPED = ['本季度核心指标达成率百分百，流程合规。','本季度核心指标稳中有进，业务基本跑通；下季度重点抓质量与节奏。','本季度业绩如同极光在算力的褶皱里野蛮生长……'];
+    var typing = { text: '', i: 0, acc: 0, active: false };
+    var nodes = [], links = [];
+    for (var i = 0; i < 120; i++) nodes.push({ x: _rand(20, 592), y: _rand(18, 260), r: _rand(1, 2.3), ph: _rand(0, _TAU), gold: Math.random() < .12 });
+    for (var i = 0; i < nodes.length; i++) for (var j = i + 1; j < nodes.length; j++) {
+      var d = Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y);
+      if (d < 84) links.push({ a: i, b: j });
+    }
     var curveLen = 0;
-    if (curve && curve.getTotalLength) { curveLen = curve.getTotalLength(); curve.style.strokeDasharray = String(curveLen); }
+    function ensureCurveLen(){
+      if (!curveLen && curve && curve.getTotalLength) {
+        try { curveLen = curve.getTotalLength(); } catch (err) { curveLen = 0; }
+        if (curveLen) curve.style.strokeDasharray = String(curveLen);
+      }
+    }
     var barEls = [];
-    for (var i = 0; i < 8; i++) { var b = document.createElement('i'); bars.appendChild(b); barEls.push(b); }
+    for (var bIdx = 0; bIdx < 8; bIdx++) { var bi = document.createElement('i'); bars.appendChild(bi); barEls.push(bi); }
+    for (var sIdx = 0; sIdx < 24; sIdx++) { var si = document.createElement('i'); si.style.setProperty('--i', sIdx); spec.appendChild(si); }
+    function startTyping(text){
+      typing = { text: text, i: 0, acc: 0, active: !reduceMotion() };
+      if (typed) typed.textContent = reduceMotion() ? text : '';
+    }
     function setConcl(){
       if (tab === 1) concl.innerHTML = '<b>规律结论</b>量变积累触发阶段性跃迁，确定性与随机性的拉扯孕育出创造力。';
       else concl.innerHTML = '<b>规律结论</b>没有绝对精确或自由的答案：确定性与随机性在张力中共生，才孕育出创造。';
@@ -228,77 +502,207 @@
       tabs.forEach(function(b){ var on = Number(b.dataset.tab) === t; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
       panels.forEach(function(pn){ pn.classList.toggle('is-on', Number(pn.dataset.panel) === t); });
       setConcl();
+      if (t === 2) startTyping(TYPED[zone]);
     }
-    function setP(v){
+    function setP(v, bloom){
+      var prev = p;
       p = _clamp(v, 0, 1); range.value = String(Math.round(p * 100)); val.textContent = Math.round(p * 100) + '%';
+      range.style.setProperty('--fill', (p * 100).toFixed(1) + '%');
+      if (bloom && prev < 0.7 && p >= 0.7) bloomAt = performance.now() / 1000;
       var idx = p < .28 ? 0 : (p < .7 ? 1 : (p < .86 ? 2 : 3));
       stages.forEach(function(el, k){ el.classList.toggle('is-on', k === idx); });
+      ensureCurveLen();
       if (curve && curveLen) {
         curve.style.strokeDashoffset = String(curveLen * (1 - p));
         if (dot) { try { var pt = curve.getPointAtLength(curveLen * p); dot.setAttribute('cx', pt.x); dot.setAttribute('cy', pt.y); } catch (err) {} }
       }
     }
     function updateBars(){
-      var t = Math.max(.12, temp); var logits = [3.2, 2.0, .8, -.2, -1, -1.7, -2.4, -3.1];
-      var ex = logits.map(function(l){ return Math.exp(l / t); }); var sum = ex.reduce(function(a, b){ return a + b; }, 0); var max = Math.max.apply(null, ex.map(function(x){ return x / sum; }));
-      ex.forEach(function(x, k){ barEls[k].style.height = (6 + (x / sum) / max * 88).toFixed(1) + '%'; });
+      var t = Math.max(.12, temp), logits = [3.2, 2.0, .8, -.2, -1, -1.7, -2.4, -3.1];
+      var ex = logits.map(function(l){ return Math.exp(l / t); }), sum = ex.reduce(function(a, b){ return a + b; }, 0);
+      var max = Math.max.apply(null, ex.map(function(x){ return x / sum; })), loose = temp >= 1.1;
+      ex.forEach(function(x, k){ barEls[k].style.height = (6 + (x / sum) / max * 88).toFixed(1) + '%'; barEls[k].classList.toggle('loose', loose); });
     }
     function setTemp(v, quiet){
-      temp = _clamp(v, 0, 1.5); tempRange.value = String(temp); tempVal.textContent = temp.toFixed(2); updateBars();
+      temp = _clamp(v, 0, 1.5); tempRange.value = String(temp); tempVal.textContent = temp.toFixed(2);
+      tempRange.style.setProperty('--fill', (temp / 1.5 * 100).toFixed(1) + '%');
+      updateBars();
       var z = temp < .35 ? 0 : (temp < 1.1 ? 1 : 2);
       trefs.forEach(function(el){ el.classList.toggle('is-on', Number(el.dataset.z) === z); });
-      if (!quiet && z !== zone) { zone = z; typed.textContent = TYPED[z]; }
+      if (!quiet && z !== zone) { zone = z; if (tab === 2) startTyping(TYPED[z]); else typed.textContent = TYPED[z]; }
       if (quiet) zone = z;
     }
+    function drawNet(now){
+      var W = 612, H = 296; nctx.clearRect(0, 0, W, H);
+      var bloom = _clamp((p - 0.7) / 0.1, 0, 1), pulse = Math.max(0, Math.min(1, 1 - (now - bloomAt) / 1.1));
+      for (var i = 0; i < links.length; i++) {
+        var l = links[i], a = nodes[l.a], b = nodes[l.b];
+        var alpha = bloom > 0.02 ? bloom * (0.09 + 0.14 * (0.5 + 0.5 * Math.sin(now * 2 + l.a))) + pulse * 0.22 : 0.045;
+        nctx.strokeStyle = 'rgba(229,200,144,' + alpha.toFixed(3) + ')'; nctx.lineWidth = 0.75;
+        nctx.beginPath(); nctx.moveTo(a.x, a.y); nctx.lineTo(b.x, b.y); nctx.stroke();
+      }
+      for (var j = 0; j < nodes.length; j++) {
+        var n = nodes[j], tw = 0.5 + 0.5 * Math.sin(now * 2 + n.ph), na = 0.28 + bloom * 0.6;
+        nctx.fillStyle = (n.gold || bloom > 0.3) ? 'rgba(229,200,144,' + (na * (0.7 + tw * 0.3)).toFixed(3) + ')' : 'rgba(130,224,255,' + (na * 0.85).toFixed(3) + ')';
+        nctx.beginPath(); nctx.arc(n.x, n.y, n.r * (1 + bloom * 0.55), 0, _TAU); nctx.fill();
+      }
+      if (pulse > 0) {
+        nctx.strokeStyle = 'rgba(229,200,144,' + (pulse * 0.42).toFixed(3) + ')'; nctx.lineWidth = 1.4;
+        nctx.beginPath(); nctx.arc(W / 2, H / 2, (1 - pulse) * 280, 0, _TAU); nctx.stroke();
+      }
+    }
+    function drawOsc(now){
+      var w = 1728, h = 52; octx.clearRect(0, 0, w, h);
+      octx.strokeStyle = 'rgba(160,200,255,.08)'; octx.beginPath(); octx.moveTo(0, h / 2); octx.lineTo(w, h / 2); octx.stroke();
+      for (var k = 0; k < 2; k++) {
+        octx.beginPath();
+        for (var x = 0; x <= w; x += 4) {
+          var y = h / 2 + Math.sin(x * 0.012 - now * (2.2 + k * 0.4) + k * 2) * (h * 0.22 - k * 5) + Math.sin(x * 0.05 + now * 1.4) * 2;
+          if (x === 0) octx.moveTo(x, y); else octx.lineTo(x, y);
+        }
+        octx.strokeStyle = k === 0 ? 'rgba(56,232,255,.45)' : 'rgba(229,200,144,.28)'; octx.lineWidth = 1; octx.stroke();
+      }
+    }
+    function tickTyping(dt){
+      if (!typing.active) return;
+      typing.acc += dt * 1000;
+      while (typing.acc >= 32 && typing.i < typing.text.length) { typing.i++; typing.acc -= 32; }
+      if (typed) typed.textContent = typing.text.slice(0, typing.i);
+      if (typing.i >= typing.text.length) typing.active = false;
+    }
     tabs.forEach(function(b){ b.addEventListener('click', function(){ setTab(Number(b.dataset.tab)); }); });
-    range.addEventListener('input', function(){ setP(Number(range.value) / 100); });
+    range.addEventListener('input', function(){ setP(Number(range.value) / 100, true); });
     tempRange.addEventListener('input', function(){ setTemp(Number(tempRange.value)); });
-    stages.forEach(function(el, k){ el.addEventListener('click', function(){ setP([.14, .5, .78, .94][k]); }); });
-    setTab(1); setP(.12); setTemp(.7, true);
-    _scenes[4] = { setTab: setTab, setP: setP, setTemp: setTemp };
+    stages.forEach(function(el, k){ el.addEventListener('click', function(){ setP([.14, .5, .78, .94][k], true); }); });
+    setTab(1); setP(.12, false); setTemp(.7, true);
+    _scenes[4] = {
+      setTab: setTab, setP: setP, setTemp: setTemp,
+      enter: function(){ ensureCurveLen(); setP(p, false); if (tab === 2) startTyping(TYPED[zone]); },
+      tick: function(now, dt){ drawOsc(now); if (tab === 1) drawNet(now); else tickTyping(dt); },
+      reset: function(){ typing.active = false; zone = 1; bloomAt = -99; setTab(1); setP(.12, false); setTemp(.7, true); typed.textContent = TYPED[1]; }
+    };
   })();
 
   /* --------------------------- 06 黑箱找茬 --------------------------- */
   (function(){
-    var s = slides[5]; var grid = document.getElementById('s06Grid'); var loupe = document.getElementById('s06Loupe'); var lg = document.getElementById('s06LoupeGrid');
-    var cards = _qa('.s06-card', grid); var heat = document.getElementById('s06Heat'); var guess = document.getElementById('s06Guess');
+    var s = slides[5]; var grid = document.getElementById('s06Grid');
+    var helixCv = document.getElementById('s06Helix'), hctx = helixCv.getContext('2d');
+    var rainCv = document.getElementById('s06Rain'), rctx = rainCv.getContext('2d');
+    var loupeCv = document.getElementById('s06LoupeCv'), lctx = loupeCv.getContext('2d');
+    helixCv.width = 540; helixCv.height = 1080;
+    rainCv.width = 1920; rainCv.height = 1080;
+    loupeCv.width = 1188; loupeCv.height = 650;
+    var heat = document.getElementById('s06Heat'); var guess = document.getElementById('s06Guess');
     var guessNum = guess.querySelector('.num'); var take = document.getElementById('s06Take');
-    var revealed = false, tLeft = 15, tRunning = false;
-    var html = '';
-    for (var i = 0; i < 72; i++) { var v = (Math.sin(i * 12.9898 + 4.1414) * 43758.5453); v = v - Math.floor(v); var num = (v * 6.2 - 3.1).toFixed(4); html += '<span' + (v > .92 ? ' class="hot"' : '') + '>' + num + '</span>'; }
-    lg.innerHTML = html;
+    var revealed = false, tLeft = 15, tRunning = false, lx = 400, ly = 220, inside = false;
+    var rain = [];
+    for (var i = 0; i < 46; i++) rain.push({ x: _rand(540, 1900), y: _rand(-1080, 1080), v: _rand(20, 56), ch: _rand(-2, 2).toFixed(3) });
+    function hash(a, b){ var x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); }
     var TAKE0 = '<b>思考提示</b>仔细看画面：除了动物本身，还有什么最显眼的规律？悬停样本可透视黑箱浮点权重。';
-    var TAKE1 = '<b>阶段结论</b>AI 靠背景里的白雪蒙对了 98.7%。没有因果推导过程的高分，经不起真实世界的突发变化。';
+    var TAKE1 = '<b>阶段结论</b>AI 靠背景里的<b>白雪</b>蒙对了 98.7%。没有因果推导过程的高分，经不起真实世界的突发变化。';
     function setHeat(on){
-      revealed = on; s.classList.toggle('is-revealed', on); heat.setAttribute('aria-pressed', on ? 'true' : 'false'); heat.textContent = on ? '收起热力图' : '揭晓识别热力图'; take.innerHTML = on ? TAKE1 : TAKE0;
+      revealed = on; s.classList.toggle('is-revealed', on);
+      heat.setAttribute('aria-pressed', on ? 'true' : 'false');
+      heat.textContent = on ? '收起热力图' : '揭晓识别热力图';
+      take.innerHTML = on ? TAKE1 : TAKE0;
     }
     heat.addEventListener('click', function(){ setHeat(!revealed); });
     guess.addEventListener('click', function(){ tLeft = 15; tRunning = true; guessNum.textContent = '15s'; });
-    cards.forEach(function(card){
-      card.addEventListener('pointermove', function(e){
-        var r = grid.getBoundingClientRect();
-        var k = r.width / 1188;
-        var x = (e.clientX - r.left) / k, y = (e.clientY - r.top) / (r.height / 650);
-        loupe.classList.add('is-on'); loupe.style.left = (640 - 108 + x) + 'px'; loupe.style.top = (222 - 108 + y) + 'px';
-      });
-      card.addEventListener('pointerleave', function(){ loupe.classList.remove('is-on'); });
+    grid.addEventListener('pointermove', function(e){
+      var pt = toStageCoords(e.clientX, e.clientY);
+      lx = pt.x - 640; ly = pt.y - 222;
+      if (lx < -40 || ly < -40 || lx > 1228 || ly > 690) { inside = false; grid.classList.remove('live'); return; }
+      inside = true; grid.classList.add('live');
+      s.style.setProperty('--lx', lx.toFixed(1) + 'px'); s.style.setProperty('--ly', ly.toFixed(1) + 'px');
+      s.style.setProperty('--gx', lx.toFixed(1) + 'px'); s.style.setProperty('--gy', ly.toFixed(1) + 'px');
     });
+    grid.addEventListener('pointerleave', function(){ inside = false; grid.classList.remove('live'); });
+    function drawHelix(now){
+      hctx.clearRect(0, 0, 540, 1080);
+      var nodes = [];
+      for (var st = 0; st < 2; st++) for (var i = 0; i < 52; i++) {
+        var u = i / 51, ang = u * _TAU * 2.1 + now * 0.35 + st * Math.PI;
+        nodes.push({ x: 265 + Math.sin(ang) * 118, y: 390 + u * 470, z: Math.cos(ang), st: st });
+      }
+      for (var j = 0; j < nodes.length; j++) {
+        var n = nodes[j], a = 0.11 + (n.z + 1) / 2 * 0.24;
+        hctx.fillStyle = n.st === 0 ? 'rgba(45,212,191,' + a.toFixed(3) + ')' : 'rgba(56,232,255,' + a.toFixed(3) + ')';
+        hctx.beginPath(); hctx.arc(n.x, n.y, 1.4 + (n.z + 1) * 1.0, 0, _TAU); hctx.fill();
+      }
+      for (var s2 = 0; s2 < 2; s2++) {
+        hctx.beginPath();
+        for (var k = 0; k < 52; k++) { var nd = nodes[s2 * 52 + k]; if (k === 0) hctx.moveTo(nd.x, nd.y); else hctx.lineTo(nd.x, nd.y); }
+        hctx.strokeStyle = s2 === 0 ? 'rgba(45,212,191,.22)' : 'rgba(56,232,255,.18)'; hctx.lineWidth = 1; hctx.stroke();
+      }
+      for (var m = 0; m < 52; m += 5) {
+        var na = nodes[m], nb = nodes[52 + m];
+        hctx.strokeStyle = 'rgba(160,220,240,.08)'; hctx.beginPath(); hctx.moveTo(na.x, na.y); hctx.lineTo(nb.x, nb.y); hctx.stroke();
+      }
+      var g = hctx.createRadialGradient(265, 620, 0, 265, 620, 280);
+      g.addColorStop(0, 'rgba(45,212,191,.07)'); g.addColorStop(1, 'rgba(45,212,191,0)');
+      hctx.fillStyle = g; hctx.beginPath(); hctx.arc(265, 620, 280, 0, _TAU); hctx.fill();
+    }
+    function drawRain(now, dt){
+      rctx.clearRect(0, 0, 1920, 1080); rctx.font = '12px "V5 Grotesk", monospace';
+      for (var i = 0; i < rain.length; i++) {
+        var p = rain[i]; p.y += p.v * dt;
+        if (p.y > 1120) { p.y = -20; p.x = _rand(540, 1900); p.ch = _rand(-2, 2).toFixed(3); }
+        rctx.fillStyle = 'rgba(140,210,220,' + (0.10 + Math.random() * 0.05).toFixed(3) + ')';
+        rctx.fillText(p.ch, p.x, p.y);
+      }
+    }
+    function drawLoupe(now){
+      lctx.clearRect(0, 0, 1188, 650);
+      if (!inside) return;
+      lctx.save(); lctx.beginPath(); lctx.arc(lx, ly, 100, 0, _TAU); lctx.clip();
+      lctx.fillStyle = 'rgba(3,16,20,.94)'; lctx.fillRect(lx - 102, ly - 102, 204, 204);
+      var S = 1.75, half = 100 / S;
+      lctx.translate(lx, ly); lctx.scale(S, S); lctx.translate(-lx, -ly);
+      var cw = 32, ch = 15, scroll = (now * 40) % ch;
+      var c0 = Math.floor((lx - half) / cw) - 1, c1 = Math.ceil((lx + half) / cw) + 1;
+      var r0 = Math.floor((ly - half + scroll) / ch) - 1, r1 = Math.ceil((ly + half + scroll) / ch) + 1;
+      lctx.font = '7.5px "V5 Grotesk", monospace';
+      for (var r = r0; r <= r1; r++) {
+        var y = r * ch - scroll;
+        for (var c = c0; c <= c1; c++) {
+          var hv = hash(r, c), v = (hv * 2 - 1) * 3.1;
+          lctx.fillStyle = hv > .94 ? 'rgba(244,63,94,.92)' : hv > .8 ? 'rgba(56,232,255,.82)' : 'rgba(120,255,220,.65)';
+          lctx.fillText(v.toFixed(4), c * cw + 2, y + 11);
+        }
+      }
+      lctx.restore();
+      var sh = lctx.createRadialGradient(lx, ly, 0, lx, ly, 100);
+      sh.addColorStop(0, 'rgba(244,63,94,.08)'); sh.addColorStop(1, 'rgba(244,63,94,0)');
+      lctx.fillStyle = sh; lctx.beginPath(); lctx.arc(lx, ly, 100, 0, _TAU); lctx.fill();
+    }
     _scenes[5] = {
-      tick: function(now, dt){ if (!tRunning || tLeft <= 0) return; tLeft = Math.max(0, tLeft - dt); guessNum.textContent = Math.ceil(tLeft) + 's'; if (tLeft <= 0) tRunning = false; },
-      reset: function(){ setHeat(false); tRunning = false; tLeft = 15; guessNum.textContent = '15s'; loupe.classList.remove('is-on'); }
+      tick: function(now, dt){
+        drawHelix(now); drawRain(now, dt); drawLoupe(now);
+        if (!tRunning || tLeft <= 0) return;
+        tLeft = Math.max(0, tLeft - dt); guessNum.textContent = Math.ceil(tLeft) + 's';
+        if (tLeft <= 0) tRunning = false;
+      },
+      exit: function(){ grid.classList.remove('live'); inside = false; },
+      reset: function(){ setHeat(false); tRunning = false; tLeft = 15; guessNum.textContent = '15s'; grid.classList.remove('live'); inside = false; }
     };
   })();
 
-  /* --------------------------- 07 科学与哲学 --------------------------- */
+  /* --------------------------- 07 科学与哲学（冷白冰川蓝） --------------------------- */
   (function(){
     var s = slides[6]; var cv = document.getElementById('s07Canvas'); var ctx = cv.getContext('2d'); cv.width = 1920; cv.height = 1080;
-    var mode = 'newton', mouse = { x: 1350, y: 570 };
-    var COLS = 36, ROWS = 19, pts = [];
-    for (var r = 0; r < ROWS; r++) for (var c = 0; c < COLS; c++) pts.push({ x: 340 + c * 45, y: 48 + r * 55 });
-    var nodes = [], links = []; var seed = 117;
+    var mode = 'newton', mx = -9999, my = -9999, inside = false;
+    var COLS = 34, ROWS = 18, pts = [];
+    for (var r = 0; r < ROWS; r++) for (var c = 0; c < COLS; c++) pts.push({ bx: 40 + c * (1840 / (COLS - 1)), by: 44 + r * (992 / (ROWS - 1)), dx: 0, dy: 0, g: 0 });
+    var netNodes = [], netLinks = [], seed = 117;
     function rnd(){ seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
-    for (var i = 0; i < 130; i++) nodes.push({ x: 560 + rnd() * 1300, y: 65 + rnd() * 940, r: .9 + rnd() * 2.1, gold: rnd() < .12, ph: rnd() * 6.28 });
-    for (var i = 0; i < nodes.length; i++) for (var j = i + 1; j < nodes.length; j++) { var dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y; if (Math.hypot(dx, dy) < 152) links.push([i, j]); }
+    for (var i = 0; i < 160; i++) netNodes.push({ bx: 80 + rnd() * 1760, by: 60 + rnd() * 960, gold: rnd() < .16, ph: rnd() * _TAU, br: 1.0 + rnd() * 1.2 });
+    for (var i = 0; i < netNodes.length; i++) for (var j = i + 1; j < netNodes.length; j++) {
+      if (Math.hypot(netNodes[i].bx - netNodes[j].bx, netNodes[i].by - netNodes[j].by) < 170) netLinks.push({ a: i, b: j, ph: rnd() * _TAU, faint: false });
+    }
+    for (var k = 0; k < 28; k++) {
+      var a = Math.floor(rnd() * netNodes.length), b = Math.floor(rnd() * netNodes.length);
+      if (a !== b) netLinks.push({ a: a, b: b, ph: rnd() * _TAU, faint: true });
+    }
     var DATA = {
       newton: { k: '在旧规则里精算 · 牛顿时代 / 柯达与诺基亚', h: '把既定规则做到 99 分', p: '柯达把胶卷画质做到极致，诺基亚把按键手机做得摔不坏——这是优秀的<b>工程与科学执行</b>。' },
       rel: { k: '质疑前提改写规则 · 爱因斯坦相对论', h: '敢问一句反常识的话', p: '爱因斯坦颠覆牛顿，不是算得更快，而是敢问：“<b>时间真的是全世界一样快吗？</b>”一问压弯绝对时空。<span class="s07-src">孟建伟《构造相对论的哲学思辨》</span>' },
@@ -309,51 +713,107 @@
       document.getElementById('s07K').textContent = d.k; document.getElementById('s07H').textContent = d.h; document.getElementById('s07P').innerHTML = d.p;
       _qa('.s07-mode', s).forEach(function(b){ var on = b.dataset.mode === m; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
     }
-    s.addEventListener('pointermove', function(e){ var x = (e.clientX - ox) / scale, y = (e.clientY - oy) / scale; mouse.x = x; mouse.y = y; });
-    _qa('.s07-mode', s).forEach(function(b){ b.addEventListener('click', function(){ setMode(b.dataset.mode); }); });
+    s.addEventListener('pointermove', function(e){ var p = toStageCoords(e.clientX, e.clientY); mx = p.x; my = p.y; inside = true; });
+    s.addEventListener('pointerleave', function(){ inside = false; mx = my = -9999; });
+    _qa('.s07-mode', s).forEach(function(b){
+      b.addEventListener('click', function(){ setMode(b.dataset.mode); });
+      b.addEventListener('mouseenter', function(){ setMode(b.dataset.mode); });
+    });
+    function drawNetwork(now){
+      var pos = netNodes.map(function(n, i){ return { x: n.bx + Math.sin(now * 1.25 + n.ph) * 5, y: n.by + Math.cos(now * 1.05 + i * .7) * 5, gold: n.gold, br: n.br }; });
+      var halo = ctx.createRadialGradient(1320, 500, 0, 1320, 500, 680);
+      halo.addColorStop(0, 'rgba(29,78,216,.09)'); halo.addColorStop(.6, 'rgba(15,155,142,.03)'); halo.addColorStop(1, 'rgba(29,78,216,0)');
+      ctx.fillStyle = halo; ctx.fillRect(0, 0, 1920, 1080);
+      for (var k = 0; k < netLinks.length; k++) {
+        var l = netLinks[k], a = pos[l.a], b = pos[l.b];
+        var alpha = (.12 + .14 * (0.5 + 0.5 * Math.sin(now * 1.5 + l.ph))) * (l.faint ? .45 : 1);
+        ctx.strokeStyle = 'rgba(29,78,216,' + alpha.toFixed(3) + ')'; ctx.lineWidth = 1.05;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+      for (var m = 0; m < netLinks.length; m += 2) {
+        var lm = netLinks[m], ma = pos[lm.a], mb = pos[lm.b], t = (now * .22 + lm.ph / _TAU) % 1;
+        ctx.fillStyle = m % 2 ? 'rgba(200,138,46,.9)' : 'rgba(29,78,216,.85)';
+        ctx.beginPath(); ctx.arc(_lerp(ma.x, mb.x, t), _lerp(ma.y, mb.y, t), 1.9, 0, _TAU); ctx.fill();
+      }
+      for (var i = 0; i < pos.length; i++) {
+        var pt = pos[i], tw = .5 + .5 * Math.sin(now * 2.1 + i * 1.7);
+        ctx.fillStyle = pt.gold ? 'rgba(200,138,46,' + (.65 + tw * .35).toFixed(3) + ')' : 'rgba(29,78,216,' + (.55 + tw * .35).toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.br * 1.2 + tw * .7, 0, _TAU); ctx.fill();
+      }
+      ctx.strokeStyle = 'rgba(29,78,216,.22)'; ctx.lineWidth = 1;
+      [170, 300, 440].forEach(function(rr){ ctx.beginPath(); ctx.ellipse(1340, 500, rr, rr * .62, 0, 0, _TAU); ctx.stroke(); });
+    }
     function draw(now){
       ctx.clearRect(0, 0, 1920, 1080);
-      if (mode === 'ai') {
-        for (var k = 0; k < links.length; k += 1) {
-          var a = nodes[links[k][0]], b = nodes[links[k][1]]; var ax = a.x + Math.sin(now * .8 + a.ph) * 4, ay = a.y + Math.cos(now * .7 + a.ph) * 4, bx = b.x + Math.sin(now * .8 + b.ph) * 4, by = b.y + Math.cos(now * .7 + b.ph) * 4;
-          ctx.strokeStyle = (k % 3 === 0) ? 'rgba(139,104,48,' + (0.16 + .08 * Math.sin(now + k)) + ')' : 'rgba(32,92,138,' + (0.11 + .05 * Math.sin(now * 1.1 + k)) + ')';
-          ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
+      if (mode === 'ai') { drawNetwork(now); return; }
+      var sigma2 = mode === 'rel' ? 24000 : 18000;
+      for (var i = 0; i < pts.length; i++) {
+        var p = pts[i], dx = p.bx - 1340, dy = p.by - 500, dist = Math.hypot(dx, dy);
+        var ripple = Math.sin(dist * 0.016 - now * 2.2) * 12;
+        var tx = 0, ty = ripple, g = 0;
+        if (inside) {
+          var ex = p.bx - mx, ey = p.by - my, d2 = ex * ex + ey * ey;
+          g = Math.exp(-d2 / sigma2);
+          if (mode === 'rel') { tx += ex * 0.22 * g; ty += 145 * g; }
+          else { tx += ex * 0.07 * g; ty += Math.sin(Math.sqrt(d2) * 0.04 - now * 4) * 18 * g; }
         }
-        for (var k = 0; k < nodes.length; k++) { var n = nodes[k]; var tw = .55 + .45 * Math.sin(now * 1.4 + n.ph); ctx.fillStyle = n.gold ? 'rgba(151,108,43,' + (.55 + tw * .35) + ')' : 'rgba(23,102,146,' + (.45 + tw * .35) + ')'; ctx.beginPath(); ctx.arc(n.x + Math.sin(now * .8 + n.ph) * 4, n.y + Math.cos(now * .7 + n.ph) * 4, n.r * (.8 + tw * .6), 0, 6.283); ctx.fill(); }
-        ctx.strokeStyle = 'rgba(29,95,140,.23)';
-        for (var z = 0; z < 3; z++) { ctx.beginPath(); ctx.ellipse(1360, 510, 360 + z * 110, (360 + z * 110) * .58, 0, 0, 6.283); ctx.stroke(); }
-        return;
+        p.g = p.g * 0.86 + g * 0.14;
+        p.dx += (tx - p.dx) * 0.16; p.dy += (ty - p.dy) * 0.16;
       }
-      var warp = mode === 'rel';
-      // rows
+      ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(29,78,216,0.16)';
       for (var r = 0; r < ROWS; r++) {
         ctx.beginPath();
-        for (var c = 0; c < COLS; c++) {
-          var p = pts[r * COLS + c]; var x = p.x, y = p.y;
-          if (warp) { var dx = x - mouse.x, dy = y - mouse.y, d2 = dx * dx + dy * dy, g = Math.exp(-d2 / 21000); x += dx * .18 * g; y += dy * .18 * g + 75 * g * Math.cos(now * .8) ; }
-          else { y += Math.sin(x * .013 + now * .45) * 3.1; }
-          if (c === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        }
-        ctx.strokeStyle = 'rgba(32,95,138,' + (warp ? .19 : .15) + ')'; ctx.lineWidth = 1.1; ctx.stroke();
+        for (var c = 0; c < COLS; c++) { var pr = pts[r * COLS + c]; if (c === 0) ctx.moveTo(pr.bx + pr.dx, pr.by + pr.dy); else ctx.lineTo(pr.bx + pr.dx, pr.by + pr.dy); }
+        ctx.stroke();
       }
       for (var c = 0; c < COLS; c++) {
         ctx.beginPath();
-        for (var r = 0; r < ROWS; r++) { var p = pts[r * COLS + c]; var x = p.x, y = p.y; if (warp) { var dx = x - mouse.x, dy = y - mouse.y, d2 = dx * dx + dy * dy, g = Math.exp(-d2 / 21000); x += dx * .18 * g; y += dy * .18 * g + 75 * g * Math.cos(now * .8); } else y += Math.sin(x * .013 + now * .45) * 3.1; if (r === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
-        ctx.strokeStyle = 'rgba(32,95,138,' + (warp ? .19 : .15) + ')'; ctx.lineWidth = 1.1; ctx.stroke();
+        for (var r = 0; r < ROWS; r++) { var pc = pts[r * COLS + c]; if (r === 0) ctx.moveTo(pc.bx + pc.dx, pc.by + pc.dy); else ctx.lineTo(pc.bx + pc.dx, pc.by + pc.dy); }
+        ctx.stroke();
       }
-      if (warp) {
-        var g = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 340); g.addColorStop(0, 'rgba(160,112,48,.13)'); g.addColorStop(1, 'rgba(160,112,48,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(mouse.x, mouse.y, 340, 0, 6.283); ctx.fill();
-        ctx.strokeStyle = 'rgba(154,108,44,.22)';
-        [42, 82, 124].forEach(function(rr){ ctx.beginPath(); ctx.ellipse(mouse.x, mouse.y, rr, rr * .6, 0, 0, 6.283); ctx.stroke(); });
+      ctx.strokeStyle = 'rgba(29,78,216,0.28)';
+      for (var r = 0; r < ROWS; r += 4) {
+        ctx.beginPath();
+        for (var c = 0; c < COLS; c++) { var pr2 = pts[r * COLS + c]; if (c === 0) ctx.moveTo(pr2.bx + pr2.dx, pr2.by + pr2.dy); else ctx.lineTo(pr2.bx + pr2.dx, pr2.by + pr2.dy); }
+        ctx.stroke();
+      }
+      for (var c = 0; c < COLS; c += 4) {
+        ctx.beginPath();
+        for (var r = 0; r < ROWS; r++) { var pc2 = pts[r * COLS + c]; if (r === 0) ctx.moveTo(pc2.bx + pc2.dx, pc2.by + pc2.dy); else ctx.lineTo(pc2.bx + pc2.dx, pc2.by + pc2.dy); }
+        ctx.stroke();
+      }
+      if (inside) {
+        for (var r = 0; r < ROWS; r++) for (var c = 0; c < COLS - 1; c++) {
+          var pa = pts[r * COLS + c], pb = pts[r * COLS + c + 1];
+          if (pa.g > 0.03 || pb.g > 0.03) {
+            ctx.strokeStyle = 'rgba(29,78,216,' + ((mode === 'rel' ? 0.78 : 0.45) * Math.max(pa.g, pb.g)).toFixed(3) + ')';
+            ctx.lineWidth = mode === 'rel' ? 1.65 : 1.3;
+            ctx.beginPath(); ctx.moveTo(pa.bx + pa.dx, pa.by + pa.dy); ctx.lineTo(pb.bx + pb.dx, pb.by + pb.dy); ctx.stroke();
+          }
+        }
+        var glow = ctx.createRadialGradient(mx, my, 0, mx, my, mode === 'rel' ? 320 : 210);
+        glow.addColorStop(0, mode === 'rel' ? 'rgba(29,78,216,.13)' : 'rgba(29,78,216,.07)');
+        glow.addColorStop(1, 'rgba(29,78,216,0)');
+        ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(mx, my, mode === 'rel' ? 320 : 210, 0, _TAU); ctx.fill();
+        if (mode === 'rel') {
+          ctx.strokeStyle = 'rgba(29,78,216,.38)'; ctx.lineWidth = 1.1;
+          [26, 56, 92].forEach(function(rr){ ctx.beginPath(); ctx.ellipse(mx, my, rr, rr * 0.6, 0, 0, _TAU); ctx.stroke(); });
+        }
       }
     }
     setMode('newton');
-    _scenes[6] = { tick: function(now){ draw(now); }, enter: function(){ draw(performance.now() / 1000); } };
+    _scenes[6] = {
+      tick: function(now){ draw(now); },
+      enter: function(){ draw(performance.now() / 1000); },
+      reset: function(){ inside = false; setMode('newton'); pts.forEach(function(p){ p.dx = p.dy = p.g = 0; }); }
+    };
   })();
 
   /* --------------------------- 08 道德驾驶舱 --------------------------- */
   (function(){
-    var s = slides[7]; var stage = document.getElementById('s08Stage'); var metrics = _qa('.s08-metric', s);
+    var s = slides[7]; var stageEl = document.getElementById('s08Stage'); var metrics = _qa('.s08-metric', s);
+    var ecgCv = document.getElementById('s08Ecg'), ectx = ecgCv.getContext('2d');
+    ecgCv.width = 1728; ecgCv.height = 64;
     var kicker = document.getElementById('s08Kicker'), promptEl = document.getElementById('s08Prompt');
     var opts = _qa('.s08-opt', s), textA = document.getElementById('s08OptAText'), textB = document.getElementById('s08OptBText');
     var dots = _qa('.s08-dots i', s), diagH = document.getElementById('s08DiagH'), diagP = document.getElementById('s08DiagP');
@@ -391,7 +851,7 @@
       opts.forEach(function(o){ o.disabled = false; }); locked = false;
     }
     function showResult(){
-      done = true; stage.classList.add('is-done'); take.innerHTML = TAKE1;
+      done = true; stageEl.classList.add('is-done'); take.innerHTML = TAKE1;
       var axes = [['profit', -Math.PI / 2], ['trust', Math.PI / 6], ['freedom', Math.PI * 5 / 6]];
       var pts = axes.map(function(pair){ var k = pair[0], a = pair[1]; var r = (values[k] - 5) / 95 * 170; return (260 + Math.cos(a) * r) + ',' + (260 + Math.sin(a) * r); }).join(' ');
       var poly = radar.querySelector('.poly'); if (poly) poly.setAttribute('points', pts);
@@ -409,15 +869,30 @@
       opts.forEach(function(o){ o.disabled = true; }); level++; clearTimeout(stepTimer);
       stepTimer = setTimeout(function(){ if (level >= 3) showResult(); else setLevel(level); }, 1100);
     }
+    function drawEcg(now){
+      var w = 1728, h = 64; ectx.clearRect(0, 0, w, h);
+      var danger = values.trust < 35 || values.freedom < 35, speed = danger ? 2.7 : 1.6;
+      for (var k = 0; k < 2; k++) {
+        ectx.beginPath();
+        for (var x = 0; x <= w; x += 3) {
+          var phase = (((x * 0.02 - now * (speed + k * 0.2)) % _TAU) + _TAU) % _TAU;
+          var y = h * 0.5 + Math.sin(phase) * h * 0.22;
+          if (Math.abs(phase) < 0.12) y -= h * 0.42;
+          if (x === 0) ectx.moveTo(x, y); else ectx.lineTo(x, y);
+        }
+        ectx.strokeStyle = danger ? (k === 0 ? 'rgba(244,63,94,.92)' : 'rgba(255,118,140,.55)') : (k === 0 ? 'rgba(226,232,240,.42)' : 'rgba(229,200,144,.32)');
+        ectx.lineWidth = danger ? 1.4 : 1; ectx.stroke();
+      }
+    }
     function reset(){
-      clearTimeout(stepTimer); values.profit = values.trust = values.freedom = 50; level = 0; locked = false; done = false; stage.classList.remove('is-done'); take.innerHTML = TAKE0;
+      clearTimeout(stepTimer); values.profit = values.trust = values.freedom = 50; level = 0; locked = false; done = false; stageEl.classList.remove('is-done'); take.innerHTML = TAKE0;
       _qa('.s08-delta', s).forEach(function(el){ if (el.parentNode) el.parentNode.removeChild(el); });
       renderBars(); setLevel(0);
     }
     opts.forEach(function(o){ o.addEventListener('click', function(){ choose(o.dataset.opt); }); });
     document.getElementById('s08Again').addEventListener('click', reset);
     buildRadar(); renderBars(); setLevel(0);
-    _scenes[7] = { reset: reset };
+    _scenes[7] = { tick: drawEcg, reset: reset };
   })();
 
   /* --------------------------- 09 独立思考 --------------------------- */
@@ -436,47 +911,133 @@
       var count = state.filter(Boolean).length; target = 100 - count * 20;
       items.forEach(function(el, i){ el.classList.toggle('is-on', state[i]); el.setAttribute('aria-checked', state[i] ? 'true' : 'false'); });
       var st = STATUS[count]; pill.textContent = st.label; note.textContent = st.note; status.classList.toggle('is-warn', count >= 2);
+      pct.classList.toggle('warn', count === 2 || count === 3); pct.classList.toggle('crit', count === 4);
       pct.textContent = Math.round(cur) + '%';
     }
-    function toggle(i){ state[i] = !state[i]; updateUI(); if (reduceMotion()) draw(0, 0); }
+    function toggle(i){ state[i] = !state[i]; updateUI(); if (reduceMotion()) { cur = target; pct.textContent = target + '%'; draw(0, 0); } }
     function draw(now, dt){
       cur += (target - cur) * Math.min(1, dt * 6.5); if (Math.abs(target - cur) < .15) cur = target; pct.textContent = Math.round(cur) + '%';
       var ratio = _clamp((cur - 20) / 80, 0, 1), erode = 1 - ratio;
       ctx.clearRect(0, 0, W, H); var cx = W / 2, cy = 282; var hR = 84 + ratio * 132 + Math.sin(now * 2.1) * (3 + ratio * 5);
-      var cell = 28;
+      var cell = 28, gridInnerR = hR + 26 - erode * 18;
       for (var gy = 20; gy < H - 110; gy += cell) for (var gx = 20; gx < W - 20; gx += cell) {
-        var d = Math.hypot(gx - cx, gy - cy); if (d < hR + 22) continue;
-        var depth = _clamp((d - hR - 22) / 330, 0, 1), pulse = .5 + .5 * Math.sin(now * 2.4 + gx * .03 + gy * .02), a = (0.06 + erode * .17) * (.45 + .55 * depth);
-        var hot = erode > .22 && ((Math.floor(gx / cell) + Math.floor(gy / cell)) % 5 === 0);
-        ctx.fillStyle = hot ? 'rgba(244,63,94,' + (a * (0.7 + pulse * .5)).toFixed(3) + ')' : 'rgba(150,166,188,' + (a * .7).toFixed(3) + ')';
+        var d = Math.hypot(gx - cx, gy - cy); if (d < gridInnerR) continue;
+        var depth = _clamp((d - gridInnerR) / 330, 0, 1), pulse = .5 + .5 * Math.sin(now * 2.4 + gx * .03 + gy * .02), a = (0.05 + erode * .22) * (.45 + .55 * depth);
+        var hot = erode > .2 && ((Math.floor(gx / cell) + Math.floor(gy / cell)) % 5 === 0);
+        ctx.fillStyle = hot ? 'rgba(244,63,94,' + (a * (0.7 + pulse * .6)).toFixed(3) + ')' : 'rgba(150,166,188,' + (a * .72).toFixed(3) + ')';
         var sz = cell - 6; ctx.fillRect(gx - sz / 2, gy - sz / 2, sz, sz);
+        if (erode > 0.35 && d < gridInnerR + 48) {
+          ctx.strokeStyle = 'rgba(244,63,94,' + (0.22 + erode * 0.38).toFixed(3) + ')'; ctx.lineWidth = 1;
+          ctx.strokeRect(gx - sz / 2, gy - sz / 2, sz, sz);
+        }
       }
       var glow = ctx.createRadialGradient(cx, cy, hR * .2, cx, cy, hR * 1.7);
-      glow.addColorStop(0, ratio > .45 ? 'rgba(229,200,144,' + (0.13 * ratio).toFixed(3) + ')' : 'rgba(244,63,94,' + (0.14 + erode * .11).toFixed(3) + ')');
-      glow.addColorStop(.58, ratio > .45 ? 'rgba(56,232,255,.07)' : 'rgba(229,200,144,.04)'); glow.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(cx, cy, hR * 1.7, 0, 6.283); ctx.fill();
+      glow.addColorStop(0, ratio > .45 ? 'rgba(229,200,144,' + (0.14 * ratio).toFixed(3) + ')' : 'rgba(244,63,94,' + (0.16 + erode * .12).toFixed(3) + ')');
+      glow.addColorStop(.58, ratio > .45 ? 'rgba(56,232,255,.08)' : 'rgba(229,200,144,.04)'); glow.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(cx, cy, hR * 1.7, 0, _TAU); ctx.fill();
       for (var ring = 0; ring < 3; ring++) {
-        ctx.beginPath(); var segs = 96; var rBase = hR - ring * 12;
-        for (var i = 0; i <= segs; i++) { var a = i / segs * 6.283; var wob = Math.sin(a * 4 + now * (1.3 + ring * .25) + ring) * (3 * ratio + 1.1) + Math.cos(a * 7 - now) * (1.6 * erode); var rr = rBase + wob; var xx = cx + Math.cos(a) * rr, yy = cy + Math.sin(a) * rr; if (i === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy); }
-        ctx.closePath(); var cr = Math.round(244 + (ring === 1 ? 56 : 229 - 244) * ratio), cg = Math.round(63 + (ring === 1 ? 232 : 200 - 63) * ratio), cb = Math.round(94 + (ring === 1 ? 255 : 144 - 94) * ratio);
-        ctx.strokeStyle = 'rgba(' + cr + ',' + cg + ',' + cb + ',' + (ring === 0 ? .82 : .38) + ')'; ctx.lineWidth = ring === 0 ? 2.3 : 1.05; ctx.stroke();
+        ctx.beginPath(); var segs = 96, rBase = hR - ring * 12;
+        for (var i = 0; i <= segs; i++) {
+          var a2 = i / segs * _TAU, wob = Math.sin(a2 * 4 + now * (1.3 + ring * .25) + ring) * (3.2 * ratio + 1.1) + Math.cos(a2 * 7 - now) * (1.7 * erode);
+          var rr = rBase + wob, xx = cx + Math.cos(a2) * rr, yy = cy + Math.sin(a2) * rr;
+          if (i === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+        }
+        ctx.closePath();
+        var cr = Math.round(_lerp(244, ring === 1 ? 56 : 229, ratio)), cg = Math.round(_lerp(63, ring === 1 ? 232 : 200, ratio)), cb = Math.round(_lerp(94, ring === 1 ? 255 : 144, ratio));
+        ctx.strokeStyle = 'rgba(' + cr + ',' + cg + ',' + cb + ',' + (ring === 0 ? .82 : .38) + ')'; ctx.lineWidth = ring === 0 ? 2.4 : 1.1; ctx.stroke();
       }
-      for (var i = 0; i < 30; i++) { var a = i / 30 * 6.283 + now * .25 * (i % 2 ? 1 : -1); var rr = hR + 5 + Math.sin(now * 2 + i) * 8; ctx.fillStyle = ratio > .35 ? 'rgba(229,200,144,.72)' : 'rgba(244,63,94,.75)'; ctx.beginPath(); ctx.arc(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr, 1.8, 0, 6.283); ctx.fill(); }
+      var nSparks = Math.round(12 + ratio * 24);
+      for (var sp = 0; sp < nSparks; sp++) {
+        var sa = sp / nSparks * _TAU + now * .25 * (sp % 2 ? 1 : -1), sr = hR + 5 + Math.sin(now * 2 + sp) * 8;
+        ctx.fillStyle = ratio > .35 ? 'rgba(229,200,144,.75)' : 'rgba(244,63,94,.8)';
+        ctx.beginPath(); ctx.arc(cx + Math.cos(sa) * sr, cy + Math.sin(sa) * sr, 2, 0, _TAU); ctx.fill();
+      }
     }
     items.forEach(function(el){ el.addEventListener('click', function(){ toggle(Number(el.dataset.i)); }); });
-    _scenes[8] = { tick: draw, key: function(e){ if (e.key >= '1' && e.key <= '4') { toggle(Number(e.key) - 1); return true; } return false; }, enter: function(){ updateUI(); } };
+    _scenes[8] = {
+      tick: draw,
+      key: function(e){ if (e.key >= '1' && e.key <= '4') { toggle(Number(e.key) - 1); return true; } return false; },
+      enter: function(){ updateUI(); },
+      reset: function(){ state = [false, false, false, false]; cur = target = 100; updateUI(); }
+    };
     updateUI();
   })();
 
-  /* --------------------------- 10 必修课 --------------------------- */
+  /* --------------------------- 10 必修课（动态三棱镜） --------------------------- */
   (function(){
-    var qs = _qa('.s10-q', slides[9]);
-    qs.forEach(function(q){ q.addEventListener('click', function(){ qs.forEach(function(x){ var on = x === q; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); }); }); });
+    var s = slides[9], qsWrap = document.getElementById('s10Qs'), qs = _qa('.s10-q', s);
+    var cv = document.getElementById('s10PrismCv'), ctx = cv.getContext('2d');
+    cv.width = 650; cv.height = 490;
+    var focused = -1;
+    function focus(k){
+      focused = k;
+      qs.forEach(function(x, i){ var on = i === k; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      if (qsWrap) qsWrap.classList.toggle('is-focusing', k >= 0);
+    }
+    qs.forEach(function(q, k){
+      q.addEventListener('click', function(e){ e.stopPropagation(); focus(focused === k ? -1 : k); });
+    });
+    s.addEventListener('click', function(){ if (focused >= 0) focus(-1); });
+    var dust = [];
+    for (var i = 0; i < 70; i++) dust.push({ x: _rand(0, 650), y: _rand(40, 460), vx: _rand(-6, 6), vy: _rand(-9, 9), s: _rand(.5, 1.5), blue: Math.random() < .55 });
+    function drawPrism(now, dt){
+      var w = 650, h = 490, cx = 310, cy = 248, rot = Math.sin(now * .35) * .095;
+      ctx.clearRect(0, 0, w, h);
+      var halo = ctx.createRadialGradient(cx, cy, 0, cx, cy, 260);
+      halo.addColorStop(0, 'rgba(42,130,170,.09)'); halo.addColorStop(.55, 'rgba(181,127,61,.04)'); halo.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(cx, cy, 260, 0, _TAU); ctx.fill();
+      var beam = ctx.createLinearGradient(0, cy, cx - 80, cy);
+      beam.addColorStop(0, 'rgba(45,99,125,0)'); beam.addColorStop(.55, 'rgba(45,99,125,.32)'); beam.addColorStop(1, 'rgba(29,78,216,.9)');
+      ctx.save();
+      ctx.strokeStyle = 'rgba(45,99,125,.12)'; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(cx - 80, cy); ctx.stroke();
+      ctx.strokeStyle = beam; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(cx - 80, cy); ctx.stroke();
+      ctx.restore();
+      ctx.save(); ctx.translate(cx, cy + 150); ctx.scale(1, .28);
+      var sh = ctx.createRadialGradient(0, 0, 0, 0, 0, 175);
+      sh.addColorStop(0, 'rgba(23,19,12,.16)'); sh.addColorStop(1, 'rgba(23,19,12,0)');
+      ctx.fillStyle = sh; ctx.beginPath(); ctx.arc(0, 0, 175, 0, _TAU); ctx.fill(); ctx.restore();
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot);
+      var glass = ctx.createLinearGradient(-145, 130, 145, -145);
+      glass.addColorStop(0, 'rgba(255,255,255,.86)'); glass.addColorStop(.45, 'rgba(186,222,238,.52)'); glass.addColorStop(1, 'rgba(45,112,150,.14)');
+      ctx.beginPath(); ctx.moveTo(0, -148); ctx.lineTo(148, 128); ctx.lineTo(-148, 128); ctx.closePath();
+      ctx.fillStyle = glass; ctx.fill(); ctx.strokeStyle = 'rgba(45,99,125,.78)'; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, -148); ctx.lineTo(148, 128); ctx.lineTo(0, 128); ctx.closePath();
+      ctx.fillStyle = 'rgba(45,99,125,.10)'; ctx.fill(); ctx.strokeStyle = 'rgba(45,99,125,.28)'; ctx.lineWidth = 1; ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,.88)'; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(0, -148); ctx.lineTo(-148, 128); ctx.stroke();
+      var rays = [{ t: .22, a: -.32, c: [0,168,200] }, { t: .43, a: -.10, c: [16,148,128] }, { t: .64, a: .11, c: [176,138,74] }, { t: .84, a: .31, c: [119,101,182] }];
+      for (var r = 0; r < rays.length; r++) {
+        var ray = rays[r], ox = 148 * ray.t, oy = -148 + 276 * ray.t, ex = ox + Math.cos(ray.a) * 235, ey = oy + Math.sin(ray.a) * 235;
+        var col = ray.c;
+        ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = .9; ctx.beginPath(); ctx.moveTo(-78, 0); ctx.lineTo(ox, oy); ctx.stroke();
+        var g = ctx.createLinearGradient(ox, oy, ex, ey);
+        g.addColorStop(0, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',1)');
+        g.addColorStop(.55, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',.52)');
+        g.addColorStop(1, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',0)');
+        ctx.strokeStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',.16)'; ctx.lineWidth = 11; ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ex, ey); ctx.stroke();
+        ctx.strokeStyle = g; ctx.lineWidth = 2.8; ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ex, ey); ctx.stroke();
+        ctx.fillStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',.85)'; ctx.beginPath(); ctx.arc(ox, oy, 2.2, 0, _TAU); ctx.fill();
+      }
+      ctx.restore();
+      var fl = ctx.createRadialGradient(cx - 80, cy, 0, cx - 80, cy, 32);
+      fl.addColorStop(0, 'rgba(255,255,255,.88)'); fl.addColorStop(.3, 'rgba(56,232,255,.32)'); fl.addColorStop(1, 'rgba(45,99,125,0)');
+      ctx.fillStyle = fl; ctx.beginPath(); ctx.arc(cx - 80, cy, 32, 0, _TAU); ctx.fill();
+      for (var d = 0; d < dust.length; d++) {
+        var pt = dust[d]; pt.x += pt.vx * dt; pt.y += pt.vy * dt;
+        if (pt.x < 0 || pt.x > w) pt.vx *= -1; if (pt.y < 20 || pt.y > h - 20) pt.vy *= -1;
+        ctx.fillStyle = pt.blue ? 'rgba(29,78,216,' + (.12 + .18 * Math.abs(Math.sin(now * 1.4 + pt.x))).toFixed(3) + ')' : 'rgba(181,127,61,' + (.12 + .18 * Math.abs(Math.sin(now * 1.2 + pt.y))).toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.s, 0, _TAU); ctx.fill();
+      }
+    }
+    _scenes[9] = { tick: drawPrism, reset: function(){ focus(-1); }, exit: function(){ if (focused >= 0) focus(-1); } };
   })();
 
-  /* --------------------------- 11 人文底色 --------------------------- */
+  /* --------------------------- 11 人文底色（极光流场） --------------------------- */
   (function(){
     var s = slides[10]; var svg = document.getElementById('s11Radar'); var toggle = document.getElementById('s11Toggle');
+    var cv = document.getElementById('s11Fluid'), ctx = cv.getContext('2d'); cv.width = 1920; cv.height = 1080;
+    var warm = false;
+    var parts = [];
+    for (var i = 0; i < 150; i++) parts.push({ x: _rand(0, 1920), y: _rand(0, 1080), trail: [], hue: Math.random() < .5 ? 0 : 1 });
     var ns = 'http://www.w3.org/2000/svg'; var cx = 150, cy = 118, R = 82; var labels = ['算力', '记忆', '情感', '审美', '担当'];
     var ai = [.95, .9, .18, .24, .12], hu = [.28, .34, .9, .95, .98];
     function pos(i, v){ var a = -Math.PI / 2 + i * Math.PI * 2 / 5; return [cx + Math.cos(a) * R * v, cy + Math.sin(a) * R * v]; }
@@ -487,17 +1048,50 @@
       var p1 = document.createElementNS(ns, 'polygon'); p1.setAttribute('points', labels.map(function(_, i){ var q = pos(i, ai[i]); return q[0] + ',' + q[1]; }).join(' ')); p1.setAttribute('class', 'pai'); svg.appendChild(p1);
       var p2 = document.createElementNS(ns, 'polygon'); p2.setAttribute('points', labels.map(function(_, i){ var q = pos(i, hu[i]); return q[0] + ',' + q[1]; }).join(' ')); p2.setAttribute('class', 'phu'); svg.appendChild(p2);
     }
-    toggle.addEventListener('click', function(){ var on = toggle.getAttribute('aria-checked') !== 'true'; toggle.setAttribute('aria-checked', on ? 'true' : 'false'); s.classList.toggle('is-warm', on); });
+    function setWarm(w){ warm = w; toggle.setAttribute('aria-checked', w ? 'true' : 'false'); s.classList.toggle('is-warm', w); }
+    toggle.addEventListener('click', function(){ setWarm(!warm); });
+    function drawFluid(now, dt){
+      ctx.clearRect(0, 0, 1920, 1080); ctx.lineCap = 'round'; ctx.lineWidth = warm ? 1.55 : 1.05;
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts[i];
+        p.x += (Math.sin(p.y * 0.008 + now * .35) * 26 + Math.cos(p.x * 0.01) * 10) * dt;
+        p.y += (Math.cos(p.x * 0.008 - now * .3) * 22 + Math.sin(p.y * 0.012) * 8) * dt;
+        var wrapped = false;
+        if (p.x < 0) { p.x = 1920; wrapped = true; } else if (p.x > 1920) { p.x = 0; wrapped = true; }
+        if (p.y < 0) { p.y = 1080; wrapped = true; } else if (p.y > 1080) { p.y = 0; wrapped = true; }
+        if (wrapped) p.trail.length = 0;
+        p.trail.push({ x: p.x, y: p.y }); if (p.trail.length > 10) p.trail.shift();
+      }
+      function strokeBucket(col, mh){
+        ctx.strokeStyle = col; ctx.beginPath();
+        for (var j = 0; j < parts.length; j++) {
+          var pj = parts[j]; if (mh !== null && pj.hue !== mh) continue;
+          var tr = pj.trail; if (tr.length < 2) continue;
+          ctx.moveTo(tr[0].x, tr[0].y);
+          for (var k = 1; k < tr.length; k++) {
+            var dx = tr[k].x - tr[k - 1].x, dy = tr[k].y - tr[k - 1].y;
+            if (dx * dx + dy * dy > 6400) ctx.moveTo(tr[k].x, tr[k].y); else ctx.lineTo(tr[k].x, tr[k].y);
+          }
+        }
+        ctx.stroke();
+      }
+      if (warm) { strokeBucket('rgba(56,232,255,0.28)', 0); strokeBucket('rgba(229,200,144,0.28)', 1); }
+      else { strokeBucket('rgba(190,205,225,0.16)', null); }
+    }
+    _scenes[10] = { tick: drawFluid, reset: function(){ setWarm(false); } };
   })();
 
-  /* --------------------------- 12 我眼里的哲学 --------------------------- */
+  /* --------------------------- 12 我眼里的哲学（晨光微尘） --------------------------- */
   (function(){
     var s = slides[11]; var tabs = _qa('.s12-tab', s); var plain = document.getElementById('spPlain'), phil = document.getElementById('spPhil');
+    var cv = document.getElementById('s12Canvas'), ctx = cv.getContext('2d'); cv.width = 1920; cv.height = 1080;
     var LENSES = [
       { pTag: '陷入焦虑', pTitle: '困局一 · 怕被 AI 替代的焦虑', pBody: '拼命学一百个新工具，生怕明天就被淘汰，越追越慌。', pFoot: '死胡同：用更快的速度追赶永远在迭代的工具表层。', hTag: '第一副眼镜 · 清醒', hTitle: '提出真问题与把控前提的能力不会过时', hBody: '<b>工具永远迭代，提出真问题与把控前提的能力不会过时</b>——先问“这件事值不值得做”，再问“用什么 AI 做”。', hFoot: '破局点：从工具焦虑抽身，守住定义问题与价值判断的主动权。' },
       { pTag: '短期内耗', pTitle: '困局二 · 行业内卷与项目翻车', pBody: '盯死一个季度的 KPI 起伏，赢了狂喜、输了自我怀疑与内耗。', pFoot: '死胡同：把局部波动当成终局，失去穿越周期的视野。', hTag: '第二副眼镜 · 格局', hTitle: '用联系、演化与矛盾观穿透周期', hBody: '<b>用自然辩证法的联系、演化与矛盾观穿透周期</b>——没有永恒护城河，也没有绝对死局，危机往往是下一次量变质变的起点。', hFoot: '破局点：在低谷看清结构演化，在顺境留出转弯余量。' },
       { pTag: '意义空转', pTitle: '困局三 · 效率拉满后的空虚感', pBody: '把所有时间塞满产出和报表，用永不停歇的忙碌证明自己有用。', pFoot: '死胡同：人活成了更高配的算力插件，却不知道奔跑的方向。', hTag: '第三副眼镜 · 定力', hTitle: '守住算力替代不了的“人味”', hBody: '<b>守住算力替代不了的“人味”</b>——对家人的陪伴、对团队的担当、对世界的好奇，才是决定人生走向的锚。', hFoot: '破局点：分清哪些可以外包给机器，哪些必须用肉身亲自去爱与承担。' }
     ];
+    var motes = [];
+    for (var i = 0; i < 90; i++) motes.push({ x: _rand(0, 1920), y: _rand(0, 1080), vx: _rand(-6, 12), vy: _rand(-9, -2), r: _rand(1.1, 3.4), ph: _rand(0, _TAU), warm: Math.random() < .78 });
     var cur = 0, swTimer = 0;
     function render(idx){
       var d = LENSES[idx];
@@ -511,14 +1105,40 @@
       cur = idx; clearTimeout(swTimer); plain.classList.add('is-switching'); phil.classList.add('is-switching');
       swTimer = setTimeout(function(){ render(idx); plain.classList.remove('is-switching'); phil.classList.remove('is-switching'); }, 150);
     }
+    function drawSun(now, dt){
+      ctx.clearRect(0, 0, 1920, 1080);
+      var beam = ctx.createRadialGradient(1620, 120, 40, 1460, 260, 1180);
+      beam.addColorStop(0, 'rgba(232,184,96,0.16)'); beam.addColorStop(0.45, 'rgba(200,138,46,0.06)'); beam.addColorStop(1, 'rgba(250,246,240,0)');
+      ctx.fillStyle = beam; ctx.fillRect(0, 0, 1920, 1080);
+      for (var k = 0; k < 2; k++) {
+        ctx.beginPath();
+        for (var x = 0; x <= 1920; x += 24) {
+          var y = (k === 0 ? 230 : 860) + Math.sin(x * 0.0028 + now * (0.28 + k * 0.08) + k * 2.1) * 34 + Math.cos(x * 0.0014 - now * 0.16) * 18;
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = k === 0 ? 'rgba(200,138,46,0.22)' : 'rgba(200,138,46,0.14)'; ctx.lineWidth = k === 0 ? 1.2 : 1; ctx.stroke();
+      }
+      for (var i = 0; i < motes.length; i++) {
+        var m = motes[i]; m.x += (m.vx + Math.sin(now * 0.6 + m.ph) * 5) * dt; m.y += m.vy * dt;
+        if (m.y < -12) { m.y = 1092; m.x = _rand(0, 1920); } if (m.x > 1932) m.x = -12; if (m.x < -12) m.x = 1932;
+        var a = 0.16 + 0.34 * (0.5 + 0.5 * Math.sin(now * 1.4 + m.ph));
+        ctx.fillStyle = m.warm ? 'rgba(200,138,46,' + a.toFixed(3) + ')' : 'rgba(235,196,120,' + (a * 0.85).toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, _TAU); ctx.fill();
+      }
+    }
     tabs.forEach(function(b){ b.addEventListener('click', function(){ setLens(Number(b.dataset.lens)); }); });
     setLens(0, true);
-    _scenes[11] = { setLens: setLens };
+    _scenes[11] = {
+      tick: drawSun,
+      setLens: setLens,
+      key: function(e){ if (e.key >= '1' && e.key <= '3') { setLens(Number(e.key) - 1); return true; } return false; },
+      reset: function(){ clearTimeout(swTimer); plain.classList.remove('is-switching'); phil.classList.remove('is-switching'); setLens(0, true); }
+    };
   })();
 
   /* --------------------------- 14 终章 --------------------------- */
   (function(){
-    var s = slides[13]; var cv = document.getElementById('s14Canvas'); var ctx = cv.getContext('2d'); cv.width = 1920; cv.height = 1080;
+    var cv = document.getElementById('s14Canvas'); var ctx = cv.getContext('2d'); cv.width = 1920; cv.height = 1080;
     var drawer = document.getElementById('s14Drawer'), scrim = document.getElementById('s14Scrim'), refBtn = document.getElementById('s14RefBtn'), closeBtn = document.getElementById('s14Close');
     var parts = []; for (var i = 0; i < 360; i++) parts.push({ ang: i * 2.399963, target: 58 + Math.sqrt(i) * 18.4, r: 200, gold: i % 3 !== 0, s: 1 + Math.random() * 1.8, ph: Math.random() * 6.28 });
     var t0 = performance.now() / 1000;
@@ -528,9 +1148,9 @@
         var p = parts[i]; p.r = p.r + (p.target - p.r) * (ease * .3 + .01); var a = p.ang + now * .025;
         var x = cx + Math.cos(a) * p.r, y = cy + Math.sin(a) * p.r * .62; var tw = .42 + .48 * Math.sin(now * 1.6 + p.ph);
         ctx.fillStyle = p.gold ? 'rgba(229,200,144,' + (tw * (.45 + ease * .55)).toFixed(3) + ')' : 'rgba(56,232,255,' + (tw * .65 * (.45 + ease * .55)).toFixed(3) + ')';
-        ctx.beginPath(); ctx.arc(x, y, p.s, 0, 6.283); ctx.fill();
+        ctx.beginPath(); ctx.arc(x, y, p.s, 0, _TAU); ctx.fill();
       }
-      ctx.strokeStyle = 'rgba(229,200,144,' + (.06 + ease * .15).toFixed(3) + ')'; ctx.lineWidth = 1; ctx.beginPath(); ctx.ellipse(cx, cy, 465, 465 * .62, 0, 0, 6.283); ctx.stroke();
+      ctx.strokeStyle = 'rgba(229,200,144,' + (.06 + ease * .15).toFixed(3) + ')'; ctx.lineWidth = 1; ctx.beginPath(); ctx.ellipse(cx, cy, 465, 465 * .62, 0, 0, _TAU); ctx.stroke();
     }
     function setDrawer(open){
       drawer.classList.toggle('is-open', open); scrim.classList.toggle('is-open', open); drawer.setAttribute('aria-hidden', open ? 'false' : 'true'); refBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -539,14 +1159,38 @@
     refBtn.addEventListener('click', function(){ setDrawer(true); });
     closeBtn.addEventListener('click', function(){ setDrawer(false); refBtn.focus(); });
     scrim.addEventListener('click', function(){ setDrawer(false); });
-    _scenes[13] = { tick: drawDots, enter: function(){ t0 = performance.now() / 1000; for (var i = 0; i < parts.length; i++) parts[i].r = parts[i].target * 1.6; drawDots(t0); }, closeDrawer: function(){ setDrawer(false); } };
+    _scenes[13] = { tick: drawDots, enter: function(){ t0 = performance.now() / 1000; for (var i = 0; i < parts.length; i++) parts[i].r = parts[i].target * 1.6; drawDots(t0); }, closeDrawer: function(){ setDrawer(false); }, reset: function(){ setDrawer(false); } };
+  })();
+
+  /* --------------------------- cursor glass sheen --------------------------- */
+  (function(){
+    var sel = '.s03-sample, .s04-left, .s05-preview, .s06-card, .s07-copy, .s08-opt, .s11-col, .sp-card, .ov-item';
+    _qa(sel).forEach(function(el){
+      if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+      if (el.querySelector(':scope > .glass-sheen')) return;
+      el.classList.add('has-sheen');
+      var sh = document.createElement('span'); sh.className = 'glass-sheen'; sh.setAttribute('aria-hidden', 'true');
+      el.insertBefore(sh, el.firstChild);
+      el.addEventListener('pointermove', function(e){
+        var r = el.getBoundingClientRect(); if (!r.width || !r.height) return;
+        el.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+        el.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+      });
+      el.addEventListener('pointerleave', function(){
+        el.style.setProperty('--mx', '50%'); el.style.setProperty('--my', '50%');
+      });
+    });
   })();
 
   /* --------------------------- initialisation --------------------------- */
   var _lastT = performance.now();
   function _deckLoop(now){
     var dt = Math.min((now - _lastT) / 1000, .05); _lastT = now;
-    if (!_ovOpen && !reduceMotion()) { var sc = _scenes[current]; if (sc && sc.tick) sc.tick(now / 1000, dt); }
+    if (!_ovOpen && !reduceMotion()) {
+      var sc = _scenes[current];
+      if (sc && sc.tick) sc.tick(now / 1000, dt);
+    }
+    _drawLaser(now);
     requestAnimationFrame(_deckLoop);
   }
   activate(0);
