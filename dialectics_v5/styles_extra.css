@@ -14,11 +14,9 @@
 @keyframes depthIn{0%{transform:scale(1.012);opacity:.78}100%{transform:none;opacity:1}}
 
 .cover-page,.fuse-page{display:none}
-.slide.is-active{animation:slideIn .55s cubic-bezier(.16,.84,.24,1) both}
-.slide.depth-in{animation:depthIn .42s cubic-bezier(.2,.7,.2,1) both;will-change:transform,opacity}
-@keyframes slideIn{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
-.aurora-scan{position:fixed;inset:0;z-index:1900;pointer-events:none;opacity:0;background:linear-gradient(180deg,transparent 0%,rgba(56,232,255,.04) 24%,rgba(56,232,255,.12) 44%,rgba(29,78,216,.12) 50%,rgba(56,232,255,.08) 56%,transparent 80%);transform:translateY(-40%);will-change:transform,opacity}
-.aurora-scan.on{animation:auroraScan .38s cubic-bezier(.4,0,.2,1) both}
+.slide.is-tx-from,.slide.is-tx-to{visibility:visible!important;opacity:1!important;pointer-events:none!important;will-change:transform,clip-path,opacity,filter}
+.slide.is-tx-from{z-index:5}
+.slide.is-tx-to{z-index:6}
 
 /* cursor-following glass sheen */
 .has-sheen{isolation:isolate;overflow:hidden}

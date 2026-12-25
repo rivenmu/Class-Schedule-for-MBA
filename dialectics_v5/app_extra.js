@@ -114,13 +114,201 @@
     _qa('.ov-item', _overview).forEach(function(el, i){ el.classList.toggle('is-current', i === current); });
     if (_ovOpen) { var cur = _overview.querySelector('.ov-item.is-current'); if (cur) cur.focus(); }
   }
+  /* ---------- varied keynote / promo-page transitions ---------- */
   var _prevSlideIdx = -1;
+  var _txAnims = [], _txActive = false, _txFromEl = null, _txToEl = null;
+  var _txMap = [
+    'iris-cover',    // 01 -> 02 (handled by goFuse iris)
+    'slide-x',       // 02 -> 03 横向推拉（右进左出）
+    'curtain-up',    // 03 -> 04 底部掀幕上拉
+    'zoom-through',  // 04 -> 05 纵深推镜穿梭
+    'diag-wipe',     // 05 -> 06 斜角切面扫入
+    'curtain-right', // 06 -> 07 冰川蓝图右揭
+    'stack-down',    // 07 -> 08 顶部叠层压入
+    'slide-x-rev',   // 08 -> 09 左进右出横推
+    'prism-iris',    // 09 -> 10 棱镜菱形光门
+    'slide-y',       // 10 -> 11 竖向宣传页上推
+    'split-open',    // 11 -> 12 中线双门对开
+    'duel-merge',    // 12 -> 13 上下双幕合拢
+    'iris-center'    // 13 -> 14 星云圆门扩张
+  ];
+  var _EASE = 'cubic-bezier(.22,1,.36,1)';
+  var _EASE_IO = 'cubic-bezier(.65,0,.35,1)';
+
+  function _clearTxStyles(el){
+    if (!el) return;
+    el.classList.remove('is-tx-from', 'is-tx-to');
+    el.style.transform = '';
+    el.style.clipPath = '';
+    el.style.webkitClipPath = '';
+    el.style.opacity = '';
+    el.style.filter = '';
+    el.style.zIndex = '';
+  }
+  function _cancelTx(){
+    while (_txAnims.length) {
+      var a = _txAnims.pop();
+      try { a.cancel(); } catch (err) {}
+    }
+    _clearTxStyles(_txFromEl);
+    _clearTxStyles(_txToEl);
+    _txFromEl = null; _txToEl = null; _txActive = false;
+  }
+  function _runTx(fromIdx, toIdx, type, dir){
+    _cancelTx();
+    var fromEl = slides[fromIdx], toEl = slides[toIdx];
+    if (!fromEl || !toEl || typeof toEl.animate !== 'function') { activate(toIdx); return; }
+
+    var dur = 640, ease = _EASE;
+    var fk = null, tk = null, coverTop = true;
+
+    if (type === 'slide-x') {
+      fk = dir > 0
+        ? [{ transform: 'translate3d(0,0,0) scale(1)', opacity: 1 }, { transform: 'translate3d(-32%,0,0) scale(.94)', opacity: .45 }]
+        : [{ transform: 'translate3d(0,0,0) scale(1)', opacity: 1 }, { transform: 'translate3d(32%,0,0) scale(.94)', opacity: .45 }];
+      tk = dir > 0
+        ? [{ transform: 'translate3d(100%,0,0)' }, { transform: 'translate3d(0,0,0)' }]
+        : [{ transform: 'translate3d(-100%,0,0)' }, { transform: 'translate3d(0,0,0)' }];
+      dur = 620;
+    } else if (type === 'slide-x-rev') {
+      fk = dir > 0
+        ? [{ transform: 'translate3d(0,0,0) scale(1)', opacity: 1 }, { transform: 'translate3d(36%,0,0) scale(.95)', opacity: .5 }]
+        : [{ transform: 'translate3d(0,0,0) scale(1)', opacity: 1 }, { transform: 'translate3d(-36%,0,0) scale(.95)', opacity: .5 }];
+      tk = dir > 0
+        ? [{ transform: 'translate3d(-100%,0,0)' }, { transform: 'translate3d(0,0,0)' }]
+        : [{ transform: 'translate3d(100%,0,0)' }, { transform: 'translate3d(0,0,0)' }];
+      dur = 600;
+    } else if (type === 'slide-y') {
+      fk = dir > 0
+        ? [{ transform: 'translate3d(0,0,0) scale(1)', opacity: 1 }, { transform: 'translate3d(0,-30%,0) scale(.95)', opacity: .42 }]
+        : [{ transform: 'translate3d(0,0,0) scale(1)', opacity: 1 }, { transform: 'translate3d(0,30%,0) scale(.95)', opacity: .42 }];
+      tk = dir > 0
+        ? [{ transform: 'translate3d(0,100%,0)' }, { transform: 'translate3d(0,0,0)' }]
+        : [{ transform: 'translate3d(0,-100%,0)' }, { transform: 'translate3d(0,0,0)' }];
+      dur = 660;
+    } else if (type === 'curtain-up') {
+      if (dir > 0) {
+        fk = [{ transform: 'translate3d(0,0,0) scale(1)', filter: 'brightness(1)' }, { transform: 'translate3d(0,-6%,0) scale(.96)', filter: 'brightness(.72)' }];
+        tk = [{ clipPath: 'inset(100% 0 0 0)', transform: 'translate3d(0,4%,0)' }, { clipPath: 'inset(0% 0 0 0)', transform: 'translate3d(0,0,0)' }];
+      } else {
+        coverTop = false;
+        fk = [{ clipPath: 'inset(0% 0 0 0)' }, { clipPath: 'inset(100% 0 0 0)' }];
+        tk = [{ transform: 'translate3d(0,-6%,0) scale(.96)', filter: 'brightness(.72)' }, { transform: 'translate3d(0,0,0) scale(1)', filter: 'brightness(1)' }];
+      }
+      dur = 680; ease = _EASE_IO;
+    } else if (type === 'stack-down') {
+      if (dir > 0) {
+        fk = [{ transform: 'translate3d(0,0,0) scale(1)', filter: 'brightness(1)' }, { transform: 'translate3d(0,5%,0) scale(.95)', filter: 'brightness(.68)' }];
+        tk = [{ transform: 'translate3d(0,-100%,0)' }, { transform: 'translate3d(0,0,0)' }];
+      } else {
+        coverTop = false;
+        fk = [{ transform: 'translate3d(0,0,0)' }, { transform: 'translate3d(0,-100%,0)' }];
+        tk = [{ transform: 'translate3d(0,5%,0) scale(.95)', filter: 'brightness(.68)' }, { transform: 'translate3d(0,0,0) scale(1)', filter: 'brightness(1)' }];
+      }
+      dur = 650; ease = _EASE_IO;
+    } else if (type === 'curtain-right') {
+      if (dir > 0) {
+        fk = [{ transform: 'translate3d(0,0,0) scale(1)', filter: 'brightness(1)' }, { transform: 'translate3d(4%,0,0) scale(.97)', filter: 'brightness(.78)' }];
+        tk = [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)' }];
+      } else {
+        coverTop = false;
+        fk = [{ clipPath: 'inset(0 0% 0 0)' }, { clipPath: 'inset(0 100% 0 0)' }];
+        tk = [{ transform: 'translate3d(4%,0,0) scale(.97)', filter: 'brightness(.78)' }, { transform: 'translate3d(0,0,0) scale(1)', filter: 'brightness(1)' }];
+      }
+      dur = 680; ease = _EASE_IO;
+    } else if (type === 'diag-wipe') {
+      if (dir > 0) {
+        fk = [{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(.95) translate3d(-3%,-2%,0)', opacity: .55 }];
+        tk = [{ clipPath: 'polygon(120% 0%,120% 0%,100% 100%,100% 100%)' }, { clipPath: 'polygon(-25% 0%,120% 0%,125% 100%,-20% 100%)' }];
+      } else {
+        coverTop = false;
+        fk = [{ clipPath: 'polygon(-25% 0%,120% 0%,125% 100%,-20% 100%)' }, { clipPath: 'polygon(120% 0%,120% 0%,100% 100%,100% 100%)' }];
+        tk = [{ transform: 'scale(.95) translate3d(-3%,-2%,0)', opacity: .55 }, { transform: 'scale(1)', opacity: 1 }];
+      }
+      dur = 700; ease = _EASE_IO;
+    } else if (type === 'zoom-through') {
+      fk = dir > 0
+        ? [{ transform: 'scale(1)', opacity: 1, filter: 'blur(0px)' }, { transform: 'scale(1.14)', opacity: 0, filter: 'blur(8px)' }]
+        : [{ transform: 'scale(1)', opacity: 1, filter: 'blur(0px)' }, { transform: 'scale(.86)', opacity: 0, filter: 'blur(8px)' }];
+      tk = dir > 0
+        ? [{ transform: 'scale(.86)', opacity: 0, filter: 'blur(10px)' }, { transform: 'scale(1)', opacity: 1, filter: 'blur(0px)' }]
+        : [{ transform: 'scale(1.14)', opacity: 0, filter: 'blur(10px)' }, { transform: 'scale(1)', opacity: 1, filter: 'blur(0px)' }];
+      dur = 660;
+    } else if (type === 'prism-iris') {
+      if (dir > 0) {
+        fk = [{ transform: 'scale(1)', filter: 'brightness(1)' }, { transform: 'scale(.96)', filter: 'brightness(.75)' }];
+        tk = [{ clipPath: 'polygon(22% 46%,22% 46%,22% 46%,22% 46%)' }, { clipPath: 'polygon(22% -95%,165% 46%,22% 190%,-120% 46%)' }];
+      } else {
+        coverTop = false;
+        fk = [{ clipPath: 'polygon(22% -95%,165% 46%,22% 190%,-120% 46%)' }, { clipPath: 'polygon(22% 46%,22% 46%,22% 46%,22% 46%)' }];
+        tk = [{ transform: 'scale(.96)', filter: 'brightness(.75)' }, { transform: 'scale(1)', filter: 'brightness(1)' }];
+      }
+      dur = 740; ease = _EASE_IO;
+    } else if (type === 'split-open') {
+      if (dir > 0) {
+        fk = [{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(.95)', opacity: .45 }];
+        tk = [{ clipPath: 'inset(0 50% 0 50%)' }, { clipPath: 'inset(0 0% 0 0%)' }];
+      } else {
+        coverTop = false;
+        fk = [{ clipPath: 'inset(0 0% 0 0%)' }, { clipPath: 'inset(0 50% 0 50%)' }];
+        tk = [{ transform: 'scale(.95)', opacity: .45 }, { transform: 'scale(1)', opacity: 1 }];
+      }
+      dur = 680; ease = _EASE_IO;
+    } else if (type === 'duel-merge') {
+      if (dir > 0) {
+        fk = [{ transform: 'scale(1)', filter: 'brightness(1)' }, { transform: 'scale(.96)', filter: 'brightness(.7)' }];
+        tk = [{ clipPath: 'inset(50% 0 50% 0)' }, { clipPath: 'inset(0% 0 0% 0)' }];
+      } else {
+        coverTop = false;
+        fk = [{ clipPath: 'inset(0% 0 0% 0)' }, { clipPath: 'inset(50% 0 50% 0)' }];
+        tk = [{ transform: 'scale(.96)', filter: 'brightness(.7)' }, { transform: 'scale(1)', filter: 'brightness(1)' }];
+      }
+      dur = 660; ease = _EASE_IO;
+    } else {
+      // iris-center
+      if (dir > 0) {
+        fk = [{ transform: 'scale(1)', filter: 'brightness(1)' }, { transform: 'scale(1.06)', filter: 'brightness(.65)' }];
+        tk = [{ clipPath: 'circle(0% at 50% 45%)' }, { clipPath: 'circle(85% at 50% 45%)' }];
+      } else {
+        coverTop = false;
+        fk = [{ clipPath: 'circle(85% at 50% 45%)' }, { clipPath: 'circle(0% at 50% 45%)' }];
+        tk = [{ transform: 'scale(1.06)', filter: 'brightness(.65)' }, { transform: 'scale(1)', filter: 'brightness(1)' }];
+      }
+      dur = 760; ease = _EASE_IO;
+    }
+
+    _txActive = true; _txFromEl = fromEl; _txToEl = toEl;
+    fromEl.classList.add('is-tx-from');
+    toEl.classList.add('is-tx-to');
+    if (coverTop) { fromEl.style.zIndex = '5'; toEl.style.zIndex = '6'; }
+    else { fromEl.style.zIndex = '6'; toEl.style.zIndex = '5'; }
+
+    // activate target state immediately so canvases & deck UI update crisply
+    activate(toIdx);
+
+    var a1 = fromEl.animate(fk, { duration: dur, easing: ease, fill: 'both' });
+    var a2 = toEl.animate(tk, { duration: dur, easing: ease, fill: 'both' });
+    _txAnims = [a1, a2];
+    Promise.all([a1.finished, a2.finished]).then(function(){
+      if (_txFromEl === fromEl && _txToEl === toEl) _cancelTx();
+    }).catch(function(){});
+  }
+
   function _go(i){
     i = _clamp(i, 0, slides.length - 1);
     if (i === current || busy) return;
-    if (current === 0 && i === 1) { goFuse(); return; }
-    if (current === 1 && i === 0) { backToCover(); return; }
-    activate(i);
+    if (current === 0 && i === 1) { _cancelTx(); goFuse(); return; }
+    if (current === 1 && i === 0) { _cancelTx(); backToCover(); return; }
+    if (reduceMotion()) { _cancelTx(); activate(i); return; }
+    var dir = i > current ? 1 : -1;
+    var type;
+    if (Math.abs(i - current) === 1) {
+      type = _txMap[Math.min(current, i)] || 'slide-x';
+    } else {
+      type = _txMap[Math.max(1, i)] || 'slide-x';
+      if (i === 0) type = 'iris-center';
+    }
+    _runTx(current, i, type, dir);
   }
   function _stepNext(){ if (_ovOpen) return; if (current < slides.length - 1) _go(current + 1); }
   function _stepPrev(){ if (_ovOpen) return; if (current > 0) _go(current - 1); }
@@ -133,7 +321,6 @@
     if (_prevSlideIdx >= 0 && _prevSlideIdx !== i) {
       var prevSc = _scenes[_prevSlideIdx];
       if (prevSc && prevSc.exit) { try { prevSc.exit(); } catch (err) {} }
-      if (!reduceMotion()) _pulseAurora();
     }
     _prevSlideIdx = i;
     var s = slides[i];
@@ -144,11 +331,6 @@
     if (_deckPrev) _deckPrev.disabled = i === 0;
     if (_deckNext) _deckNext.disabled = i === slides.length - 1;
     if (_ovOpen) _setOverview(false);
-    if (!reduceMotion()) {
-      s.classList.remove('depth-in');
-      void s.offsetWidth;
-      s.classList.add('depth-in');
-    }
     var sc = _scenes[i];
     if (sc && sc.enter) { try { sc.enter(); } catch (err) {} }
     if (reduceMotion() && sc && sc.tick) sc.tick(performance.now() / 1000, 0);
