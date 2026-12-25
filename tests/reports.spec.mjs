@@ -14,17 +14,20 @@ test.describe('reports hub', () => {
     page.on('pageerror', (e) => errs.push(String(e)));
     await page.goto(`${await root()}/reports/index.html`, { waitUntil: 'networkidle' });
 
-    await expect(page.locator('#reportList .report')).toHaveCount(4);
+    await expect(page.locator('#reportList .report')).toHaveCount(5);
     const card = page.locator('#reportList .report').first();
     await expect(card.locator('h2')).toHaveText('自然辩证法 PPT');
     await expect(card).toHaveAttribute('href', '/dialectics');
-    const deck = page.locator('#reportList .report').nth(1);
+    const v5 = page.locator('#reportList .report').nth(1);
+    await expect(v5.locator('h2')).toHaveText('自然辩证法 PPT · v5 版');
+    await expect(v5).toHaveAttribute('href', '/dialectics_v5');
+    const deck = page.locator('#reportList .report').nth(2);
     await expect(deck.locator('h2')).toHaveText('数据模型与决策 PPT');
     await expect(deck).toHaveAttribute('href', '/decision_report');
-    const hybrid = page.locator('#reportList .report').nth(2);
+    const hybrid = page.locator('#reportList .report').nth(3);
     await expect(hybrid.locator('h2')).toHaveText('数据模型与决策 · 立体版');
     await expect(hybrid).toHaveAttribute('href', '/decision_report/hybrid');
-    const board = page.locator('#reportList .report').nth(3);
+    const board = page.locator('#reportList .report').nth(4);
     await expect(board.locator('h2')).toHaveText('尖烽决策透明化看板');
     await expect(board).toHaveAttribute('href', '/decision_board');
     // 通栏：报告高亮
